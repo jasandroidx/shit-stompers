@@ -23,6 +23,11 @@ def sprite(prefix, size):
     hits = [f for f in os.listdir(SPRITES) if f.startswith(prefix)]
     return cutout(os.path.join(SPRITES, hits[0]), size)
 
+def png_uri(path):
+    """A ready-made PNG, inlined unchanged (the Crappy eye rig is pre-aligned)."""
+    with open(path, "rb") as fh:
+        return "data:image/png;base64," + base64.b64encode(fh.read()).decode()
+
 def jpeg_uri(path, width=1024, quality=78):
     im = Image.open(path).convert("RGB")
     if im.width > width:
@@ -170,10 +175,18 @@ def font_css():
 
 tpl = open(SRC, encoding="utf-8").read()
 
+RIG = os.path.join(SPRITES, "rig")
 art = {
-    "__ART_PLAIN__": sprite("media-generation-crappy-tile-plain-0-", 200),
-    "__ART_EXCITED__": sprite("media-generation-crappy-tile-excited-0-", 200),
-    "__ART_SLEEPY__": sprite("media-generation-crappy-tile-sleepy-0-", 200),
+    # body + irises + eyelids, split by build/make_crappy_rig.py so Crappy can
+    # move his eyes and blink. __ART_EYES__ carries the eye boxes for the JS.
+    "__ART_PLAIN__": png_uri(os.path.join(RIG, "plain_body.png")),
+    "__ART_IRIS__": png_uri(os.path.join(RIG, "plain_iris.png")),
+    "__ART_LID__": png_uri(os.path.join(RIG, "plain_lid.png")),
+    "__ART_EXCITED__": png_uri(os.path.join(RIG, "excited_body.png")),
+    "__ART_EXCITED_IRIS__": png_uri(os.path.join(RIG, "excited_iris.png")),
+    "__ART_EXCITED_LID__": png_uri(os.path.join(RIG, "excited_lid.png")),
+    "__ART_SLEEPY__": png_uri(os.path.join(RIG, "sleepy_body.png")),
+    "__ART_EYES__": open(os.path.join(RIG, "eyes.json"), encoding="utf-8").read(),
     "__ART_CROWN__": sprite("media-generation-crappy-gold-crown-0-", 240),
     "__ART_PILE__": cutout(os.path.join(SPRITES, "poop-pile.png"), 170),
     "__ART_BG__": jpeg_uri(os.path.join(ROOT, "assets", "porch-bg.png")),
@@ -202,6 +215,12 @@ assert "const COMMON = " in out and "const DICT = " in out and ".split(\" \");" 
 
 open(OUT, "w").write(out)
 print("wrote", OUT, round(len(out) / 1024), "KB")
+
+# There is a second playable copy in the root named for the game. It once sat
+# nine days stale and kept dealing its old boards, so every build refreshes it.
+COPY = os.path.join(ROOT, "Shit-Stompers.html")
+open(COPY, "w").write(out)
+print("wrote", COPY, round(len(out) / 1024), "KB")
 for k, v in art.items():
     print(k, round(len(v) / 1024), "KB")
 print("voice", len(voice), "clips,", round(sum(len(v) for v in voice.values()) / 1024), "KB")

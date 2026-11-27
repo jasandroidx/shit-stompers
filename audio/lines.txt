@@ -4,6 +4,7 @@ poop-bigword.mp3 — "Whoa! Big word! You're on fire!"
 poop-golden.mp3 — "That's the golden one! Shiny!"
 poop-rudejar.mp3 — "Ooh, rude! In the jar it goes!"
 poop-notaword.mp3 — "Hee hee! Nope, not a word!"
+poop-already.mp3 — "You already got that one!" — NOT RECORDED YET; speak("already") is wired for repeats and stays silent until this file exists
 poop-hurry.mp3 — "Hurry hurry! Clock's ticking!"
 poop-wedidit.mp3 — "We did it! All stomped!"
 poop-almosthadit.mp3 — "Aww, time's up. We almost had it!"

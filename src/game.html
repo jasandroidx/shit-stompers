@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>Shit Stompers</title>
 <style>
   /*__FONT_CSS__*/
@@ -29,7 +29,8 @@
     font-family:"Trebuchet MS","Segoe UI",system-ui,sans-serif;
     color:var(--cream);
     background:#140c06 var(--bg) center/cover fixed no-repeat;
-    padding:18px 12px 40px;
+    /* safe-area insets: on a notched phone the HUD must not sit under the notch */
+    padding:calc(18px + env(safe-area-inset-top,0px)) calc(12px + env(safe-area-inset-right,0px)) calc(40px + env(safe-area-inset-bottom,0px)) calc(12px + env(safe-area-inset-left,0px));
     display:flex;justify-content:center;
     -webkit-font-smoothing:antialiased;
   }
@@ -118,6 +119,17 @@
   #msg.show{opacity:1;transform:translate(-50%,0)}
   #msg.good{color:#b5f0a0}
   #msg.warn{color:#ffd98a}
+  /* a correct stomp throws ten gold flecks off the strip */
+  #stagingWrap .burst{position:absolute;left:50%;top:44%;width:0;height:0;pointer-events:none;z-index:2}
+  #stagingWrap .burst i{
+    position:absolute;width:7px;height:7px;border-radius:50%;opacity:0;
+    background:radial-gradient(circle at 35% 30%,#ffeeb0,#f6a623 65%,#b9701a);
+    animation:burstOut .6s ease-out forwards;
+  }
+  @keyframes burstOut{
+    0%{opacity:1;transform:rotate(var(--a)) translateX(6px) scale(1)}
+    100%{opacity:0;transform:rotate(var(--a)) translateX(var(--d)) scale(.45)}
+  }
 
   /* ---------------- tiles ---------------- */
   #tiles{
@@ -136,6 +148,43 @@
     filter:drop-shadow(0 6px 6px rgba(0,0,0,.45));
   }
   .tile .excited,.tile .sleepy{opacity:0}
+  /* Crappy's face is a three-layer rig: body + moving irises + eyelids.
+     eyes.json puts his eyes at 35% of the tile, which is the lid's hinge. */
+  .tile .critter .iris,.tile .critter .lid{
+    filter:none;pointer-events:none;transition:opacity .14s;
+  }
+  .tile .critter .iris{will-change:transform}
+  .tile .critter .lid{
+    transform:scaleY(0);transform-origin:50% var(--lid-top,35%);
+    will-change:transform;
+  }
+  /* 120ms: 46ms to shut, 74ms to open. The old 170ms ease-in-out read as a
+     slow, sleepy blink; a blink wants to snap. */
+  .tile .critter .lid.blink{animation:blinkLid .12s ease-out}
+  @keyframes blinkLid{0%{transform:scaleY(0)}38%{transform:scaleY(1)}100%{transform:scaleY(0)}}
+  /* a stretch: squash down and reach up. The lids stay open — holding them
+     shut for 0.6s read as a slow blink, not a yawn. */
+  .tile.yawning .critter{animation:yawnBody 1.5s cubic-bezier(.4,0,.3,1)}
+  /* a face that gets picked or falls asleep mid-yawn hands its transform back */
+  .tile[data-state="picked"].yawning .critter,
+  .tile[data-state="sleepy"].yawning .critter{animation:none}
+  @keyframes yawnBody{
+    0%{transform:none}
+    18%{transform:scale(1.06,.93)}
+    46%{transform:scale(.95,1.1) translateY(-3px)}
+    72%{transform:scale(1.03,.97)}
+    100%{transform:none}
+  }
+  /* the excited face has its own rig; sleepy's eyes are already shut, so it
+     gets a breathing loop instead of irises */
+  .tile .iris-x,.tile .lid-x{opacity:0}
+  .tile[data-state="picked"] .iris,.tile[data-state="picked"] .lid{opacity:0}
+  .tile[data-state="picked"] .iris-x,.tile[data-state="picked"] .lid-x{opacity:1}
+  .tile[data-state="sleepy"] .iris,.tile[data-state="sleepy"] .lid{opacity:0}
+  .tile[data-state="sleepy"] .sleepy{
+    transform-origin:50% 96%;animation:sleepBreath 3.6s ease-in-out infinite;
+  }
+  @keyframes sleepBreath{0%,100%{transform:scale(1)}50%{transform:scale(1.03,.96)}}
   .tile[data-state="picked"] .plain,.tile[data-state="sleepy"] .plain{opacity:0}
   .tile[data-state="picked"] .excited{opacity:1}
   .tile[data-state="picked"] .critter{transform:translateY(-12px) scale(1.07)}
@@ -199,11 +248,23 @@
     padding:10px 14px 12px;
     box-shadow:0 14px 30px rgba(0,0,0,.45), inset 0 1px 0 rgba(255,255,255,.75);
   }
+  /* contrast: #8a6a3f was 3.43:1 on the darker end of the board gradient;
+     #6b4c26 is 5.38:1, past the 4.5:1 the text minimum asks for */
   #board h2{
-    font-size:11px;letter-spacing:2.5px;color:#8a6a3f;text-align:center;
+    font-size:11px;letter-spacing:2.5px;color:#6b4c26;text-align:center;
     text-transform:uppercase;margin-bottom:8px;font-weight:800;
   }
-  #board h2 span{color:#b08b52;letter-spacing:1px}
+  #board h2 span{color:#6b4c26;letter-spacing:1px}
+  #board h2{margin:0 62px 8px}
+  #board .bdbtn{
+    position:absolute;top:5px;width:26px;height:26px;padding:0;border-radius:7px;
+    border:2px solid #7a4a21;background:rgba(255,255,255,.5);color:#5b3417;
+    font-family:inherit;font-size:13px;font-weight:800;line-height:1;
+    display:flex;align-items:center;justify-content:center;cursor:pointer;
+  }
+  #board .bdbtn:hover{background:#fff3d8}
+  #board #btnPause{right:6px}
+  #board #btnHowto{right:38px}
   #goldCard{
     width:max-content;margin:0 0 8px auto;display:flex;align-items:center;gap:6px;
     background:linear-gradient(180deg,#ffe9a8,#f7cf5e);border:2px solid #c99a1e;border-radius:9px;
@@ -213,10 +274,13 @@
   #goldCard b{font-size:14px;letter-spacing:2px}
   #goldCard span{font-size:10px;color:#a0700f;letter-spacing:.5px}
   #goldCard[hidden]{display:none}
+  /* Four to a column like Pogo, but the columns wrap now: a board is every word
+     the rack makes, so it can be forty strips, not sixteen. */
   #grid .cols4{
-    display:grid;grid-auto-flow:column;grid-template-rows:repeat(4,29px);
-    gap:6px 6px;justify-content:start;
+    display:flex;flex-wrap:wrap;align-items:flex-start;
+    gap:6px 10px;justify-content:flex-start;
   }
+  #grid .col4{display:flex;flex-direction:column;gap:6px}
   /* Empty slots are pressed into the paper, found words are stamped on top. */
   .wbox{
     position:relative;
@@ -241,8 +305,33 @@
     transform:rotate(-2deg);
   }
   .wbox.gold::after{content:"★";position:absolute;margin:-22px 0 0 34px;font-size:10px;color:#c99a1e}
-  .wbox.missed{color:#a08a6b;background:rgba(214,196,164,.35);letter-spacing:1px;text-decoration:line-through}
-  .wbox.missed.gold{color:#a07a2b}
+  /* struck-through words are text a player still has to read: #a08a6b on the
+     old chip measured 2.46:1. #6b4c26 on a .5 chip measures 5.6:1. */
+  .wbox.missed{color:#6b4c26;background:rgba(214,196,164,.5);letter-spacing:1px;text-decoration:line-through;text-decoration-color:rgba(107,76,38,.75)}
+  /* a repeat flashes the stamp that already exists, instead of calling it a non-word */
+  .wbox.pulse{animation:boxPulse .8s ease-out}
+  /* number pop: the points rise off the staging strip, drift a little so two
+     quick stomps do not stack on top of each other, and fade out */
+  #stagingWrap .pointspop{
+    position:absolute;left:50%;bottom:14px;transform:translateX(-50%);z-index:5;
+    font-size:22px;font-weight:900;letter-spacing:.5px;color:#ffe08a;
+    font-variant-numeric:tabular-nums;
+    pointer-events:none;white-space:nowrap;
+    text-shadow:0 2px 0 rgba(80,44,12,.8), 0 0 14px rgba(255,196,83,.6);
+    animation:pointsRise .85s cubic-bezier(.18,.9,.28,1) forwards;
+  }
+  @keyframes pointsRise{
+    0%{opacity:0;transform:translate(-50%,8px) scale(.7)}
+    22%{opacity:1;transform:translate(calc(-50% + var(--dx,0px) * .4),-8px) scale(1.14)}
+    60%{opacity:1;transform:translate(calc(-50% + var(--dx,0px) * .8),-34px) scale(1)}
+    100%{opacity:0;transform:translate(calc(-50% + var(--dx,0px)),-58px) scale(.92)}
+  }
+  @keyframes boxPulse{
+    0%{transform:scale(1)}
+    28%{transform:scale(1.16) rotate(-1.4deg);box-shadow:0 0 0 4px rgba(246,196,83,.75)}
+    100%{transform:scale(1)}
+  }
+  .wbox.missed.gold{color:#4c3218}
   @keyframes stampIn{
     0%{transform:scale(1.35) rotate(-7deg);opacity:0}
     55%{transform:scale(.97) rotate(-1.4deg);opacity:1}
@@ -288,6 +377,90 @@
     font-size:13px;opacity:0;pointer-events:none;
   }
   .pile.stomped .splat{animation:splat .5s forwards}
+
+  /* ---------------- swear jar ---------------- */
+  /* A real jar on the shelf under the board, not just a HUD number. Every rude
+     word drops a coin in and jangles it; the coins in the glass are counted from
+     jarCash / 25c, so the pile grows across sessions (ss_jar). */
+  /* margin-top:auto is what puts the jar down at the bottom of the screen: #game
+     is a stretched flex column, so the free space lands above the shelf. */
+  #jarShelf{
+    display:flex;flex-direction:column;align-items:flex-end;
+    margin:auto 12px 0;padding-top:6px;pointer-events:none;
+  }
+  .jar-stage{position:relative;width:192px;height:244px}
+  #jar{position:absolute;left:0;right:0;bottom:28px;height:208px;transform-origin:50% 94%}
+  #jar.shake{animation:jarShake .6s cubic-bezier(.36,.07,.19,.97)}
+  .jar-body{
+    position:absolute;left:8px;right:8px;bottom:0;height:188px;
+    border-radius:20px 20px 36px 36px;
+    background:
+      linear-gradient(100deg,rgba(255,255,255,.46) 0 9%, rgba(255,255,255,.06) 26%, rgba(170,230,250,.20) 58%, rgba(255,255,255,.38) 100%),
+      linear-gradient(180deg,rgba(140,210,235,.34),rgba(70,140,165,.30));
+    border:3px solid rgba(220,248,255,.85);
+    box-shadow:inset 0 0 32px rgba(255,255,255,.5), 0 16px 28px rgba(0,0,0,.35);
+  }
+  .jar-lid{
+    position:absolute;left:0;right:0;bottom:180px;height:30px;border-radius:12px 12px 6px 6px;
+    background:
+      repeating-linear-gradient(90deg,rgba(80,44,10,.22) 0 2px,transparent 2px 10px),
+      linear-gradient(180deg,#f2c873,#b0721f 70%,#8a5413);
+    border:3px solid #6b4212;box-shadow:0 4px 0 rgba(0,0,0,.35);
+  }
+  .jar-shine{
+    position:absolute;left:16px;top:22px;width:14px;height:48%;border-radius:8px;
+    background:linear-gradient(180deg,rgba(255,255,255,.9),rgba(255,255,255,0));
+  }
+  .jar-coins{
+    position:absolute;left:14px;right:14px;bottom:12px;height:76px;
+    display:flex;flex-wrap:wrap;align-content:flex-end;justify-content:center;gap:4px;
+  }
+  .jar-coins i{
+    display:block;width:24px;height:24px;border-radius:50%;
+    background:radial-gradient(circle at 35% 30%,#fff2ac,#f4c33f 48%,#b07511 100%);
+    border:2px solid #8a5a0c;box-shadow:inset 0 -2px 2px rgba(120,70,0,.55);
+  }
+  .jar-label{
+    position:absolute;left:50%;bottom:92px;transform:translateX(-50%) rotate(-2deg);
+    background:linear-gradient(180deg,#fbefc4,#ecd89a);
+    border:2px solid #9c7c3e;border-radius:6px;padding:2px 12px;
+    font-size:24px;font-weight:900;color:#5b3c12;letter-spacing:.6px;
+    font-variant-numeric:tabular-nums;white-space:nowrap;
+    box-shadow:0 1px 2px rgba(0,0,0,.3);
+  }
+  /* the label is transformed, so its pop has to repeat the transform or it jumps */
+  .jar-label.pop{animation:jarLabelPop .5s ease-out}
+  .jar-drop{
+    position:absolute;left:50%;top:4px;width:26px;height:26px;margin-left:-13px;z-index:2;
+    border-radius:50%;
+    background:radial-gradient(circle at 35% 30%,#fff6c2,#f3c03b 48%,#a96d0c 100%);
+    border:2px solid #80540b;box-shadow:0 0 16px rgba(255,205,74,.75);
+    animation:coinDrop .62s cubic-bezier(.45,0,.7,.45) forwards;
+  }
+  .jar-cap{
+    font-size:18px;letter-spacing:4px;text-transform:uppercase;font-weight:800;
+    color:#c9a97c;margin-top:4px;
+  }
+  @keyframes jarShake{
+    0%,100%{transform:rotate(0) translateX(0)}
+    12%{transform:rotate(-3.2deg) translateX(-2px)}
+    28%{transform:rotate(2.8deg) translateX(2px)}
+    44%{transform:rotate(-2.2deg) translateX(-1px)}
+    60%{transform:rotate(1.6deg) translateX(1px)}
+    78%{transform:rotate(-.7deg)}
+  }
+  @keyframes jarLabelPop{
+    0%{transform:translateX(-50%) rotate(-2deg) scale(1)}
+    35%{transform:translateX(-50%) rotate(-1deg) scale(1.18)}
+    70%{transform:translateX(-50%) rotate(-2.4deg) scale(.98)}
+    100%{transform:translateX(-50%) rotate(-2deg) scale(1)}
+  }
+  @keyframes coinDrop{
+    0%{transform:translateY(-36px) rotate(0);opacity:0}
+    18%{opacity:1}
+    72%{transform:translateY(84px) rotate(220deg);opacity:1}
+    100%{transform:translateY(96px) rotate(280deg);opacity:0}
+  }
 
   #revealBar{
     display:none;align-items:center;justify-content:center;gap:14px;flex-wrap:wrap;
@@ -634,7 +807,7 @@
 
   /* ---------------- responsive ---------------- */
   @media (max-width:640px){
-    body{padding:8px 8px 20px}
+    body{padding:calc(8px + env(safe-area-inset-top,0px)) calc(8px + env(safe-area-inset-right,0px)) calc(20px + env(safe-area-inset-bottom,0px)) calc(8px + env(safe-area-inset-left,0px))}
     #hud{flex-wrap:nowrap;gap:1px;padding:6px 6px}
     .stat{flex:1 1 0}
     .stat + .stat{border-left:0}
@@ -653,11 +826,21 @@
     .col p{font-size:12px}
     #pileRow{gap:0}
     #pileTrack{padding-top:22px}
+    #jarShelf{align-items:center;margin:auto 0 0}
     .pile{max-width:none}
     .pile .tag{font-size:8px;letter-spacing:0;height:9px}
     .panel h1{font-size:29px}
     .panel{padding:18px 14px 16px}
-    #grid .cols4{grid-template-rows:repeat(4,26px);gap:4px 4px}
+    /* a 40+ word board is a wall on a phone: keep the board's 38vh cap, but let
+       the grid take the remaining height and scroll. The help and pause buttons
+       are positioned against the board; when the board itself scrolled, they
+       went off the screen with the strips. */
+    #board h2{margin:0 40px 8px}
+    #board h2 .wtitle{display:none}   /* the count and the target fit on one line */
+    #board.dense{display:flex;flex-direction:column;max-height:38vh}
+    #board.dense #grid{flex:1 1 auto;min-height:0;overflow-y:auto;overscroll-behavior:contain}
+    #grid .cols4{gap:4px 6px}
+    #grid .col4{gap:4px}
     .wbox{height:26px;font-size:12.5px;min-width:30px;padding:0 5px}
     .lvrow button{width:22px;height:22px;font-size:9px}
     .lvrow b{font-size:17px;min-width:12px}
@@ -698,7 +881,7 @@
 <div id="game">
   <header id="hud">
     <div class="stat"><span class="label">Skill</span><span class="lvrow"><button id="lvlDown" type="button" aria-label="Lower skill level">&#9664;</button><b id="level">1</b><button id="lvlUp" type="button" aria-label="Raise skill level">&#9654;</button></span></div>
-    <button class="stat statbtn" id="timeStat" type="button" aria-pressed="false" title="Tap to turn the clock off or on"><span class="label" id="timeLabel">Time</span><span class="value" id="time">2:30</span></button>
+    <button class="stat statbtn" id="timeStat" type="button" aria-pressed="false" title="Tap to turn the clock off or on"><span class="label" id="timeLabel">Time</span><span class="value" id="time"></span></button>
     <div class="stat"><span class="label">Stomped</span><span class="value" id="foundCount">0 / 12</span></div>
     <div class="stat"><span class="label">Score</span><span class="value" id="score">0</span><span class="sub" id="gameTotal">game 0</span></div>
     <div class="stat jar" id="jarStat" title="Swear jar"><span class="label">Swear</span><span class="value" id="jarVal">$0.00</span></div>
@@ -719,7 +902,9 @@
   </div>
 
   <section id="board" aria-label="Words to find">
-    <h2>Words to find <span id="boardCount">0 / 12</span></h2>
+    <h2><span class="wtitle">Words to find </span><span id="boardCount">0 / 12</span></h2>
+    <button class="bdbtn" id="btnHowto" type="button" aria-label="How to play" title="How to play">?</button>
+    <button class="bdbtn" id="btnPause" type="button" aria-pressed="false" aria-label="Pause the game" title="Pause (Esc)">&#10074;&#10074;</button>
     <div id="goldCard" hidden>&#9733; <b id="goldTxt"></b> <span>+100</span></div>
     <div id="grid"></div>
   </section>
@@ -732,6 +917,20 @@
   <section id="pileTrack" aria-label="Bonus piles">
     <div id="pileRow"></div>
   </section>
+
+  <aside id="jarShelf" aria-label="Swear jar">
+    <div class="jar-stage">
+      <div id="jar" class="jar">
+        <span class="jar-lid" aria-hidden="true"></span>
+        <span class="jar-body" aria-hidden="true">
+          <span class="jar-shine"></span>
+          <span class="jar-coins" id="jarCoins"></span>
+        </span>
+        <span class="jar-label" id="jarLabel" role="status" aria-live="polite">$0.00</span>
+      </div>
+    </div>
+    <span class="jar-cap">Swear jar</span>
+  </aside>
 
   <div id="revealBar">
     <div class="txt">Time&rsquo;s up! <small>Grey words are the ones that got away.</small></div>
@@ -771,14 +970,14 @@
       </div>
       <div class="col">
         <h3>To win</h3>
-        <p>Stomp every word on the list. Beat the clock in timed mode, or take all the time you want in relaxed mode. Hidden bonus words are icing &mdash; they score, but you don&rsquo;t need them.</p>
+        <p>Stomp two-thirds of the list to beat the board &mdash; the rest are icing, and they still score. Beat the clock in timed mode, or take all the time you want in relaxed mode. Hidden bonus words count too.</p>
       </div>
       <div class="col">
         <h3>To score</h3>
-        <p>20 points a letter at skill 1, 30 at 2, 40 at 3. The golden word pays 100 extra. The 4th word and the last word each pay a pile bonus. Rude words drop 25&cent; in the swear jar &mdash; it costs you nothing.</p>
+        <p>20 points a letter at skill 1, 30 at 2, 40 at 3. The golden word pays 100 extra and gives back 15 seconds. The 4th word and the last word each pay a pile bonus. Rude words drop 25&cent; in the swear jar &mdash; it costs you nothing.</p>
       </div>
     </div>
-    <p class="fine">Skill level sets the clock and the board: 2:30 with 16 words, 2:30 with 20, or 2:45 with 24. Relaxed mode turns the clock off entirely. Your own dictionary &mdash; no weird Scrabble words on the list, and no word filter either. Round 1 is always the same starter rack.</p>
+    <p class="fine">The board is every word the rack makes &mdash; nothing is held back. Skill level sets the pay and how fast the clock runs: about 9 seconds a word at skill 1, 7.5 at 2 and 6.9 at 3, so a bigger board gets more time. Relaxed mode turns the clock off entirely. Your own dictionary &mdash; no weird Scrabble words on the list, and no word filter either.</p>
     <label class="relaxline"><input type="checkbox" id="relaxedBox">
       <span><b>Relaxed mode</b><small>No clock &mdash; take all the time you want.</small></span></label>
     <label class="dontshow"><input type="checkbox" id="dontShow"> Don&rsquo;t show this again</label>
@@ -798,6 +997,15 @@
   </div>
 </div>
 
+<!-- paused -->
+<div class="overlay hidden" id="pauseOverlay">
+  <div class="panel small">
+    <h1>Paused</h1>
+    <p class="fine">The clock is stopped. Take your time.</p>
+    <div class="row"><button class="btn stomp" id="btnResume" type="button">Keep stomping &rsaquo;</button></div>
+  </div>
+</div>
+
 <!-- end of round -->
 <div class="overlay hidden" id="endOverlay">
   <div class="panel">
@@ -814,7 +1022,10 @@
       <tr class="total"><td>Round total</td><td id="rTotal">0</td></tr>
       <tr class="grand"><td>Game total</td><td id="rGame">0</td></tr>
     </table>
-    <button class="btn stomp" id="btnNew" type="button">Next round &rsaquo;</button>
+    <div class="row">
+      <button class="btn" id="btnReplay" type="button">Same rack</button>
+      <button class="btn stomp" id="btnNew" type="button">Next round &rsaquo;</button>
+    </div>
   </div>
 </div>
 
@@ -844,9 +1055,19 @@ const COMMON_SET = new Set(COMMON);
 
 const ART = {
   plain: "__ART_PLAIN__",
+  iris: "__ART_IRIS__",
+  lid: "__ART_LID__",
   excited: "__ART_EXCITED__",
+  excitedIris: "__ART_EXCITED_IRIS__",
+  excitedLid: "__ART_EXCITED_LID__",
   sleepy: "__ART_SLEEPY__",
   crown: "__ART_CROWN__"
+};
+const EYES = __ART_EYES__;   // eye boxes per state, from build/make_crappy_rig.py
+// where the lid hinges, as a share of the tile height (the eye line)
+const lidTop = state => {
+  const s = EYES.states && EYES.states[state];
+  return s ? (s.top / EYES.size * 100).toFixed(1) : "35.0";
 };
 
 // ---------- SWEAR-WORD BONUS HOOK ----------
@@ -859,19 +1080,18 @@ const ART = {
 const TAME_WORDS = new Set("assed balling bimbo bimbos bint bints bollix bummer cack crud cruds dork dorks dorky git gits idiot idiots lesbo moron morons muff muffs pansy prat prats retard retards screw screws suck sucked sucker twit twits".split(" "));
 const SWEAR_SET = new Set(CRUDE_WORDS.filter(w => w.length <= 6 && !TAME_WORDS.has(w)));
 
-// Board size per skill level. Pogo publishes 12 / 16 / 22, but a rack here
-// offers a median of 27 findable words (80% of racks can fill 16, 71% can fill
-// 20), so asking for only 12 left obvious words such as DOE or POISE sitting in
-// the "secret stinker" bucket. These are bigger; a thin rack asks for fewer.
-const LEVEL_WORDS = { 1: 16, 2: 20, 3: 24 };
 const LEVEL_FLAGS = { 1: { four: 20, twelve: 50 }, 2: { four: 30, twelve: 75 }, 3: { four: 40, twelve: 100 } };
-// Clocks, checked against how the genre actually paces itself. TextTwist offers
-// ~20 targets in 2:00 (6s a word) and Word Whomp 2:00-2:30 on six letters;
-// casual design guidance puts a round at about two minutes. Level 1 is 16 words
-// in 2:30 (9.4s a word), level 2 20 in 2:30 (7.5s), level 3 24 in 2:45 (6.9s) —
-// the last one needs the extra 30s, 24 words in 2:15 was 5.6s a word.
-const LEVEL_SECONDS = { 1: 150, 2: 150, 3: 165 };
-const timeForLevel = lvl => LEVEL_SECONDS[lvl] || 150;
+// The clock is priced per word, not per round: the board is uncapped, so a flat
+// 2:30 tuned on 17 words is a giveaway at 18 and a long hunt at 40. Each rate is
+// the old per-level clock divided by those 17 words.
+const SECONDS_PER_WORD = { 1: 9, 2: 7.5, 3: 6.9 };
+const timeForLevel = (lvl, words) => Math.round(words * SECONDS_PER_WORD[lvl]);
+// Every word is on the board, but a full clear of a 45-word board is a long
+// hunt, so the board counts as beaten at two-thirds of it. The rest stay on the
+// board and still score; a full clear keeps its own, bigger celebration.
+const BEAT_SHARE = 2 / 3;
+const boardTargetFor = n => Math.max(1, Math.ceil(n * BEAT_SHARE));
+let boardTarget = 1;
 // Pogo says harder levels pay more but never publishes the formula; this is
 // our stand-in: 20 / 30 / 40 points a letter.
 const POINTS_PER_LETTER = { 1: 20, 2: 30, 3: 40 };
@@ -881,15 +1101,21 @@ const FREQ_RANK = new Map(FREQ_ORDER.split(" ").filter(Boolean).map((w, i) => [w
 // Racks are only built from six-letter words a person plausibly knows, so the
 // golden word is never a Scrabble-only anagram.
 const SIX_LETTER_FAMILIAR = SIX_LETTER.filter(w => freqRank(w) < 1e9);
-let level = Math.min(3, Math.max(1, parseInt(localStorage.getItem("ss_level") || "1", 10) || 1));
+// localStorage can throw (private mode, a locked-down file origin), and one
+// unguarded read here used to kill the script before the first round was dealt.
+const store = {
+  get(key, fallback){ try { const v = localStorage.getItem(key); return v == null ? fallback : v; } catch (e) { return fallback; } },
+  set(key, value){ try { localStorage.setItem(key, value); } catch (e) {} }
+};
+let level = Math.min(3, Math.max(1, parseInt(store.get("ss_level", "1"), 10) || 1));
 let flags = LEVEL_FLAGS[level];
 // Relaxed mode: no clock at all. Persisted, because the whole point is to set
 // it once and never think about a timer again.
-let relaxed = false;
-try { relaxed = localStorage.getItem("ss_relaxed") === "1"; } catch (e) {}
+let relaxed = store.get("ss_relaxed", "0") === "1";
 
-const ROUND_SECONDS = 150; // 2:30
-const MIN_WORDS = 24, MAX_WORDS = 80; // 24 keeps Skill 3's 22-word board always fillable
+// A rack that makes more than 80 words is a 12-minute board at skill 1, so it is
+// skipped; the floor is the other guard, and a thin board is the dull one.
+const RACK_MAX_WORDS = 80, RACK_FLOOR = { 1: 18, 2: 22, 3: 24 };
 
 let roundNum = 0;
 let gameTotal = 0;         // finished rounds
@@ -905,13 +1131,14 @@ let tiles = [];
 let staged = [];
 let found = new Set(), bonusFound = new Set();
 let wordScore = 0, goldBonus = 0, pileBonus = 0, bonusScore = 0;
-let timeLeft = timeForLevel(level), timerId = null, started = false, ended = false;
-let milestones = { four: false, twelve: false };
+let timeLeft = 0, timerId = null, started = false, ended = false; // setupRound sets the clock from its board
+let milestones = { four: false, last: false };
 let roundTimeBonus = 0;
+let endReason = "";         // why the last round ended; the summary's wording follows it
 // The swear jar: 25c a rude word, and it never empties. A joke, not a penalty —
 // the word still scores its full points.
 const JAR_RATE = 0.25;
-let jarCash = Math.round((parseFloat(localStorage.getItem("ss_jar") || "0") || 0) * 100) / 100;
+let jarCash = Math.round((parseFloat(store.get("ss_jar", "0")) || 0) * 100) / 100;
 let jarRound = 0;
 
 const $ = id => document.getElementById(id);
@@ -919,6 +1146,7 @@ const els = {
   time: $("time"), score: $("score"), foundCount: $("foundCount"),
   gameTotal: $("gameTotal"), staging: $("staging"), msg: $("msg"), tiles: $("tiles"),
   grid: $("grid"), board: $("board"), pileRow: $("pileRow"), revealBar: $("revealBar"),
+  jar: $("jar"), jarLabel: $("jarLabel"), jarCoins: $("jarCoins"),
   titleOverlay: $("titleOverlay"), endOverlay: $("endOverlay")
 };
 
@@ -930,30 +1158,62 @@ const els = {
 function onSwearWord(word){
   jarRound++;
   jarCash = Math.round((jarCash + JAR_RATE) * 100) / 100;
-  try { localStorage.setItem("ss_jar", String(jarCash)); } catch (e) {}
+  store.set("ss_jar", String(jarCash));
   renderJar();
+  jangleJar();
   const chip = $("jarStat");
   chip.classList.remove("flash");
   void chip.offsetWidth;
   chip.classList.add("flash");
-  // two coins into the jar
-  tone(1046, 0.07, "triangle", 0.10, 1318);
-  setTimeout(()=>tone(1568, 0.10, "triangle", 0.08), 70);
   const scored = els.msg.classList.contains("show") ? els.msg.textContent.trim() : "";
   say((scored ? scored + "  " : "") + "😈 SWEARY BONUS! Jar's at $" + jarCash.toFixed(2) + ".",
       scored ? "good" : "warn");
-  speak("rudejar");
+  // force: a six-letter swear also says "bigword", and the jar line is the one
+  // the player asked for, so it may cut in rather than be dropped.
+  speak("rudejar", { force: true });
+}
+
+// One coin into the jar: shake it, drop a coin past the lid, clink it off the
+// coins already in there. Reduced-motion still gets the pop and the sound.
+function jangleJar(){
+  const jar = els.jar, stage = jar && jar.parentElement;
+  if (!jar || !stage) return;
+  jar.classList.remove("shake");
+  void jar.offsetWidth;
+  jar.classList.add("shake");
+  setTimeout(()=>jar.classList.remove("shake"), 680);
+  const c = document.createElement("span");
+  c.className = "jar-drop";
+  c.style.left = (48 + Math.random() * 6).toFixed(1) + "%";
+  stage.appendChild(c);
+  setTimeout(()=>c.remove(), 700);
+  const label = els.jarLabel;
+  if (label){
+    label.classList.remove("pop");
+    void label.offsetWidth;
+    label.classList.add("pop");
+  }
+  sfx.coins();
 }
 
 function renderJar(){
   const chip = $("jarStat");
   $("jarVal").textContent = "$" + jarCash.toFixed(2);
   chip.hidden = false;   // always on show: $0.00 is a standing invitation
+  if (els.jarLabel) els.jarLabel.textContent = "$" + jarCash.toFixed(2);
+  if (els.jarCoins){
+    // one coin per 25c, up to what fits in the glass
+    const n = Math.min(14, Math.max(0, Math.round(jarCash / JAR_RATE)));
+    if (n !== els.jarCoins.childElementCount){
+      els.jarCoins.innerHTML = "";
+      for (let i = 0; i < n; i++) els.jarCoins.appendChild(document.createElement("i"));
+    }
+  }
 }
 
 /* ---------------- sound ---------------- */
 let actx = null;
-let muted = (localStorage.getItem("ss_muted") === "1");
+let muted = store.get("ss_muted", "0") === "1";
 function audio(){
   if (muted) return null;
   if (!actx) {
@@ -1012,26 +1272,68 @@ function warmSfx(){
   sfxWarm = true;
   Object.keys(SFX).forEach(loadSfx);
 }
-function playSfx(name, vol){
+function playSfx(name, vol, rate){
   const c = audio(); if (!c) return false;
   const b = sfxBuf[name];
   if (!b) return false;                // still decoding: the synth covers it
   const s = c.createBufferSource(), g = c.createGain();
   s.buffer = b;
+  s.playbackRate.value = rate || 1;    // >1 = higher and shorter, used by the tap
   g.gain.value = vol == null ? 0.6 : vol;
   s.connect(g); g.connect(c.destination);
   s.start();
   return true;
 }
 window.ssSfx = sfxBuf;   // diagnostics: window.ssSfx.tap.buffer means the file decoded
+// The stomp takes that actually made it into the build. With only right.mp3 this
+// is a one-item pool and behaviour is unchanged.
+const STOMP_TAKES = Object.keys(SFX).filter(n => /^right\d+$/.test(n)).sort()
+  .concat(SFX.right ? ["right"] : []);
+let lastStompTake = -1;
 const sfx = {
-  tap(){ if (!playSfx("tap", .45)) tone(520, .07, "triangle", .10, 780); },
-  right(){ if (!playSfx("right", .70)){ noise(.16, .22, 700); tone(120, .10, "sine", .10, 70); } },
+  // The tap climbs a little with every letter placed, so a long word builds.
+  tap(rate){ const r = rate || 1; if (!playSfx("tap", .45, r)) tone(520 * r, .07, "triangle", .10, 780 * r); },
+  // A repeat is not a refusal of the word, so it gets its own soft answer:
+  // two falling notes. Drop audio/sfx/repeat.mp3 in and this uses it instead.
+  repeat(){ if (!playSfx("repeat", .55)){ tone(392, .09, "triangle", .09); setTimeout(()=>tone(294, .13, "triangle", .09), 95); } },
+  // A word every couple of seconds is the most-repeated sound in the game, so it
+  // draws from a pool of takes (audio/sfx/right2…right5, derived from the same
+  // stomp with different weight and room) and never repeats the last one.
+  right(){
+    const v = 0.66 + Math.random() * 0.08, r = 0.99 + Math.random() * 0.02;
+    // Only takes that actually decoded: a broken file would otherwise fall
+    // through to the synth thud instead of the stomp.
+    const ready = STOMP_TAKES.filter(t => sfxBuf[t]);
+    let take = "right";
+    if (ready.length){
+      let i = Math.floor(Math.random() * ready.length);
+      if (ready.length > 1 && i === lastStompTake) i = (i + 1) % ready.length;
+      lastStompTake = i; take = ready[i];
+    }
+    if (!playSfx(take, v, r)){ noise(.16, .22, 700); tone(120, .10, "sine", .10, 70); }
+  },
   wrong(){ if (!playSfx("wrong", .55)) tone(150, .16, "square", .07, 110); },
   shuffle(){ if (!playSfx("shuffle", .45)) tone(300, .12, "triangle", .10, 520); },
   powerup(){ if (!playSfx("powerup", .50)){ tone(880, .12, "sine", .10); setTimeout(()=>tone(1320,.16,"sine",.09), 90); } },
   allletters(){ if (!playSfx("allletters", .60)) tone(880, .12, "sine", .10); },
   idle(){ playSfx("idle", .50); },
+  // CLEAR LETTER and the pile payout get their own voices, as in Pogo: a wipe is
+  // a downward swipe, a bonus is a rising three-note payout, not the stomp again.
+  clear(){ if (!playSfx("clear", .45)){ noise(.07, .10, 2400); tone(520, .07, "sine", .06, 300); } },
+  bonus(){ if (!playSfx("bonus", .55)){ [660, 880, 1170].forEach((f, i)=>setTimeout(()=>{ tone(f, .10, "triangle", .085); noise(.03, .035, 4800); }, i * 85)); } },
+  // Last-ten-seconds tick: a quiet woodblock, not a stopwatch.
+  tick(){ if (!playSfx("tick", .30)){ tone(1180, .03, "square", .035, 880); noise(.02, .04, 3200); } },
+  // Round cleared: a short horn fanfare under the voice line.
+  win(){ if (!playSfx("win", .60)){ [392, 523, 659, 784].forEach((f, i)=>setTimeout(()=>tone(f, .30, "sawtooth", .055, f), i * 105)); setTimeout(()=>tone(1046, .50, "triangle", .05), 440); } },
+  // A coin dropped on a pile of coins: a bright edge, a bounce, then it settles.
+  // Synthesized because a recorded one does not exist yet; the shape is three
+  // short metallic clinks with a small thud under the last.
+  coins(){
+    const clink = (f, vol) => { tone(f, .05, "triangle", vol, f * .78); noise(.035, .05, 5200); };
+    clink(2260, .05);
+    setTimeout(()=>clink(2760, .04), 62);
+    setTimeout(()=>{ clink(1980, .035); tone(150, .08, "sine", .05, 110); }, 148);
+  },
   pop(){ tone(520, .07, "triangle", .10, 780); },                                   // undo / wipe
   slam(){ noise(.16, .22, 700); tone(120, .10, "sine", .10, 70); },                 // title impacts
   chime(){ tone(880, .12, "sine", .10); setTimeout(()=>tone(1320,.16,"sine",.09), 90); },
@@ -1131,7 +1433,8 @@ function duckMusic(ms){
   if (flyinAudio && !flyinAudio.paused) flyinAudio.volume = 0.16;
   clearTimeout(duckMusic.t);
   duckMusic.t = setTimeout(()=>{
-    if (MUSIC.gain) MUSIC.gain.gain.setTargetAtTime(MUSIC.level, c.currentTime, 0.25);
+    // release 300-500ms: slow enough not to pump after every line
+    if (MUSIC.gain) MUSIC.gain.gain.setTargetAtTime(MUSIC.level, c.currentTime, 0.15);
     if (flyinAudio && !flyinAudio.paused) flyinAudio.volume = 0.5;
   }, ms || 1200);
 }
@@ -1139,7 +1442,7 @@ window.ssMusic = MUSIC;   // diagnostics: ssMusic.on, .step
 
 $("btnSound").addEventListener("click", ()=>{
   muted = !muted;
-  localStorage.setItem("ss_muted", muted ? "1" : "0");
+  store.set("ss_muted", muted ? "1" : "0");
   $("btnSound").textContent = muted ? "🔇" : "🔊";
   if (muted){ stopVoice(); stopMusic(); } else { sfx.pop(); startMusic(); }
 });
@@ -1215,33 +1518,101 @@ function splitKey(key){
   return { laid, bonus };
 }
 
-function generateRack(){
+// The last racks played, as sorted letter strings, so a rack cannot come back
+// around straight away. Forty-eight is a good few sessions' worth, and it gives
+// the near-duplicate check below a wide window to look through.
+const RACK_MEMORY = 48;
+let recentRacks = [];
+let lastVowels = null;
+try {
+  const saved = JSON.parse(store.get("ss_racks", "[]"));
+  if (Array.isArray(saved)) recentRacks = saved.filter(s => typeof s === "string").slice(-RACK_MEMORY);
+} catch (e) {}
+
+// There is no board cap, so every familiar word a rack makes lands on the board;
+// this floor is what keeps a thin rack out. 18 / 22 / 24 familiar words.
+const rackFloor = () => RACK_FLOOR[level];
+const vowelsIn = letters => letters.filter(l => "AEIOU".includes(l)).length;
+
+function rememberRack(rack){
+  recentRacks.push(rack.id);
+  if (recentRacks.length > RACK_MEMORY) recentRacks = recentRacks.slice(-RACK_MEMORY);
+  store.set("ss_racks", JSON.stringify(recentRacks));
+  return rack;
+}
+
+// Letters two racks have in common, repeats counted once (AABBCS vs AACCSS
+// shares A, A, C, S = 4). Sorted strings, so no ordering tricks.
+function rackOverlap(a, b){
+  const have = {};
+  for (const l of a) have[l] = (have[l] || 0) + 1;
+  let n = 0;
+  for (const l of b){
+    if (have[l]){ n++; have[l]--; }
+  }
+  return n;
+}
+
+function generateRack(opts){
+  opts = opts || {};
   const seeds = SIX_LETTER_FAMILIAR.length ? SIX_LETTER_FAMILIAR : SIX_LETTER;
-  for (let attempt = 0; attempt < 60; attempt++) {
+  const floor = opts.floor != null ? opts.floor : rackFloor();
+  const avoidVowels = opts.avoidVowels != null ? opts.avoidVowels : null;
+  const ban = new Set(recentRacks);
+  let spare = null;
+  for (let attempt = 0; attempt < 120; attempt++) {
     const seed = seeds[Math.floor(Math.random() * seeds.length)];
     const letters = shuffle(seed.toUpperCase().split(""));
+    const id = letters.slice().sort().join("");
+    if (ban.has(id)) continue;                 // played recently
+    // A rack sharing five of its six letters with one just played reads as the
+    // same board with a letter swapped (AEORSU / AEORSS), so it is out too.
+    // The cheap string test comes before formableWords on purpose.
+    if (recentRacks.some(r => rackOverlap(r, id) > 4)) continue;
     const key = formableWords(letters);
     const { laid } = splitKey(key);
-    // MIN_WORDS counts only words a person plausibly knows, so the board can
-    // always be filled with real words at every skill level.
+    // only words a person plausibly knows count, so the board can always be
+    // filled with real words at every skill level
     const familiar = laid.filter(w => freqRank(w) < 1e9);
-    if (familiar.length >= MIN_WORDS && laid.length <= MAX_WORDS) return { letters, key, laid };
+    if (familiar.length < floor || laid.length > RACK_MAX_WORDS) continue;
+    const rack = { letters, key, laid, id };
+    if (!spare) spare = rack;
+    // same vowel shape as the last rack reads as the same rack with the letters
+    // moved around, so hold it as a fallback and keep looking
+    if (avoidVowels != null && vowelsIn(letters) === avoidVowels) continue;
+    return rememberRack(rack);
   }
+  if (spare) return rememberRack(spare);
+  // nothing cleared the bar in 120 tries: the old fallback rack, still playable
   const fb = formableWords(["E","S","N","S","O","I"]);
-  return { letters: ["E","S","N","S","O","I"], key: fb, laid: splitKey(fb).laid };
+  return rememberRack({ letters: ["E","S","N","S","O","I"], key: fb, laid: splitKey(fb).laid, id: "EINOSS" });
 }
 
 /* ---------------- round setup ---------------- */
-function setupRound(){
+// One rack, cut for a skill level: the board, the target, the words that drop to
+// secret stinkers, and the golden word. setupRound and recutRound both need this
+// exact cut, and a level change used to risk updating only half of it.
+function cutBoard(lvl){
+  laidOut = boardWordsForLevel(laidPool, lvl, goldCandidate);
+  laidSet = new Set(laidOut);
+  boardTarget = boardTargetFor(laidOut.length);
+  bonusKey = answerKey.filter(w => !laidSet.has(w));
+  bonusSet = new Set(bonusKey);
+  goldWord = laidOut.reduce((best, w) => (w.length > best.length ? w : best), laidOut[0]);
+}
+
+// setupRound(true) replays the rack already on the table: the reveal shows a
+// dozen words the player never reached, and a new round throws them away.
+function setupRound(reuse){
   roundNum++;
   if (roundNum > 1) setTimeout(()=>speak("again"), 600);
-  let gen;
-  if (roundNum === 1) {
-    const key = formableWords(["E","S","N","S","O","I"]);
-    gen = { letters: ["E","S","N","S","O","I"], key, laid: splitKey(key).laid };
-  } else {
-    gen = generateRack();
-  }
+  // Round one used to always be E S N S O I, so every session opened on the
+  // same board. It is still a generous rack — a high word floor — just a
+  // different one each time, and never one of the last racks played.
+  const gen = reuse
+    ? { letters: rackLetters, key: answerKey, laid: laidPool }
+    : generateRack({ floor: roundNum === 1 ? 28 : null, avoidVowels: lastVowels });
+  if (!reuse) lastVowels = vowelsIn(gen.letters);
   rackLetters = gen.letters;
   answerKey = gen.key;
   laidPool = gen.laid;
@@ -1251,20 +1622,19 @@ function setupRound(){
   // (NOISES over the Scrabble-only ENOSIS).
   goldCandidate = answerKey.filter(w => w.length === 6).sort(rankCmp)[0]
     || answerKey.reduce((b,w)=> w.length > b.length ? w : b, answerKey[0]);
-  laidOut = boardWordsForLevel(laidPool, level, goldCandidate);
-  laidSet = new Set(laidOut);
+  cutBoard(level);
   flags = LEVEL_FLAGS[level];
-  bonusKey = answerKey.filter(w => !laidSet.has(w));
-  bonusSet = new Set(bonusKey);
   keySet = new Set(answerKey);
-  goldWord = laidOut.reduce((best, w) => (w.length > best.length ? w : best), laidOut[0]);
 
   tiles = shuffle(rackLetters.map((l,i)=>({letter:l, orig:i})));
   staged = []; found = new Set(); bonusFound = new Set();
   wordScore = 0; goldBonus = 0; pileBonus = 0; bonusScore = 0;
   jarRound = 0;
   roundTimeBonus = 0;
-  timeLeft = timeForLevel(level); started = false; ended = false;
+  timeLeft = timeForLevel(level, laidOut.length); started = false; ended = false;
+  paused = false;
+  $("pauseOverlay").classList.add("hidden");
+  howtoReopened = false; $("btnPlay").textContent = "Start stomping \u203a";
   milestones = { four: false, last: false };
   idleSaid = false;            // one "anybody there?" per round, not per session
   clearInterval(timerId); timerId = null;
@@ -1277,6 +1647,7 @@ function setupRound(){
   els.time.classList.remove("low");
   els.gameTotal.textContent = "game " + gameTotal.toLocaleString();
   renderAll();
+  els.grid.scrollTop = 0;      // a new rack starts at the top of its board
   els.msg.classList.remove("show");
   els.msg.textContent = "";
   $("bonusBox").hidden = true;
@@ -1295,7 +1666,11 @@ function buildTiles(){
     b.innerHTML =
       '<span class="critter">' +
         '<img class="plain" alt="" src="' + ART.plain + '">' +
+        '<img class="iris" alt="" src="' + ART.iris + '" style="--lid-top:' + lidTop("plain") + '%">' +
+        '<img class="lid" alt="" src="' + ART.lid + '" style="--lid-top:' + lidTop("plain") + '%">' +
         '<img class="excited" alt="" src="' + ART.excited + '">' +
+        '<img class="iris iris-x" alt="" src="' + ART.excitedIris + '" style="--lid-top:' + lidTop("excited") + '%">' +
+        '<img class="lid lid-x" alt="" src="' + ART.excitedLid + '" style="--lid-top:' + lidTop("excited") + '%">' +
         '<img class="sleepy" alt="" src="' + ART.sleepy + '">' +
       '</span><span class="plaque">' + t.letter + '</span>';
     // identity, not position: Shake reorders the rack, and a stale index would
@@ -1305,6 +1680,124 @@ function buildTiles(){
     t.el = b;
   });
 }
+
+/* ---------------- Crappy's eyes ---------------- */
+// Every face on the rack is its own: its own look target, its own blink clock,
+// its own stretch, its own amount of travel and speed. They are deliberately not
+// a chorus — one of them notices the pointer before its neighbour does, one
+// blinks while another is mid-blink. What is shared is the scale: translations
+// are percentages, so a face moves the same amount on a 104px desktop tile and
+// a 50px phone one.
+const RECK = new WeakMap();     // tile element -> that face's state
+const clamp1 = v => Math.max(-1, Math.min(1, v));
+
+let lookPx = 0.5, lookPy = 0.5;
+document.documentElement.style.setProperty("--lid-top", lidTop("plain") + "%");
+addEventListener("pointermove", e => {
+  lookPx = e.clientX / innerWidth; lookPy = e.clientY / innerHeight;
+}, { passive: true });
+const calm = matchMedia("(prefers-reduced-motion: reduce)");
+
+// Per-face character, drawn once: how fast it reacts (ease), how far it looks
+// (amp), and how often it cares about the pointer (follow).
+function rekOf(el){
+  let r = RECK.get(el);
+  if (!r){
+    const now = performance.now();
+    r = {
+      x: Math.random() * 2 - 1, y: Math.random() * 2 - 1, tx: 0, ty: 0,
+      next: now + 150 + Math.random() * 1700,
+      blink: now + 600 + Math.random() * 4600,
+      yawn: now + 11000 + Math.random() * 27000,
+      ease: 0.09 + Math.random() * 0.11,
+      ampX: 2.5 + Math.random() * 1.3,
+      ampY: 1.4 + Math.random() * 0.9,
+      follow: 0.2 + Math.random() * 0.45,
+      iris: el.querySelectorAll(".iris"),
+      lids: el.querySelectorAll(".lid")
+    };
+    RECK.set(el, r);
+  }
+  return r;
+}
+
+function blinkFace(r){
+  r.lids.forEach(el => {
+    el.classList.remove("blink");
+    void el.offsetWidth;          // restart the animation
+    el.classList.add("blink");
+  });
+}
+
+function eyesFrame(now){
+  if (!document.hidden && !calm.matches){
+    document.querySelectorAll(".tile").forEach(tile => {
+      const r = rekOf(tile);
+      if (now > r.next){
+        r.next = now + 550 + Math.random() * 2700;
+        if (Math.random() < r.follow){
+          // watch the pointer, but not from exactly the same angle as the others
+          r.tx = clamp1((lookPx - 0.5) * 2.4 + (Math.random() - 0.5) * 0.5);
+          r.ty = clamp1((lookPy - 0.42) * 2.4 + (Math.random() - 0.5) * 0.5);
+        } else {
+          r.tx = Math.random() * 1.9 - 0.95;
+          r.ty = Math.random() * 1.5 - 0.75;
+        }
+      }
+      r.x += (r.tx - r.x) * r.ease;
+      r.y += (r.ty - r.y) * r.ease;
+      const tf = "translate3d(" + (r.x * r.ampX).toFixed(2) + "%," +
+                 (r.y * r.ampY).toFixed(2) + "%,0)";
+      r.iris.forEach(el => { el.style.transform = tf; });
+      if (now > r.blink){
+        r.blink = now + 2300 + Math.random() * 5300;
+        blinkFace(r);
+      }
+      if (now > r.yawn && tile.dataset.state === "plain"){
+        r.yawn = now + 22000 + Math.random() * 40000;
+        yawn(tile);
+      }
+    });
+  }
+  requestAnimationFrame(eyesFrame);
+}
+requestAnimationFrame(eyesFrame);
+
+// Now and then one of them stretches: squash, reach up, lids squeezed shut for
+// the middle of it. Only plain faces — picked and sleepy own the .critter
+// transform, and a yawn would fight them for it.
+function yawn(el){
+  if (!el || el.dataset.state !== "plain") return false;
+  el.classList.remove("yawning");
+  void el.offsetWidth;                 // restart the animation
+  el.classList.add("yawning");
+  setTimeout(() => el.classList.remove("yawning"), 1600);
+  return true;
+}
+window.ssYawn = () => yawn(document.querySelector(".tile"));
+
+// A deliberate look, held for a moment before the idle drift takes over again.
+// Staggered per face, so a word landing makes a little wave down the rack rather
+// than all of them snapping at once.
+function eyeGlance(dx, dy, ms){
+  document.querySelectorAll(".tile").forEach((tile, i) => {
+    const r = rekOf(tile);
+    setTimeout(() => {
+      r.tx = clamp1(dx + (Math.random() - 0.5) * 0.35);
+      r.ty = clamp1(dy + (Math.random() - 0.5) * 0.3);
+      r.next = performance.now() + (ms || 700) + Math.random() * 350;
+    }, i * 25 + Math.random() * 70);
+  });
+}
+window.ssEyes = {                        // diagnostics
+  faces: () => [...document.querySelectorAll(".tile")].map(t => {
+    const r = rekOf(t);
+    return { x: +r.x.toFixed(2), y: +r.y.toFixed(2), tx: +r.tx.toFixed(2),
+             ampX: +r.ampX.toFixed(2), blinkIn: Math.round(r.blink - performance.now()) };
+  }),
+  glance: eyeGlance,
+  blink: () => blinkFace(rekOf(document.querySelector(".tile")))
+};
 
 // One pile per word on the board: the 4th pays the first bonus, the last pays
 // the last-word bonus, same as Pogo's carrot row.
@@ -1352,8 +1845,9 @@ if (typeof WORD_LEVELS === "string" && WORD_LEVELS.length && WORD_LEVELS.length 
 }
 const levelOf = w => LEVEL_OF.has(w) ? LEVEL_OF.get(w) : 0;
 // Words the corpus loves and nobody types. They stay valid and scoreable, they
-// just never get asked for. Manual override, as every word game ends up doing.
-const BOARD_SKIP = new Set("ness sen ons nos ess sos sei seis sone sones sines ose oes ens ats ers als cis moc eds ins bel del lea bae pos psi dis ops".split(" "));
+// just never get asked for. Manual override, as every word game ends up doing;
+// alphabetical, so a new one is easy to place.
+const BOARD_SKIP = new Set("als ane ars ats bae bel cis del dis eds ens ern ers ess ins lea moc nae ness nos oes ons ops ose pos psi ras sae sei seis sen sines sone sones sos".split(" "));
 function rankCmp(a,b){
   // Knowability, minus a length penalty: a short word a player knows beats a
   // longer one. Raw corpus frequency used to fill boards with POSED and OPS
@@ -1370,60 +1864,16 @@ function rankCmp(a,b){
 function boardWordsForLevel(pool, lvl, must){
   const cand = (must && !pool.includes(must)) ? pool.concat([must]) : pool.slice();
   if (!cand.length) return [];
-  // Only words somebody might actually know are ever *required*. Anything the
-  // frequency list has never heard of (ESS, ARS, ATS, HISN...) stays available
-  // as a bonus word but never blocks a win. A rack with fewer familiar words
-  // asks for fewer words rather than asking for nonsense.
-  const familiar = cand.filter(w => freqRank(w) < 1e9);
-  const source = familiar.length >= 6 ? familiar : cand;
-  const n = Math.min(LEVEL_WORDS[lvl] || 12, source.length);
-  // Ordered by how likely a player is to think of the word, so the obvious
-  // ones (ION, NOISE, SIN) get the slots and the leftovers are the obscure
-  // ones that were always going to be secret stinkers. Plurals are held back
-  // so the board asks for SIN and NOISE, not SIN, SINS, NOISE and NOISES.
-  const usable = source.filter(w => !BOARD_SKIP.has(w));
-  // Never pad the board back up with the words BOARD_SKIP exists to keep out.
-  // A rack with fewer good words asks for fewer words, as documented.
-  const list = usable.length >= 3 ? usable : source;
-  const target = Math.min(n, list.length);
-  const ranked = list.slice().sort(rankCmp);
-  // A word brings its plural (or its singular) along. Players list SIN and SINS
-  // together, NOSE and NOSES together; asking for one and hiding the other as a
-  // "secret stinker" reads as a missing word.
-  const poolSet = new Set(source);
-  const chosen = [];
-  const add = w=>{
-    if (w && chosen.length < target && !chosen.includes(w) && poolSet.has(w)) chosen.push(w);
-  };
-  for (const w of ranked){
-    if (chosen.length >= target) break;
-    add(w);
-    add(w.length > 3 && w.endsWith("s") ? w.slice(0, -1) : w + "s");
-  }
-  for (const w of ranked){ if (chosen.length >= target) break; add(w); }
-  if (must && !chosen.includes(must)){
-    // The golden word brings its stem along: POISED -> POISE, BLAZED -> BLAZE.
-    // It also has to fit: appending it used to overshoot the board size (skill 3
-    // promised 24 words and dealt 25). Make room by dropping the least obvious
-    // words already chosen, never the stem it is bringing.
-    const stem = must.endsWith("ed") ? must.slice(0, -2)
-               : (must.endsWith("d") || must.endsWith("s")) ? must.slice(0, -1) : "";
-    const wantStem = !!stem && list.includes(stem) && !chosen.includes(stem);
-    const need = wantStem ? 2 : 1;
-    const rankIndex = new Map(ranked.map((w, i) => [w, i]));
-    while (chosen.length + need > target && chosen.length > 0){
-      let worst = chosen[0];
-      for (const w of chosen){
-        if (w === stem) continue;
-        if ((rankIndex.get(w) ?? 1e9) > (rankIndex.get(worst) ?? 1e9)) worst = w;
-      }
-      if (worst === stem) break;
-      chosen.splice(chosen.indexOf(worst), 1);
-    }
-    if (wantStem) chosen.push(stem);
-    chosen.push(must);
-  }
-  return chosen.sort((a,b)=> a.length - b.length || (a < b ? -1 : 1));
+  // Every board-eligible word is asked for. The old per-level cap (16 / 20 / 24)
+  // pushed the rest into the "secret stinker" bucket, which read as the game
+  // losing normal words: this rack makes sixty of them and the board showed
+  // sixteen. BOARD_SKIP still keeps corpus artefacts (NESS, SEN, ONS) off the
+  // board — they stay valid and scoreable, they just never take a slot.
+  const usable = cand.filter(w => !BOARD_SKIP.has(w));
+  const list = usable.length >= 3 ? usable : cand;
+  const out = new Set(list);
+  if (must) out.add(must);       // the golden word always gets its strip
+  return [...out].sort((a,b)=> a.length - b.length || (a < b ? -1 : 1));
 }
 
 function renderAll(){ renderTiles(); renderStaging(); renderGrid(); renderBonus(); renderPiles(); renderHud(); }
@@ -1455,7 +1905,7 @@ function renderHud(){
   $("level").textContent = level;
   $("lvlDown").disabled = level <= 1;
   $("lvlUp").disabled = level >= 3;
-  $("boardCount").textContent = found.size + " / " + laidOut.length;
+  $("boardCount").textContent = found.size + " / " + laidOut.length + " \u00b7 beat " + boardTarget;
   els.time.classList.toggle("low", !relaxed && started && timeLeft <= 30 && !ended);
   const target = wordScore + goldBonus + pileBonus + bonusScore;
   animateScore(target);
@@ -1498,21 +1948,33 @@ function renderStaging(){
 
 // Pogo's board: strips sorted by length, four to a column, flowing right.
 function renderGrid(){
+  // every stomp redraws every strip; without this, a long phone board that is
+  // scrolled down would jump back to the top on each found word
+  const scrollTop = els.grid.scrollTop;
   const sorted = laidOut.slice().sort((a,b)=> a.length - b.length || (a < b ? -1 : 1));
   const wrap = document.createElement("div");
   wrap.className = "cols4";
-  sorted.forEach(w=>{
-    const isFound = found.has(w);
-    const b = document.createElement("span");
-    b.className = "wbox" + (isFound ? " found" : "") +
-      (isFound && w === goldWord ? " gold" : "") +
-      (ended && !isFound ? " missed" : "");
-    b.textContent = w.toUpperCase();
-    wrap.appendChild(b);
-  });
+  // Four to a column, and the columns wrap: with every word on the board a rack
+  // can be sixty strips, so a single unwrapped row of columns walks off the panel.
+  for (let i = 0; i < sorted.length; i += 4){
+    const col = document.createElement("div");
+    col.className = "col4";
+    sorted.slice(i, i + 4).forEach(w=>{
+      const isFound = found.has(w);
+      const b = document.createElement("span");
+      b.className = "wbox" + (isFound ? " found" : "") +
+        (isFound && w === goldWord ? " gold" : "") +
+        (ended && !isFound ? " missed" : "");
+      b.dataset.word = w;          // so a repeat can flash the stamp it already has
+      b.textContent = w.toUpperCase();
+      col.appendChild(b);
+    });
+    wrap.appendChild(col);
+  }
   els.grid.innerHTML = "";
   els.grid.appendChild(wrap);
-  $("boardCount").textContent = found.size + " / " + laidOut.length;
+  els.board.classList.toggle("dense", laidOut.length > 24);
+  els.grid.scrollTop = scrollTop;
 }
 
 function renderBonus(){
@@ -1538,13 +2000,13 @@ function renderPiles(){
 
 /* ---------------- play ---------------- */
 function stageTile(i){
-  if (ended) return;
+  if (ended || paused) return;
   startMusic();               // still paused if the how-to was skipped
   lastWordAt = Date.now();
   if (!started){ started = true; startTimer(); }
   if (staged.includes(i)) return;
   staged.push(i);
-  sfx.tap();
+  sfx.tap(1 + Math.min(5, staged.length - 1) * 0.05);
   renderTiles(); renderStaging();
 }
 
@@ -1554,11 +2016,17 @@ function unstage(si){
   renderTiles(); renderStaging();
 }
 
-function clearStaged(){
-  if (ended) return;
-  if (staged.length) sfx.pop();
+// Give every staged letter back without a sound of its own. Used when an
+// attempt is over (Clear, a repeat, a rejected word).
+function releaseStaged(){
   staged = [];
   renderTiles(); renderStaging();
+}
+
+function clearStaged(){
+  if (ended) return;
+  if (staged.length) sfx.clear();
+  releaseStaged();
 }
 
 // Pogo's Backspace / CLEAR LETTER puts the last letter back on the rack.
@@ -1604,12 +2072,15 @@ function squash(i){
 }
 
 function submitWord(){
-  if (ended) return;
+  if (ended || paused) return;
   const word = staged.map(ti=>tiles[ti].letter).join("").toLowerCase();
   const wordU = word.toUpperCase();
-  if (word.length < 3){ bad("Three letters or more!"); return; }
-  if (found.has(word) || bonusFound.has(word)){ bad("Already stomped " + wordU + "."); return; }
+  if (word.length < 3){ bad("Three letters or more!", true); return; }
+  if (found.has(word) || bonusFound.has(word)){ alreadyGot(word, wordU); return; }
   if (!keySet.has(word)){
+    // Enter ended this attempt, so the letters go back. Keeping them made the
+    // next word inherit them, the same trap repeats had.
+    releaseStaged();
     bad("Not a word here.");
     return;
   }
@@ -1620,16 +2091,24 @@ function submitWord(){
     wordScore += pts;
     let extra = "";
     if (word === goldWord){
-      goldBonus = 100; extra = " ★ GOLDEN WORD! +100"; flyGold(); sfx.powerup();
+      // Pogo pays the golden word in time as well as points (its config has
+      // goldWordScore 100 and goldWordTime 15). Points alone made it a score
+      // event; the seconds make it a rescue on a bad rack.
+      goldBonus = 100;
+      if (!relaxed) timeLeft += 15;
+      extra = " ★ GOLDEN WORD! +100" + (relaxed ? "" : " +15s"); flyGold(); sfx.powerup();
       speak("golden", { force: true });
       $("goldTxt").textContent = wordU; $("goldCard").hidden = false;
     }
     if (found.size === 4 && !milestones.four){ pileBonus += flags.four; milestones.four = true; extra += " 💩 +" + flags.four + " pile"; }
     if (found.size === laidOut.length && !milestones.last){ pileBonus += flags.twelve; milestones.last = true; extra += " 💩 +" + flags.twelve + " last word"; }
-    if (extra.includes("pile")) speak("pilebonus");
+    if (extra.includes("pile")){ sfx.bonus(); speak("pilebonus"); }
     staged = [];
     used.forEach(squash);
     sfx.right();
+    stompBurst();
+    pointsPop(pts + (extra.includes("GOLDEN") ? 100 : 0));
+    eyeGlance(0, 0.9, 850);        // heads down to watch the word land
     say(wordU + " — +" + pts + extra, "good");
     if (!extra.includes("GOLDEN")){
       if (word.length >= 6){ sfx.allletters(); speak("bigword"); }
@@ -1637,6 +2116,11 @@ function submitWord(){
     }
     if (SWEAR_SET.has(word)) onSwearWord(word);
     renderAll();
+    if (found.size === boardTarget && found.size < laidOut.length){
+      // the target is a milestone, not a stop: the rest of the board is still there
+      sfx.win();
+      setTimeout(()=>say("BOARD BEATEN! " + boardTarget + " words. The rest are icing.", "good"), 700);
+    }
     if (found.size === laidOut.length) endRound(true);
   } else {
     const used = staged.slice();
@@ -1645,6 +2129,9 @@ function submitWord(){
     staged = [];
     used.forEach(squash);
     sfx.right();
+    stompBurst();
+    pointsPop(pts, "+" + pts + " 🎁");
+    eyeGlance(0, 0.9, 850);
     say("🎁 SECRET STINKER! " + wordU + " — +" + pts, "good");
     speak("sneaky");
     if (SWEAR_SET.has(word)) onSwearWord(word);
@@ -1652,13 +2139,66 @@ function submitWord(){
   }
 }
 
-function bad(text){
+// Two of the three "no"s are not "not a word": a repeat is a word the player
+// already stomped, and two letters is not a word attempt at all. Those skip the
+// "nope, not a word" line (it used to fire on a repeat) and use the soften
+// cue. gentle = true means "we heard you, that one is done" rather than "that
+// isn't English".
+function bad(text, gentle){
   say(text, "");
-  if (Math.random() < 0.65) speak("notaword");
+  if (gentle) sfx.repeat();
+  else { if (Math.random() < 0.65) speak("notaword"); sfx.wrong(); }
   els.staging.classList.remove("shake");
   void els.staging.offsetWidth;
   els.staging.classList.add("shake");
-  sfx.wrong();
+}
+
+// Flash the stamp that is already sitting on the board, so the answer to "why
+// won't it take my word" is on screen instead of in a voice line.
+function pulseBoardWord(word){
+  const box = els.grid.querySelector('[data-word="' + word + '"]');
+  if (!box) return;
+  box.classList.remove("pulse");
+  void box.offsetWidth;
+  box.classList.add("pulse");
+  setTimeout(()=>box.classList.remove("pulse"), 900);
+}
+
+function alreadyGot(word, wordU){
+  // A repeat is a finished word, not a new attempt. Leaving it staged made the
+  // next word inherit its letters ("SLURP" + "A" = SLURPA, then "not a word").
+  releaseStaged();
+  bad("Already stomped " + wordU + ".", true);
+  pulseBoardWord(word);
+  // Silent until audio/poop-already.mp3 lands; speak() ignores a missing clip,
+  // so dropping the file in is the whole job.
+  speak("already");
+}
+
+// Ten flecks of gold off the staging strip, so a stomp lands as well as sounds.
+// Points pop: one number, rising and fading from the strip. Ease-out curve with
+// a small overshoot at the top, and a random sideways drift per hit.
+function pointsPop(pts, label){
+  if (!pts && !label) return;
+  const el = document.createElement("div");
+  el.className = "pointspop";
+  el.textContent = label || ("+" + pts);
+  el.style.setProperty("--dx", ((Math.random() * 26) - 13).toFixed(1) + "px");
+  els.staging.parentNode.appendChild(el);
+  setTimeout(()=>el.remove(), 900);
+}
+
+function stompBurst(){
+  const layer = document.createElement("div");
+  layer.className = "burst";
+  for (let i = 0; i < 10; i++){
+    const dot = document.createElement("i");
+    dot.style.setProperty("--a", (i * 36 + (i % 3) * 7) + "deg");
+    dot.style.setProperty("--d", (26 + (i % 4) * 9) + "px");
+    layer.appendChild(dot);
+  }
+  els.staging.parentNode.appendChild(layer);
+  setTimeout(()=>layer.remove(), 700);
 }
 
 function flyGold(){
@@ -1678,7 +2218,7 @@ function flyGold(){
 // timed mode back on resumes where the clock stopped instead of resetting it.
 function setRelaxed(on, quiet){
   relaxed = !!on;
-  try { localStorage.setItem("ss_relaxed", relaxed ? "1" : "0"); } catch (e) {}
+  store.set("ss_relaxed", relaxed ? "1" : "0");
   $("relaxedBox").checked = relaxed;
   if (relaxed){
     clearInterval(timerId); timerId = null;
@@ -1691,8 +2231,26 @@ function setRelaxed(on, quiet){
 
 /* ---------------- timer ---------------- */
 let lastWordAt = Date.now(), idleSaid = false;
+let paused = false;
+// A timed round can run twelve minutes; switching tabs is not a pause when the
+// player is sitting right there. This stops the clock and the idle nudge.
+function setPaused(on){
+  if (ended || on === paused) return;
+  paused = on;
+  if (paused){
+    clearInterval(timerId); timerId = null;
+    $("pauseOverlay").classList.remove("hidden");
+    $("btnPause").setAttribute("aria-pressed", "true");
+  } else {
+    $("pauseOverlay").classList.add("hidden");
+    $("btnPause").setAttribute("aria-pressed", "false");
+    lastWordAt = Date.now();
+    if (started) startTimer();
+  }
+}
+
 function startTimer(){
-  if (relaxed) return;              // no clock to start
+  if (relaxed || paused) return;    // no clock to start, or a pause to respect
   lastWordAt = Date.now();
   clearInterval(timerId);
   timerId = setInterval(()=>{
@@ -1703,6 +2261,7 @@ function startTimer(){
     timeLeft--;
     renderHud();
     if (timeLeft === 30) speak("hurry");
+    if (timeLeft <= 10 && timeLeft > 0) sfx.tick();   // Pogo's timeleftFinalStretch
     if (!idleSaid && found.size < 3 && Date.now() - lastWordAt > 21000){
       idleSaid = true;
       sfx.idle();
@@ -1716,13 +2275,15 @@ function startTimer(){
 function endRound(allFound, reason){
   if (ended) return;
   ended = true;
+  endReason = reason || (allFound ? "clear" : "time");
   clearInterval(timerId); timerId = null;
   staged = [];                 // any half-built word goes back on the rack
   roundTimeBonus = allFound && !relaxed ? timeLeft * 2 : 0;
+  const beaten = found.size >= boardTarget;
   tiles.forEach(t=>{ t.asleep = true; });
   renderAll();
   if (allFound){
-    sfx.chime();
+    sfx.win();
     speak("wedidit", { force: true });
     say(relaxed ? "ALL STOMPED! Every word found." : "ALL STOMPED! +" + roundTimeBonus + " for the clock.", "good");
     setTimeout(()=>showSummary(true), 900);
@@ -1730,25 +2291,35 @@ function endRound(allFound, reason){
     els.board.classList.add("reveal");
     els.revealBar.querySelector(".txt").innerHTML = reason === "level"
       ? "Skill level changed &mdash; round over. <small>Grey words are the ones you walked past.</small>"
-      : "Time&rsquo;s up! <small>Grey words are the ones that got away.</small>";
+      : beaten
+        ? "Board beaten! <small>You stomped " + found.size + " of " + laidOut.length + ". Grey words are the icing.</small>"
+        : "Time&rsquo;s up! <small>Grey words are the ones that got away.</small>";
     els.revealBar.classList.add("show");
     ["btnEnter","btnMix","btnClear"].forEach(id=>{ $(id).disabled = true; });
-    sfx.end();
-    speak(reason === "level" ? "nicestomp" : "almosthadit", { force: true });
+    if (beaten) sfx.win(); else sfx.end();
+    speak(reason === "level" || beaten ? "nicestomp" : "almosthadit", { force: true });
   }
 }
 
 function showSummary(allFound){
   const roundTotal = wordScore + bonusScore + goldBonus + pileBonus + roundTimeBonus;
+  const beaten = allFound || found.size >= boardTarget;
+  const levelEnd = endReason === "level";
   gameTotal += roundTotal;
-  $("endEmoji").textContent = allFound ? "🏆💩" : (found.size >= 12 ? "💩" : "🥴");
-  $("endTitle").textContent = allFound ? "All stomped!" : relaxed ? "Round over" : (found.size >= 12 ? "Nicely stomped" : "Time's up");
+  $("endEmoji").textContent = allFound ? "🏆💩" : levelEnd ? "🔄" : beaten ? "💩" : "🥴";
+  $("endTitle").textContent = allFound ? "All stomped!" : levelEnd ? "Skill level changed" : beaten ? "Board beaten!" : relaxed ? "Round over" : "Time's up";
   $("endLine").textContent = allFound
     ? "You found all " + laidOut.length + " words" + (relaxed ? "" : " with " + fmtTime(timeLeft) + " to spare") +
       (bonusFound.size ? ", plus " + bonusFound.size + " secret stinker" + (bonusFound.size === 1 ? "" : "s") : "") + "."
-    : "You found " + found.size + " out of " + laidOut.length + " words this round. The " +
-      (laidOut.length - found.size) + " grey one" + ((laidOut.length - found.size) === 1 ? "" : "s") +
-      " got away" + (bonusFound.size ? ", but you nabbed " + bonusFound.size + " secret stinker" + (bonusFound.size === 1 ? "" : "s") : "") + ".";
+    : levelEnd
+      ? "Round over when you switched to skill " + level + ". You found " + found.size + " of " + laidOut.length + " words."
+    : beaten
+      ? "You stomped " + found.size + " of " + laidOut.length + " words — that's the board. The other " +
+        (laidOut.length - found.size) + " were icing." +
+        (bonusFound.size ? " You also nabbed " + bonusFound.size + " secret stinker" + (bonusFound.size === 1 ? "" : "s") + "." : "")
+      : "You found " + found.size + " out of " + laidOut.length + " words this round. The " +
+        (laidOut.length - found.size) + " grey one" + ((laidOut.length - found.size) === 1 ? "" : "s") +
+        " got away" + (bonusFound.size ? ", but you nabbed " + bonusFound.size + " secret stinker" + (bonusFound.size === 1 ? "" : "s") : "") + ".";
   $("rWord").textContent = wordScore;
   $("rBonus").textContent = bonusScore;
   $("rGold").textContent = goldBonus;
@@ -1760,10 +2331,9 @@ function showSummary(allFound){
     ? jarRound + (jarRound === 1 ? " word · $" : " words · $") + (jarRound * JAR_RATE).toFixed(2)
     : "$0.00";
   $("rGame").textContent = gameTotal.toLocaleString();
-  let best = 0;
-  try { best = Number(localStorage.getItem("ss_best") || 0); } catch (e) {}
+  const best = Number(store.get("ss_best", "0")) || 0;
   if (roundTotal > 0 && gameTotal > best){
-    try { localStorage.setItem("ss_best", String(gameTotal)); } catch (e) {}
+    store.set("ss_best", String(gameTotal));
     if (best > 0) setTimeout(()=>speak("laurabest", { force: true }), 1200);
   }
   els.revealBar.classList.remove("show");
@@ -1781,6 +2351,25 @@ $("timeStat").addEventListener("click", ()=>{
 $("btnMix").addEventListener("click", mixUp);
 $("btnClear").addEventListener("click", clearStaged);
 $("btnContinue").addEventListener("click", ()=>showSummary(false));
+let howtoReopened = false;
+// The rules are not a one-time thing: "don't show this again" used to be a
+// one-way door, so a player who forgot what the golden word pays had no way
+// back. This reopens the same card without replaying the intro.
+function showHowto(){
+  if (started && !ended && !paused) setPaused(true);
+  howtoReopened = true;
+  $("btnPlay").textContent = "Back to the game \u203a";
+  $("pauseOverlay").classList.add("hidden");
+  els.titleOverlay.classList.remove("hidden");
+  els.titleOverlay.classList.add("ready");
+}
+$("btnHowto").addEventListener("click", showHowto);
+$("btnPause").addEventListener("click", ()=> setPaused(!paused));
+$("btnResume").addEventListener("click", ()=> setPaused(false));
+$("btnReplay").addEventListener("click", ()=>{
+  els.endOverlay.classList.add("hidden");
+  setupRound(true);
+});
 $("btnNew").addEventListener("click", ()=>{
   els.endOverlay.classList.add("hidden");
   setupRound();
@@ -1793,26 +2382,24 @@ let pendingLevel = null;
 // Re-cut the same rack's board for a different level. Only used before a round
 // has started, so there is no score or found word to throw away.
 function recutRound(lvl){
-  laidOut = boardWordsForLevel(laidPool, lvl, goldCandidate);
-  laidSet = new Set(laidOut);
-  bonusKey = answerKey.filter(w => !laidSet.has(w));
-  bonusSet = new Set(bonusKey);
-  goldWord = laidOut.reduce((b,w)=> w.length > b.length ? w : b, laidOut[0]);
+    cutBoard(lvl);
+
   found = new Set(); bonusFound = new Set();
   wordScore = 0; goldBonus = 0; pileBonus = 0; bonusScore = 0;
   jarRound = 0;
   milestones = { four: false, last: false };
-  if (!started && !ended) timeLeft = timeForLevel(lvl);
+  if (!started && !ended) timeLeft = timeForLevel(lvl, laidOut.length);
   $("goldCard").hidden = true;
   $("goldTxt").textContent = "";
   buildPiles();
   renderAll();
+  els.grid.scrollTop = 0;      // a recut board is not the one that was scrolled
   $("bonusBox").hidden = true;
 }
 
 function applyLevel(n){
   level = Math.min(3, Math.max(1, n));
-  localStorage.setItem("ss_level", String(level));
+  store.set("ss_level", String(level));
   flags = LEVEL_FLAGS[level];
   $("level").textContent = level;
   if (started && !ended){ endRound(false, "level"); return; } // new level from next round
@@ -1842,16 +2429,40 @@ $("btnYes").addEventListener("click", ()=>{
 });
 
 $("btnPlay").addEventListener("click", ()=>{
-  if ($("dontShow").checked) localStorage.setItem("ss_skip_howto", "1");
+  if ($("dontShow").checked) store.set("ss_skip_howto", "1");
   els.titleOverlay.classList.add("hidden");
+  if (howtoReopened){
+    howtoReopened = false;
+    $("btnPlay").textContent = "Start stomping \u203a";
+    // setPaused ignores false when the round was not paused, so the rules can
+    // be closed before a round starts without starting a clock
+    if (started && !ended) setPaused(false);
+    return;
+  }
   stopFlyinScore();
   startMusic();
   speak("letsstomp");
 });
 
+// A keypress with no tile to put down used to vanish: type SLED on a rack with
+// no D and the game submitted SLE, then said "Not a word here." — which reads
+// as SLED itself being refused. Say which letter is missing instead.
+function letterMissing(L, alreadyUp){
+  say(alreadyUp ? "Only one " + L + " in this rack." : "No " + L + " in this rack.", "warn");
+  els.staging.classList.remove("shake");
+  void els.staging.offsetWidth;
+  els.staging.classList.add("shake");
+  sfx.pop();
+}
+
 document.addEventListener("keydown", e=>{
   if (!els.titleOverlay.classList.contains("hidden")) return;
   if (!els.endOverlay.classList.contains("hidden")) return;
+  if (paused){
+    if (e.key === "Escape"){ e.preventDefault(); setPaused(false); }
+    return;
+  }
+  if (e.key === "Escape"){ e.preventDefault(); setPaused(true); return; }
   if (e.key === "Enter"){ e.preventDefault(); submitWord(); }
   else if (e.key === " "){ e.preventDefault(); mixUp(); }
   else if (e.key === "Backspace"){ e.preventDefault(); undoLetter(); }
@@ -1859,13 +2470,14 @@ document.addEventListener("keydown", e=>{
     const L = e.key.toUpperCase();
     const idx = tiles.findIndex((t,i)=>t.letter===L && !staged.includes(i));
     if (idx >= 0) stageTile(idx);
+    else letterMissing(L, tiles.some(t=>t.letter===L));
   }
 });
 
 $("relaxedBox").checked = relaxed;
 $("relaxedBox").addEventListener("change", ()=> setRelaxed($("relaxedBox").checked, true));
 
-if (localStorage.getItem("ss_skip_howto") === "1") els.titleOverlay.classList.add("hidden");
+if (store.get("ss_skip_howto", "0") === "1") els.titleOverlay.classList.add("hidden");
 
 /* ---------------- title sequence ---------------- */
 // SHIT lands with a splat and the announcer says it; STOMPERS stomps in when

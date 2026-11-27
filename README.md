@@ -1,6 +1,6 @@
 # Shit Stompers
 
-A word game for Laura. Tap the letters to spell a word, stomp it, clear the
+A word game for Laura. Tap the letters to spell a word, stomp it, and beat the
 board before the clock runs out. Built to feel like PopCap's *Word Whomp*, with
 its own dictionary, its own scoring, a swear jar, and a talking turd called
 Crappy.
@@ -33,8 +33,10 @@ node -e 'const fs=require("fs");const h=fs.readFileSync("index.html","utf8");new
 | Path | What it is |
 |---|---|
 | `index.html` | The game. Generated — do not edit by hand. |
+| `Shit-Stompers.html` | The same build under the game's name, refreshed by every build. |
 | `src/game.html` | The source you actually edit: markup, CSS, all game logic. |
 | `build/build.py` | Packs the source, word lists, art and audio into `index.html`. |
+| `build/make_crappy_rig.py` | Splits Crappy's art into the eye layers under `assets/sprites/rig/`. |
 | `build/score_words.py` | Regenerates `data/word-levels.txt` from wordfreq (rarely needed). |
 | `build/make_voice.py` | Optional: renders a synthetic voice with Kokoro. The shipped voice is Jason's own clips. |
 | `data/dictionary.txt` | The word list. 31,522 words, one per line. |
@@ -43,19 +45,23 @@ node -e 'const fs=require("fs");const h=fs.readFileSync("index.html","utf8");new
 | `data/google20k.txt` | Common-word ordering, used the same way. |
 | `data/word-levels.txt` | How obvious each word is, 0–15, baked in as one character per word. |
 | `assets/porch-bg.png` | The porch behind everything. |
-| `assets/sprites/` | Crappy's poses (plain, excited, sleepy), the gold crown, the pile, and the superhero fly-in strip for the title. |
+| `assets/sprites/` | Crappy's poses (plain, excited, sleepy), the split eye rig in `rig/`, the gold crown, the pile, and the superhero fly-in strip for the title. |
 | `fonts/` | Luckiest Guy (wordmark) and Fredoka (menu UI), both OFL — inlined by the build as base64 WOFF2. |
 | `audio/` | Jason's voice clips plus `lines.txt` (what each one says). |
 | `docs/` | Design notes: the Pogo study, the dictionary audit, parked ideas. |
 
 ## Rules the game actually plays by
 
-- Three to six letters. Every word formed from the rack counts, not just the
-  ones on the board — the off-board ones are "secret stinkers" and pay points.
-- Skill level sets the clock and the board size: 2:30 / 12 words, 2:15 / 16,
-  2:00 / 22.
+- Three to six letters. Every word formed from the rack counts. Every
+  board-eligible word gets a strip; the off-board ones are "secret stinkers"
+  and still pay points.
+- There is no fixed board size: the board is every good word the rack makes.
+  A round counts as won at two-thirds of it, and the rest stay on the board and
+  keep scoring. The clock is priced per word: 9 / 7.5 / 6.9 seconds at skills
+  1 / 2 / 3.
 - 20 points a letter at skill 1, 30 at 2, 40 at 3. The golden six-letter word
-  pays +100. The 4th word and the last word each pay a pile bonus.
+  pays +100 and 15 seconds. The 4th word and the last word each pay a pile
+  bonus.
 - **No word filtering.** Swear words are real words, they score, and they drop
   25¢ in the swear jar. `onSwearWord(word)` is the hook.
 
