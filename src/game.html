@@ -148,6 +148,17 @@
     filter:drop-shadow(0 6px 6px rgba(0,0,0,.45));
   }
   .tile .excited,.tile .sleepy{opacity:0}
+  /* the golden word's 24-frame one-shot: a 6x4 sheet on a square overlay.
+     It hides the live eye rig for one second, then comes off. */
+  .tile .celebrate{
+    position:absolute;inset:0;width:100%;height:100%;
+    background-image:url("__ART_CELEBRATE__");background-repeat:no-repeat;
+    background-size:600% 400%;background-position:0 0;
+    opacity:0;pointer-events:none;z-index:3;
+  }
+  .tile.celebrating .celebrate{
+    opacity:1;animation:celebrate 1s steps(1,end) forwards;
+  }
   /* Crappy's face is a three-layer rig: body + moving irises + eyelids.
      eyes.json puts his eyes at 35% of the tile, which is the lid's hinge. */
   .tile .critter .iris,.tile .critter .lid{
@@ -804,6 +815,35 @@
     18%{transform:translate(-50%,-10px) scale(1.08) rotate(3deg);opacity:1}
     100%{transform:translate(60%,-46vh) scale(.35) rotate(12deg);opacity:0}
   }
+  /* 6 columns x 4 rows, one stop per frame at 24 fps. steps(1,end) holds each
+     cell for its 1/24 s; the final stop keeps the rest pose for the last frame. */
+  @keyframes celebrate{
+    0%{background-position:0% 0%}
+    4.1667%{background-position:20% 0%}
+    8.3333%{background-position:40% 0%}
+    12.5%{background-position:60% 0%}
+    16.6667%{background-position:80% 0%}
+    20.8333%{background-position:100% 0%}
+    25%{background-position:0% 33.3333%}
+    29.1667%{background-position:20% 33.3333%}
+    33.3333%{background-position:40% 33.3333%}
+    37.5%{background-position:60% 33.3333%}
+    41.6667%{background-position:80% 33.3333%}
+    45.8333%{background-position:100% 33.3333%}
+    50%{background-position:0% 66.6667%}
+    54.1667%{background-position:20% 66.6667%}
+    58.3333%{background-position:40% 66.6667%}
+    62.5%{background-position:60% 66.6667%}
+    66.6667%{background-position:80% 66.6667%}
+    70.8333%{background-position:100% 66.6667%}
+    75%{background-position:0% 100%}
+    79.1667%{background-position:20% 100%}
+    83.3333%{background-position:40% 100%}
+    87.5%{background-position:60% 100%}
+    91.6667%{background-position:80% 100%}
+    95.8333%{background-position:100% 100%}
+    100%{background-position:100% 100%}
+  }
 
   /* ---------------- responsive ---------------- */
   @media (max-width:640px){
@@ -857,6 +897,7 @@
   .stat.jar.flash .value{display:inline-block;animation:jarPop .5s ease-out}
   @media (prefers-reduced-motion:reduce){
     *{animation-duration:.001ms !important;transition-duration:.001ms !important}
+    .tile.celebrating .celebrate{display:none}
   }
 
   /* ---- phones that are also short ---- */
@@ -1672,6 +1713,7 @@ function buildTiles(){
         '<img class="iris iris-x" alt="" src="' + ART.excitedIris + '" style="--lid-top:' + lidTop("excited") + '%">' +
         '<img class="lid lid-x" alt="" src="' + ART.excitedLid + '" style="--lid-top:' + lidTop("excited") + '%">' +
         '<img class="sleepy" alt="" src="' + ART.sleepy + '">' +
+        '<span class="celebrate" aria-hidden="true"></span>' +
       '</span><span class="plaque">' + t.letter + '</span>';
     // identity, not position: Shake reorders the rack, and a stale index would
     // stage a letter from somewhere else on the board
@@ -2116,6 +2158,7 @@ function submitWord(){
     }
     if (SWEAR_SET.has(word)) onSwearWord(word);
     renderAll();
+    if (word === goldWord) celebrate(used[0]);
     if (found.size === boardTarget && found.size < laidOut.length){
       // the target is a milestone, not a stop: the rest of the board is still there
       sfx.win();
@@ -2199,6 +2242,17 @@ function stompBurst(){
   }
   els.staging.parentNode.appendChild(layer);
   setTimeout(()=>layer.remove(), 700);
+}
+
+// The golden word's one-shot. The flat 24-frame sheet replaces the live eye
+// rig for a second, then comes off; it never loops.
+function celebrate(ti){
+  const el = tiles[ti] && tiles[ti].el;
+  if (!el) return;
+  el.classList.remove("celebrating");
+  void el.offsetWidth;             // restart cleanly if one is already running
+  el.classList.add("celebrating");
+  setTimeout(()=>el.classList.remove("celebrating"), 1100);
 }
 
 function flyGold(){

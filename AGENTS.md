@@ -46,6 +46,7 @@ node -e 'const fs=require("fs");const h=fs.readFileSync("index.html","utf8");new
 | `__ART_IRIS__`, `__ART_LID__`, `__ART_EYES__` | the plain eye rig from `assets/sprites/rig/` (see "Crappy's eyes") |
 | `__ART_EXCITED_IRIS__`, `__ART_EXCITED_LID__` | the excited face's rig; `__ART_EXCITED__` and `__ART_SLEEPY__` point at the rig's bodies |
 | `__ART_HERO__` | the title's superhero fly-in: `assets/sprites/crappy-superhero-strip.webp`, a 40-frame transparent WebP strip (16fps) |
+| `__ART_CELEBRATE__` | the approved golden-word celebrate sheet: `assets/sprites/crappy-celebrate-sheet.webp`, 24 frames of 128px in a 6×4 grid |
 | `__VOICE__` | a JSON object of `"name": "data:audio/mpeg;base64,…"` from `audio/` |
 | `__SFX__` | the same, for short recorded effects in `audio/sfx/` (mono 96k mp3) |
 | `/*__FONT_CSS__*/` | `@font-face` blocks from `fonts/*.woff2` — Luckiest Guy (wordmark) and Fredoka (menu UI), base64'd |
@@ -233,7 +234,9 @@ still score. `showSummary` treats target or full clear as a win; only a full cle
 gets `wedidit`, the trophy emoji and the ×2 clock bonus. The board heading reads
 `found / total · beat N`. `endRound` keeps its `reason` in `endReason`, so a round
 ended by switching skill gets a "Skill level changed" summary (🔄) instead of the
-time-up copy.
+time-up copy. The golden word also plays `celebrate(used[0])`: the 24-frame 6×4
+sheet runs once for 1s on the first letter's tile, hiding the live eye rig under
+the flat overlay and removing itself when done. Reduced motion hides the overlay.
 
 Three ways back that did not exist before:
 
@@ -294,6 +297,10 @@ The recipes that actually work — and the traps (frames are 1-based on the CLI 
 0-based in commands, `element.translate` needs a selection, SoundCraft has no headless
 gain) — are in `.agents/skills/shit-stompers-craft/SKILL.md`. Read it before running
 either tool.
+
+The celebrate sheet in `drafts/anicraft-celebrate/` was approved and copied to
+`assets/sprites/crappy-celebrate-sheet.webp`; the draft folder remains the source
+project and still holds the GIF, contact sheet and frame map.
 
 `enabled: false` in SoundCraft's registry is a **menu-exposure flag, not a gate** — 219 of
 483 commands carry it and the ones that matter (`mix.insert`, `mix.insert_params`,

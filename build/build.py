@@ -191,6 +191,7 @@ art = {
     "__ART_PILE__": cutout(os.path.join(SPRITES, "poop-pile.png"), 170),
     "__ART_BG__": jpeg_uri(os.path.join(ROOT, "assets", "porch-bg.png")),
     "__ART_HERO__": webp_uri(os.path.join(SPRITES, "crappy-superhero-strip.webp")),
+    "__ART_CELEBRATE__": webp_uri(os.path.join(SPRITES, "crappy-celebrate-sheet.webp")),
 }
 
 out = tpl.replace("/*__DICT_DATA__*/", common_line + "\n" + dict_line + "\n" + freq_line + "\n" + google_line + "\n" + levels_line)
