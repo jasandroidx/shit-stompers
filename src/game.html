@@ -3,6 +3,11 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#5d3a1d">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="format-detection" content="telephone=no">
 <title>Shit Stompers</title>
 <style>
   /*__FONT_CSS__*/
@@ -720,6 +725,37 @@
     100%{transform:scale(1);opacity:1}
   }
 
+  /* ---- the tap gate ---- */
+  /* Browsers will not make a sound until the page has been touched. That is why
+     the intro used to play silently: the announcer clips and the fly-in score
+     are both refused on a first visit, and the tap that unlocked audio was the
+     START button ten seconds later. One deliberate tap now unlocks sound and
+     starts the show, so the slam, the voice and the score all land together. */
+  #tapStart{
+    position:absolute;inset:0;z-index:6;display:flex;flex-direction:column;
+    align-items:center;justify-content:center;gap:9px;cursor:pointer;
+    background:radial-gradient(58% 38% at 50% 47%, rgba(20,10,2,.34), rgba(20,10,2,.04) 72%);
+    -webkit-user-select:none;user-select:none;touch-action:manipulation;
+  }
+  #tapStart.gone{display:none}
+  #tapStart .tapbang{
+    font-family:'Luckiest Guy','Arial Black',system-ui,sans-serif;
+    font-size:clamp(34px,8.4vmin,62px);letter-spacing:.02em;text-transform:uppercase;
+    line-height:.95;text-align:center;padding:0 10px;
+    background-image:linear-gradient(180deg,#fff3c4 8%,#ffd764 34%,#f5a623 62%,#c96a12 90%);
+    -webkit-background-clip:text;background-clip:text;
+    color:transparent;-webkit-text-fill-color:transparent;
+    -webkit-text-stroke:2px #4a2a10;
+    filter:drop-shadow(0 3px 0 #4a2a10) drop-shadow(0 9px 10px rgba(36,14,0,.42));
+    animation:tapPulse 2.2s ease-in-out infinite;
+  }
+  #tapStart .tapfine{
+    font-family:Fredoka,"Trebuchet MS",sans-serif;font-weight:700;
+    font-size:clamp(10.5px,1.7vmin,13px);letter-spacing:.2em;text-transform:uppercase;
+    color:#fff8e2;text-shadow:0 2px 6px rgba(36,14,0,.75);
+  }
+  @keyframes tapPulse{0%,100%{transform:scale(1)}50%{transform:scale(1.045)}}
+
   /* ---- fireflies over the boards ---- */
   .fireflies{position:absolute;inset:0;pointer-events:none;z-index:1}
   .fireflies i{
@@ -915,6 +951,98 @@
     .brand .tag{font-size:8.5px;margin-top:0}
     .title-shadow{display:none}
   }
+
+  /* ---------------- phones: the play frame ---------------- */
+  /* A phone is not a small window. The play screen used to be 1044px tall on an
+     844px screen, so      the clock and the swear jar sat below the fold and you
+     scrolled mid-round. Here the game is one screen tall:
+     HUD, staging, rack, buttons and the jar are fixed, and the word board is
+     the only part that scrolls. svh (not vh) so it fits with the address bar
+     showing, and it does not jump when the bar slides away. */
+  @media (max-width:640px){
+    html,body{height:100vh;height:100svh;overflow:hidden}
+    body{padding:calc(6px + env(safe-area-inset-top,0px)) calc(6px + env(safe-area-inset-right,0px)) calc(6px + env(safe-area-inset-bottom,0px)) calc(6px + env(safe-area-inset-left,0px))}
+    #game{height:100%;min-height:0;gap:5px}
+    #hud{gap:1px;padding:5px 5px}
+    .value{font-size:18px}
+    .label{font-size:8px;letter-spacing:.6px}
+    .sub{font-size:8px;letter-spacing:.4px}
+    #btnSound{width:24px;height:24px;font-size:11px}
+    .lvrow button{width:20px;height:20px}
+    .lvrow b{font-size:15px;min-width:10px}
+    #staging{min-height:50px;padding:6px 8px 11px}
+    #staging .hint{font-size:12px}
+    .slot{width:40px;height:44px;font-size:23px;border-radius:7px}
+    #tiles{gap:2px;padding:2px 0 0}
+    .plaque{height:40px;font-size:22px}
+    #buttons{gap:5px}
+    .btn{padding:9px 8px;font-size:12px}
+    .btn.stomp{flex:1 1 100%;padding:11px 10px;font-size:15px}
+    .btn .key{display:none}
+    #board{flex:1 1 auto;min-height:0;display:flex;flex-direction:column;padding:8px 10px 8px}
+    #board.dense{max-height:none}
+    #board #grid,#board.dense #grid{flex:1 1 auto;min-height:0;overflow-y:auto;overscroll-behavior:contain}
+    #board h2{margin:0 40px 6px}
+    #pileTrack{padding-top:10px;flex:0 0 auto}
+    /* the jar was 278px of shelf on a phone. Scaled to 42% it is 102px tall and
+       still shakes and drops its coin; the HUD chip carries the readable number. */
+    #jarShelf{position:relative;height:104px;flex:0 0 auto;margin:0 2px 0 auto;padding:0}
+    #jarShelf .jar-stage{position:absolute;right:0;bottom:0;transform:scale(.42);transform-origin:100% 100%}
+    #jarShelf .jar-cap{display:none}
+    #revealBar{padding:8px 10px}
+  }
+  /* a phone that is also short: the jar and the rack give up a little more so the
+     board still has a readable window */
+  @media (max-width:640px) and (max-height:720px){
+    #jarShelf{height:84px}
+    #jarShelf .jar-stage{transform:scale(.33)}
+    #pileTrack{padding-top:6px}
+    #staging{min-height:44px;padding:5px 7px 9px}
+    .slot{width:36px;height:40px;font-size:21px}
+    .plaque{height:36px;font-size:20px}
+    .btn{padding:8px 6px;font-size:11.5px}
+    .btn.stomp{padding:10px 8px;font-size:14px}
+    /* 360x640 measured 678px of card in a 640px screen: START sat 14px under the
+       edge. There is no more text to squeeze away, so the card scrolls itself
+       and START stays pinned to its bottom. */
+    #titleOverlay .panel{max-height:calc(100svh - 190px);overflow-y:auto;overscroll-behavior:contain}
+    #titleOverlay #btnPlay{position:sticky;bottom:0;margin-top:2px}
+  }
+  /* touch: no blue flash on tap, no double-tap zoom, and no text selected by
+     six fast taps on the rack. Harmless with a mouse, so these are not behind
+     a hover:none query — that query can never be true in a desktop preview,
+     which would leave the whole block untested until it reached a phone. */
+  body{-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+  .tile,.plaque,.slot,.btn,.bdbtn,.wbox,#btnSound,.lvrow button,.statbtn,.dontshow,.relaxline{
+    -webkit-user-select:none;user-select:none;touch-action:manipulation;
+  }
+  /* a finger leaves a hover behind where a mouse does not: the lift would stick
+     to the last tile touched, so it only runs on a pointer that can hover */
+  @media (hover:none){
+    .tile:hover .critter{transform:none}
+    .tile[data-state="picked"]:hover .critter{transform:translateY(-12px) scale(1.07)}
+    .slot:hover{transform:none}
+  }
+  /* a tall phone (390x844 and up): the rules card has room to breathe but not to
+     run past the fold — it used to end 19px below the screen with START flush
+     against the edge, and a 740px-tall usable area would have hidden it outright */
+  @media (max-width:640px) and (min-height:721px){
+    #titleOverlay{padding:8px 10px 12px}
+    .hero-wrap{width:min(132px,34vw);margin:0 auto -10px}
+    .logo .l1{font-size:clamp(40px,11vmin,60px)}
+    .logo .l2{font-size:clamp(31px,8.6vmin,48px)}
+    .title-shadow{width:min(150px,38vw);height:12px}
+    /* START stays reachable on a phone whose address bar eats 100px of the
+       screen: the card scrolls inside itself and the button rides its bottom */
+    #titleOverlay .panel{padding:9px 12px 10px;max-height:calc(100svh - 296px);overflow-y:auto;overscroll-behavior:contain}
+    #titleOverlay #btnPlay{position:sticky;bottom:0;margin-top:2px}
+    #titleOverlay .cols{gap:5px;margin-bottom:7px}
+    #titleOverlay .col{padding:6px 8px}
+    #titleOverlay .col p{font-size:11.5px;line-height:1.3}
+    #titleOverlay .fine{font-size:10.5px;line-height:1.34;margin-bottom:6px}
+    #titleOverlay .relaxline{padding:5px 8px;margin-bottom:5px}
+    #titleOverlay #btnPlay{padding:12px 20px;font-size:17px}
+  }
 </style>
 </head>
 <body>
@@ -988,6 +1116,10 @@
     <div class="cloud c3"></div>
   </div>
   <div class="fireflies" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+  <div id="tapStart" role="button" tabindex="0" aria-label="Tap to start with sound">
+    <span class="tapbang">Tap to stomp</span>
+    <span class="tapfine">sound on</span>
+  </div>
   <div class="brand">
     <div class="hero-wrap">
       <div class="hero-sheet" id="heroSheet" role="img"
@@ -2483,7 +2615,8 @@ $("btnYes").addEventListener("click", ()=>{
 });
 
 $("btnPlay").addEventListener("click", ()=>{
-  if ($("dontShow").checked) store.set("ss_skip_howto", "1");
+  // Persist both states: unchecking has to undo an earlier "don't show again".
+  store.set("ss_skip_howto", $("dontShow").checked ? "1" : "0");
   els.titleOverlay.classList.add("hidden");
   if (howtoReopened){
     howtoReopened = false;
@@ -2531,7 +2664,14 @@ document.addEventListener("keydown", e=>{
 $("relaxedBox").checked = relaxed;
 $("relaxedBox").addEventListener("change", ()=> setRelaxed($("relaxedBox").checked, true));
 
-if (store.get("ss_skip_howto", "0") === "1") els.titleOverlay.classList.add("hidden");
+// "Don't show this again" used to be a one-way door: once checked the intro
+// was gone for good, and the ? card deliberately does not replay it. `?intro=1`
+// forces the title back and leaves the box unchecked, so pressing START clears
+// the saved skip instead of quietly keeping it.
+const FORCE_INTRO = new URLSearchParams(location.search).has("intro");
+const SKIP_HOWTO = store.get("ss_skip_howto", "0") === "1";
+$("dontShow").checked = SKIP_HOWTO && !FORCE_INTRO;
+if (SKIP_HOWTO && !FORCE_INTRO) els.titleOverlay.classList.add("hidden");
 
 /* ---------------- title sequence ---------------- */
 // SHIT lands with a splat and the announcer says it; STOMPERS stomps in when
@@ -2560,7 +2700,7 @@ document.addEventListener("ss-slam", e=>{
   else { noise(.22, .20, 420); tone(90, .20, "sine", .14, 44); }
 });
 
-(function titleSlam(){
+function titleSlam(){
   const ov = els.titleOverlay;
   if (ov.classList.contains("hidden")) return;
   const brand = ov.querySelector(".brand");
@@ -2626,7 +2766,54 @@ document.addEventListener("ss-slam", e=>{
 
   // if anything above fails to fire, the card must still appear
   setTimeout(revealCard, 10000);
-})();
+}
+
+/* ---------------- the tap gate ---------------- */
+// Sound needs one interaction. Chrome and Safari keep every AudioContext
+// suspended, and refuse audio.play(), until the page has been touched; a new
+// origin has no media-engagement pass to fall back on either. So the intro used
+// to run its full ten seconds in silence — announcer clips blocked, slam thuds
+// muted, fly-in score silent — and the gesture that unlocked sound was START,
+// long after the show was over. Ask before the show instead: one tap unlocks
+// audio and starts it, so the voice and the score land with the animation.
+// ?gate=1 forces the gate so it can be tested on a browser that already allows
+// autoplay.
+const FORCE_GATE = new URLSearchParams(location.search).has("gate");
+const tapGate = $("tapStart");
+let showStarted = false;
+function startShow(){
+  if (showStarted) return;
+  showStarted = true;
+  if (tapGate) tapGate.classList.add("gone");
+  titleSlam();
+}
+function soundUnlocked(){
+  if (muted) return true;                        // nothing to unlock; run it silent
+  let c = null;
+  try { c = audio(); } catch (e) { return true; } // no WebAudio at all: nothing to wait for
+  return !!c && c.state === "running";
+}
+if (els.titleOverlay.classList.contains("hidden")){
+  if (tapGate) tapGate.classList.add("gone");    // "don't show this again": no show, no gate
+} else if (!FORCE_GATE && soundUnlocked()){
+  startShow();                                   // this browser already allows sound
+} else {
+  const go = ()=>{
+    const c = audio();
+    if (c && c.state === "suspended") c.resume();
+    startShow();
+  };
+  tapGate.addEventListener("pointerdown", go);
+  tapGate.addEventListener("keydown", e=>{
+    if (e.key === "Enter" || e.key === " "){ e.preventDefault(); go(); }
+  });
+  // the gate covers the whole screen, so a keypress anywhere means the same
+  // thing; it stops mattering the moment the show starts
+  document.addEventListener("keydown", e=>{
+    if (showStarted) return;
+    if (e.key === "Enter" || e.key === " "){ e.preventDefault(); go(); }
+  });
+}
 shownScore = 0;
 setupRound();
 </script>
