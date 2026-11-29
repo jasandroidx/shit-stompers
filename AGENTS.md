@@ -356,13 +356,20 @@ video's own track, inlined by the build as `__MUSIC__`); it stops on START. The
 tune under play is `audio/music/train-beat.mp3`: a 140 BPM G-major banjo train
 beat, 16 bars (27.43s), rendered offline by `drafts/train-beat.py` and inlined the
 same way. It is decoded once onto the effects' AudioContext and looped from a
-buffer source at `MUSIC.level` (0.24), so the loop is sample-accurate — the render
+buffer source at `MUSIC.level` (0.16), so the loop is sample-accurate — the render
 wraps every note tail and the reverb tail into the top of the file, so there is no
 seam and no fade. It starts on START or the first tile click, stops with the mute
 toggle, and drops to 30% while Crappy speaks (`duckMusic`, called from `speak` and
 the announcer). `window.ssMusic` exposes `.on` and `.step` for tests. To change the
 tune, re-render with the script (or drop a new mp3 in `audio/music/`); `startMusic`
 reads the `train-beat` key and the build asserts that key exists.
+
+The HUD has a **music-only switch** next to the speaker: `#btnMusic`, persisted as
+`ss_music` (default on), with a slash through the note when off. It stops the tunes
+and the fly-in score without touching the effects or the voice; the speaker button
+still mutes everything. Level is set by measurement, not taste: the track is
+-18 dBFS RMS and Crappy's voice about -17.5, so 0.16 puts the tune roughly 16 dB
+under him. Do not raise it past ~0.25 without re-measuring.
 
 `window.ssSfx` is the live buffer map — `ssSfx.tap.buffer` means it decoded.
 

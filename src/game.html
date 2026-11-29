@@ -75,12 +75,18 @@
   #score{color:#a8e88f}
   #score.pop{animation:scorePop .32s ease-out}
   .sub{font-size:10px;letter-spacing:1px;color:#a98a63;font-weight:700;white-space:nowrap}
-  #btnSound{
-    flex:0 0 auto;align-self:center;width:34px;height:34px;border-radius:9px;
+  #btnSound, #btnMusic{
+    flex:0 0 auto;align-self:center;position:relative;width:34px;height:34px;border-radius:9px;
     border:2px solid #7a4a21;background:rgba(0,0,0,.25);color:var(--cream);
     font-size:15px;cursor:pointer;line-height:1;margin-left:2px;
   }
-  #btnSound:hover{background:rgba(246,196,83,.15)}
+  #btnSound:hover, #btnMusic:hover{background:rgba(246,196,83,.15)}
+  /* music-only switch: dimmed with a slash through the note when it is off */
+  #btnMusic.off{opacity:.55}
+  #btnMusic.off::after{
+    content:"";position:absolute;left:5px;right:5px;top:calc(50% - 1px);height:2px;
+    background:#ff9a7a;border-radius:2px;transform:rotate(-45deg);
+  }
   .lvrow{display:flex;align-items:center;gap:3px}
   .lvrow button{
     width:17px;height:17px;padding:0;border-radius:4px;border:1px solid rgba(255,217,138,.45);
@@ -890,7 +896,7 @@
     .label{font-size:8.5px;letter-spacing:1px}
     .value{font-size:19px}
     .sub{font-size:8.5px;letter-spacing:.5px}
-    #btnSound{width:26px;height:26px;font-size:12px;border-radius:7px}
+    #btnSound, #btnMusic{width:26px;height:26px;font-size:12px;border-radius:7px}
     #tiles{grid-template-columns:repeat(6,1fr);gap:3px}
     .tile .critter{max-width:100%}
     .plaque{width:100%;height:46px;font-size:25px;border-radius:6px;box-shadow:0 3px 0 #5b3417, inset 0 1px 0 #fff8e2}
@@ -967,7 +973,7 @@
     .value{font-size:18px}
     .label{font-size:8px;letter-spacing:.6px}
     .sub{font-size:8px;letter-spacing:.4px}
-    #btnSound{width:24px;height:24px;font-size:11px}
+    #btnSound, #btnMusic{width:24px;height:24px;font-size:11px}
     .lvrow button{width:20px;height:20px}
     .lvrow b{font-size:15px;min-width:10px}
     #staging{min-height:50px;padding:6px 8px 11px}
@@ -1013,7 +1019,7 @@
      a hover:none query — that query can never be true in a desktop preview,
      which would leave the whole block untested until it reached a phone. */
   body{-webkit-tap-highlight-color:transparent;touch-action:manipulation}
-  .tile,.plaque,.slot,.btn,.bdbtn,.wbox,#btnSound,.lvrow button,.statbtn,.dontshow,.relaxline{
+  .tile,.plaque,.slot,.btn,.bdbtn,.wbox,#btnSound,#btnMusic,.lvrow button,.statbtn,.dontshow,.relaxline{
     -webkit-user-select:none;user-select:none;touch-action:manipulation;
   }
   /* a finger leaves a hover behind where a mouse does not: the lift would stick
@@ -1055,6 +1061,7 @@
     <div class="stat"><span class="label">Score</span><span class="value" id="score">0</span><span class="sub" id="gameTotal">game 0</span></div>
     <div class="stat jar" id="jarStat" title="Swear jar"><span class="label">Swear</span><span class="value" id="jarVal">$0.00</span></div>
     <button id="btnSound" type="button" aria-label="Toggle sound">&#128266;</button>
+    <button id="btnMusic" type="button" aria-label="Toggle music" aria-pressed="true" title="Music on">&#127925;</button>
   </header>
 
   <div id="stagingWrap">
@@ -1518,6 +1525,9 @@ const sfx = {
 // drafts/train-beat.py and inlined by the build as MUSIC_URIS["train-beat"].
 // It is decoded onto the same AudioContext as the effects and looped from a
 // buffer source, so it ducks under Crappy's voice and stops with the mute toggle.
+// Music has its own switch (#btnMusic, ss_music): the speaker button mutes
+// everything, this one mutes only the tunes.
+let musicOn = store.get("ss_music", "1") !== "0";
 const MUSIC_URIS = __MUSIC__;
 let flyinAudio = null;
 // The title's own score, cut out of crappy-superhero-flyin.mp4 — the music the
@@ -1525,7 +1535,7 @@ let flyinAudio = null;
 // first-ever visit may keep this quiet; the porch tune below starts on START or
 // the first tile, so there is always music once the player touches anything.
 function playFlyinScore(){
-  if (muted || !MUSIC_URIS.flyin) return;
+  if (muted || !musicOn || !MUSIC_URIS.flyin) return;
   if (!flyinAudio){ flyinAudio = new Audio(MUSIC_URIS.flyin); flyinAudio.volume = 0.5; }
   try { flyinAudio.currentTime = 0; } catch(e) {}
   const p = flyinAudio.play();
@@ -1541,7 +1551,7 @@ function stopFlyinScore(){
     else a.volume = v;
   }, 60);
 }
-const MUSIC = { on: false, src: null, buf: undefined, gain: null, level: 0.24, step: 0 };
+const MUSIC = { on: false, src: null, buf: undefined, gain: null, level: 0.16, step: 0 };
 function musicBus(){
   const c = audio(); if (!c) return null;
   if (!MUSIC.gain){
@@ -1568,7 +1578,7 @@ function musicBegin(){
   MUSIC.step++;
 }
 function startMusic(){
-  if (MUSIC.on) return;
+  if (!musicOn || MUSIC.on) return;
   const c = audio(); if (!c) return;
   musicBus();
   MUSIC.on = true;
@@ -1611,6 +1621,24 @@ $("btnSound").addEventListener("click", ()=>{
   if (muted){ stopVoice(); stopMusic(); } else { sfx.pop(); startMusic(); }
 });
 $("btnSound").textContent = muted ? "🔇" : "🔊";
+
+// The music switch. It does not touch the effects or Crappy's voice — that is
+// what the speaker button is for — so a player can keep the stomps and lose the
+// tune. Persisted as ss_music; the fly-in score obeys it too.
+function paintMusicButton(){
+  const b = $("btnMusic");
+  b.classList.toggle("off", !musicOn);
+  b.setAttribute("aria-pressed", musicOn ? "true" : "false");
+  b.title = musicOn ? "Music on — tap to turn it off" : "Music off — tap to turn it on";
+}
+$("btnMusic").addEventListener("click", ()=>{
+  musicOn = !musicOn;
+  store.set("ss_music", musicOn ? "1" : "0");
+  paintMusicButton();
+  if (!musicOn){ stopMusic(); stopFlyinScore(); }
+  else if (!muted) startMusic();
+});
+paintMusicButton();
 
 function say(text, kind){
   els.msg.textContent = text;
