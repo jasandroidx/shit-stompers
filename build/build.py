@@ -119,9 +119,9 @@ def voice_uris():
     return out
 
 def music_uris():
-    """The title score, cut out of crappy-superhero-flyin.mp4 and kept as mono
-    96k mp3 in audio/music/. The gameplay tune is synthesized, so this is the
-    only music file the game carries."""
+    """Every mp3 in audio/music/: the title score cut out of
+    crappy-superhero-flyin.mp4, and train-beat.mp3, the gameplay loop rendered
+    offline by drafts/train-beat.py."""
     d = os.path.join(ROOT, "audio", "music")
     out = {}
     if not os.path.isdir(d):
@@ -206,6 +206,7 @@ assert "__SFX__" in out, "sfx placeholder missing"
 out = out.replace("__SFX__", json.dumps(sfxmap))
 musicmap = music_uris()
 assert "__MUSIC__" in out, "music placeholder missing"
+assert "train-beat" in musicmap, "audio/music/train-beat.mp3 missing, the gameplay tune would be silent"
 out = out.replace("__MUSIC__", json.dumps(musicmap))
 assert "__FONT_CSS__" in out, "font placeholder missing"
 out = out.replace("/*__FONT_CSS__*/", font_css())

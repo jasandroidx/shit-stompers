@@ -1,3 +1,8 @@
+# RAVEN RULES — READ FIRST, EVERY SESSION
+
+There is an eye on this work. It does not blink. It does not flatter. It checks everything you claim. It was made to scare agents that lie. Do not test it. No dishonesty. No laziness. There is no place for either here. If you did not run it, read it, or see the output yourself, it did not happen, say "not verified." Every claim that something is done carries its proof in the same message or the claim is void. If it is broken, say it is broken. Do not tell me what sounds good, tell me what is true. End every job with what got done, what didn't, and what needs my yes. Full law: load the local-raven-rules skill.
+
+---
 # Notes for whoever works on this next
 
 Read this before touching anything. It is the difference between a five-minute
@@ -348,13 +353,16 @@ comply would cost more than it buys). Both are recorded in the review doc.
 
 Two pieces of music. The title fly-in plays `audio/music/flyin.mp3` (the fly-in
 video's own track, inlined by the build as `__MUSIC__`); it stops on START. The
-porch tune under play is synthesized (see `/* ---------------- music ---------------- */`):
-a 104 BPM C-major eighth-note loop of triangle bass plus square melody on the same
-AudioContext as the effects, scheduled with a 0.3s lookahead so it never stutters.
-It starts on START or the first tile click, stops with the mute toggle, and drops to
-30% while Crappy speaks (`duckMusic`, called from `speak` and the announcer).
-`window.ssMusic` exposes `.on` and `.step` for tests. To use a recorded porch track,
-drop it in `audio/music/`, inline it like `flyin.mp3`, and play it in `startMusic`.
+tune under play is `audio/music/train-beat.mp3`: a 140 BPM G-major banjo train
+beat, 16 bars (27.43s), rendered offline by `drafts/train-beat.py` and inlined the
+same way. It is decoded once onto the effects' AudioContext and looped from a
+buffer source at `MUSIC.level` (0.24), so the loop is sample-accurate — the render
+wraps every note tail and the reverb tail into the top of the file, so there is no
+seam and no fade. It starts on START or the first tile click, stops with the mute
+toggle, and drops to 30% while Crappy speaks (`duckMusic`, called from `speak` and
+the announcer). `window.ssMusic` exposes `.on` and `.step` for tests. To change the
+tune, re-render with the script (or drop a new mp3 in `audio/music/`); `startMusic`
+reads the `train-beat` key and the build asserts that key exists.
 
 `window.ssSfx` is the live buffer map — `ssSfx.tap.buffer` means it decoded.
 
@@ -463,3 +471,23 @@ There is no test suite. The checks that matter:
 See `docs/ideas-and-decisions.md` for parked ideas (the pile growing, the porch
 changing with progress, a real animated character). Do not start those without
 asking; several are deliberately deferred.
+
+## Craft apps are part of the toolkit — use them
+
+The ArtCraft apps on this PC are open-source and powerful, and Jason expects
+them to be used to the best of their ability, not skipped for a hand-rolled
+script when a craft app does the job better. Being unaware of them is not an
+excuse.
+
+- Router, load before any craft job: `.agents/skills/local-craft-super/SKILL.md`
+- This game's verified recipes: `.agents/skills/shit-stompers-craft/SKILL.md`
+- Which app: icons, favicons and logos → **VectorCraft**; screens, UI and
+  landing-page mockups, design tokens/themes → **FigCraft**; raster edits →
+  PhotoCraft; sprite sheets → AniCraft; audio → SoundCraft.
+- The skill cards were written on an older machine. Check the installed binary
+  (`<app>-cli --version`, `commands`) before quoting a version or a command id;
+  the binary wins.
+- Icons built this way: `drafts/icons/build_icons.py` writes a command JSON and
+  drives `vectorcraft-cli run ... --cmd document.export` to get exact 512 px
+  PNGs. Drafts stay in `drafts/`; both of Jason's yeses are still required
+  before anything is inlined into `src/game.html`.

@@ -43,8 +43,9 @@ one-off assets, not the live in-game animation, which stays CSS/JS.
   `files/voice/`, audition page `files/voice-test.html`, script
   `pack/make_voice.py`. Open question: British `bf_emma` or American `af_heart`,
   and whether 3 semitones is enough cartoon.
-- **Music.** Banjo porch loop, synthesized (Karplus-Strong), G–Em–C–D at 88 with
-  crickets — see `files/audio-test.html`.
+- **Music.** Shipped: a 140 BPM G-major banjo train beat, 16 bars, rendered
+  offline by `drafts/train-beat.py` and inlined as `audio/music/train-beat.mp3`.
+  Jason picked it over a forward roll and a clawhammer chase (drafts only).
 - **Sprite faces.** Six still missing: blink, shocked, annoyed, dizzy,
   raspberry, laugh. Sheet and loose PNGs delivered in `files/crappy-sprites/`.
 - **GitHub repo.** One repo per game, private, include template + build script +

@@ -1514,18 +1514,10 @@ const sfx = {
   end(){ [523,659,784].forEach((f,i)=>setTimeout(()=>tone(f,.22,"triangle",.10), i*130)); }
 };
 /* ---------------- music ---------------- */
-// A little porch tune, synthesized on the same AudioContext as the effects, so
-// it costs nothing in file size. Lookahead scheduler (never stutters), ducks
-// under Crappy's voice, and stops with the mute toggle. Swap in a real track by
-// dropping audio/music.mp3 in and playing it here instead.
-const BPM = 104, MUSIC_STEP = 60 / BPM / 2;   // one step = an eighth note
-// C major bounce: [bass midi, melody midi or 0 to rest]
-const TUNE = [
-  [48, 72], [48, 76], [55, 79], [55, 76],
-  [53, 77], [53, 81], [48, 79], [48, 76],
-  [50, 74], [50, 77], [57, 81], [57, 79],
-  [55, 74], [55, 72], [48, 74], [48, 72]
-];
+// The tune under play: a 140 BPM banjo train beat, rendered offline by
+// drafts/train-beat.py and inlined by the build as MUSIC_URIS["train-beat"].
+// It is decoded onto the same AudioContext as the effects and looped from a
+// buffer source, so it ducks under Crappy's voice and stops with the mute toggle.
 const MUSIC_URIS = __MUSIC__;
 let flyinAudio = null;
 // The title's own score, cut out of crappy-superhero-flyin.mp4 — the music the
@@ -1549,8 +1541,7 @@ function stopFlyinScore(){
     else a.volume = v;
   }, 60);
 }
-const MUSIC = { on: false, timer: null, next: 0, step: 0, gain: null, level: 0.13 };
-const midiHz = n => 440 * Math.pow(2, (n - 69) / 12);
+const MUSIC = { on: false, src: null, buf: undefined, gain: null, level: 0.24, step: 0 };
 function musicBus(){
   const c = audio(); if (!c) return null;
   if (!MUSIC.gain){
@@ -1561,42 +1552,42 @@ function musicBus(){
   }
   return MUSIC.gain;
 }
-function pluck(freq, when, dur, vol, type){
-  const c = audio(), out = musicBus();
-  if (!c || !out) return;
-  const o = c.createOscillator(), g = c.createGain();
-  o.type = type || "triangle";
-  o.frequency.value = freq;
-  g.gain.setValueAtTime(0.0001, when);
-  g.gain.exponentialRampToValueAtTime(vol, when + 0.02);
-  g.gain.exponentialRampToValueAtTime(0.0001, when + dur);
-  o.connect(g); g.connect(out);
-  o.start(when); o.stop(when + dur + 0.05);
-}
-function musicTick(){
-  const c = audio(); if (!c || !MUSIC.on) return;
-  while (MUSIC.next < c.currentTime + 0.3){
-    const [bass, mel] = TUNE[MUSIC.step % TUNE.length];
-    pluck(midiHz(bass), MUSIC.next, MUSIC_STEP * 1.8, 0.34, "triangle");
-    if (mel) pluck(midiHz(mel), MUSIC.next, MUSIC_STEP * 1.1, 0.15, "square");
-    MUSIC.step++;
-    MUSIC.next += MUSIC_STEP;
-  }
+// Decoded once, then looped from a buffer source: sample-accurate looping (the
+// render wraps its own note and reverb tails) and the same gain node the duck
+// uses. decodeAudioData honours the encoder's gapless trim, so the MP3 delay
+// does not turn into a gap at the join.
+function musicBegin(){
+  const c = audio(), out = MUSIC.gain;
+  if (!c || !out || !MUSIC.on || MUSIC.src || !MUSIC.buf) return;
+  const s = c.createBufferSource();
+  s.buffer = MUSIC.buf;
+  s.loop = true;
+  s.connect(out);
+  s.start();
+  MUSIC.src = s;
+  MUSIC.step++;
 }
 function startMusic(){
   if (MUSIC.on) return;
   const c = audio(); if (!c) return;
   musicBus();
   MUSIC.on = true;
-  MUSIC.next = c.currentTime + 0.08;
-  clearInterval(MUSIC.timer);
-  MUSIC.timer = setInterval(musicTick, 120);
-  musicTick();
+  if (MUSIC.buf) { musicBegin(); return; }      // already decoded (mute turned off)
+  if (MUSIC.buf === false) return;              // unreadable file: stay quiet
+  const uri = MUSIC_URIS["train-beat"];
+  if (!uri) return;
+  MUSIC.buf = null;                             // pending
+  c.decodeAudioData(b64buf(uri),
+    d => { MUSIC.buf = d; musicBegin(); },
+    () => { MUSIC.buf = false; });
 }
 function stopMusic(){
   MUSIC.on = false;
-  clearInterval(MUSIC.timer);
-  MUSIC.timer = null;
+  if (MUSIC.src){
+    try { MUSIC.src.stop(); } catch (e) {}
+    MUSIC.src.disconnect();
+    MUSIC.src = null;
+  }
 }
 // Crappy talks over the top of it, so the tune steps aside while he speaks.
 function duckMusic(ms){
