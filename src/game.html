@@ -87,6 +87,11 @@
     content:"";position:absolute;left:5px;right:5px;top:calc(50% - 1px);height:2px;
     background:#ff9a7a;border-radius:2px;transform:rotate(-45deg);
   }
+  /* No sound controls before play. The title card covers the HUD and is its own
+     screen, so the speaker and music switches are hidden — not just covered —
+     which also keeps them out of the tab order. They appear with the board. */
+  body:has(#titleOverlay:not(.hidden)) #btnSound,
+  body:has(#titleOverlay:not(.hidden)) #btnMusic{visibility:hidden;pointer-events:none}
   .lvrow{display:flex;align-items:center;gap:3px}
   .lvrow button{
     width:17px;height:17px;padding:0;border-radius:4px;border:1px solid rgba(255,217,138,.45);
@@ -1521,12 +1526,17 @@ const sfx = {
   end(){ [523,659,784].forEach((f,i)=>setTimeout(()=>tone(f,.22,"triangle",.10), i*130)); }
 };
 /* ---------------- music ---------------- */
-// The tune under play: a 140 BPM banjo train beat, rendered offline by
-// drafts/train-beat.py and inlined by the build as MUSIC_URIS["train-beat"].
-// It is decoded onto the same AudioContext as the effects and looped from a
-// buffer source, so it ducks under Crappy's voice and stops with the mute toggle.
+// Two tunes. train-beat is the bed under play: a 140 BPM banjo train beat,
+// rendered offline by drafts/train-beat.py and inlined by the build as
+// MUSIC_URIS["train-beat"]. It belongs to play and nothing else — `inGame()`
+// gates it — and the loop stops for the pause overlay and the round summary. It
+// is decoded onto the same AudioContext as the effects and looped from a buffer
+// source, so it ducks under Crappy's voice and follows the mute switch.
+// flyin is the title's own score, cut out of crappy-superhero-flyin.mp4: the
+// title show plays it as the hero lands, exactly as it always has.
 // Music has its own switch (#btnMusic, ss_music): the speaker button mutes
-// everything, this one mutes only the tunes.
+// everything, this one mutes only the tunes (both of them). Both switches are
+// in the HUD, which the title card covers, so they only exist in-game.
 let musicOn = store.get("ss_music", "1") !== "0";
 const MUSIC_URIS = __MUSIC__;
 let flyinAudio = null;
@@ -1550,6 +1560,12 @@ function stopFlyinScore(){
     if (v <= 0.02){ clearInterval(fade); a.pause(); a.currentTime = 0; a.volume = 0.5; }
     else a.volume = v;
   }, 60);
+}
+// In-game means the board is in front of the player and the round is live:
+// no title card, not paused, not looking at the round summary.
+function inGame(){
+  return !!els.titleOverlay && els.titleOverlay.classList.contains("hidden")
+    && !paused && !ended;
 }
 const MUSIC = { on: false, src: null, buf: undefined, gain: null, level: 0.16, step: 0 };
 function musicBus(){
@@ -1578,7 +1594,7 @@ function musicBegin(){
   MUSIC.step++;
 }
 function startMusic(){
-  if (!musicOn || MUSIC.on) return;
+  if (!musicOn || MUSIC.on || !inGame()) return;
   const c = audio(); if (!c) return;
   musicBus();
   MUSIC.on = true;
@@ -1624,7 +1640,8 @@ $("btnSound").textContent = muted ? "🔇" : "🔊";
 
 // The music switch. It does not touch the effects or Crappy's voice — that is
 // what the speaker button is for — so a player can keep the stomps and lose the
-// tune. Persisted as ss_music; the fly-in score obeys it too.
+// tune. Persisted as ss_music; the fly-in score obeys it too. Both switches are
+// only reachable in-game.
 function paintMusicButton(){
   const b = $("btnMusic");
   b.classList.toggle("off", !musicOn);
@@ -1845,6 +1862,10 @@ function setupRound(reuse){
   $("bonusBox").hidden = true;
   $("goldCard").hidden = true;
   $("goldTxt").textContent = "";
+  // A round is in-game the moment it is dealt, so bring the bed back if the
+  // last round's summary stopped it. inGame() is false while the title card is
+  // up, so the first deal of the session still starts nothing.
+  startMusic();
 }
 
 function buildTiles(){
@@ -2444,6 +2465,7 @@ function setPaused(on){
   paused = on;
   if (paused){
     clearInterval(timerId); timerId = null;
+    stopMusic();                 // paused is not in-game
     $("pauseOverlay").classList.remove("hidden");
     $("btnPause").setAttribute("aria-pressed", "true");
   } else {
@@ -2451,6 +2473,7 @@ function setPaused(on){
     $("btnPause").setAttribute("aria-pressed", "false");
     lastWordAt = Date.now();
     if (started) startTimer();
+    startMusic();
   }
 }
 
@@ -2482,6 +2505,7 @@ function endRound(allFound, reason){
   ended = true;
   endReason = reason || (allFound ? "clear" : "time");
   clearInterval(timerId); timerId = null;
+  stopMusic();                 // the summary is not in-game
   staged = [];                 // any half-built word goes back on the rack
   roundTimeBonus = allFound && !relaxed ? timeLeft * 2 : 0;
   const beaten = found.size >= boardTarget;
@@ -2562,6 +2586,7 @@ let howtoReopened = false;
 // back. This reopens the same card without replaying the intro.
 function showHowto(){
   if (started && !ended && !paused) setPaused(true);
+  stopMusic();                 // the rules card is not in-game
   howtoReopened = true;
   $("btnPlay").textContent = "Back to the game \u203a";
   $("pauseOverlay").classList.add("hidden");
@@ -2643,6 +2668,7 @@ $("btnPlay").addEventListener("click", ()=>{
     // setPaused ignores false when the round was not paused, so the rules can
     // be closed before a round starts without starting a clock
     if (started && !ended) setPaused(false);
+    startMusic();
     return;
   }
   stopFlyinScore();

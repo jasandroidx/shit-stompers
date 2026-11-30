@@ -351,25 +351,40 @@ comply would cost more than it buys). Both are recorded in the review doc.
 
 ## Music
 
-Two pieces of music. The title fly-in plays `audio/music/flyin.mp3` (the fly-in
-video's own track, inlined by the build as `__MUSIC__`); it stops on START. The
-tune under play is `audio/music/train-beat.mp3`: a 140 BPM G-major banjo train
-beat, 16 bars (27.43s), rendered offline by `drafts/train-beat.py` and inlined the
-same way. It is decoded once onto the effects' AudioContext and looped from a
-buffer source at `MUSIC.level` (0.16), so the loop is sample-accurate — the render
-wraps every note tail and the reverb tail into the top of the file, so there is no
-seam and no fade. It starts on START or the first tile click, stops with the mute
-toggle, and drops to 30% while Crappy speaks (`duckMusic`, called from `speak` and
-the announcer). `window.ssMusic` exposes `.on` and `.step` for tests. To change the
-tune, re-render with the script (or drop a new mp3 in `audio/music/`); `startMusic`
+Two tunes, one rule between them: the gameplay bed belongs to play, the title
+score belongs to the title.
+
+`audio/music/train-beat.mp3` is a
+140 BPM G-major banjo train beat, 16 bars (27.43s), rendered offline by
+`drafts/train-beat.py` and inlined by the build as `__MUSIC__`. It is decoded
+once onto the effects' AudioContext and looped from a buffer source at
+`MUSIC.level` (0.16), so the loop is sample-accurate — the render wraps every
+note tail and the reverb tail into the top of the file, so there is no seam and
+no fade. `inGame()` gates it: title card hidden, not paused, round not ended. It
+starts on START or the first tile click, stops on pause, on opening the rules and
+at the round summary, and comes back when play resumes. It drops to 30% while
+Crappy speaks (`duckMusic`, called from `speak` and the announcer).
+`window.ssMusic` exposes `.on` and `.step` for tests. To change the tune,
+re-render with the script (or drop a new mp3 in `audio/music/`); `startMusic`
 reads the `train-beat` key and the build asserts that key exists.
 
+`audio/music/flyin.mp3` (10.03s) is the title's score, cut out of
+`crappy-superhero-flyin.mp4` — the music the fly-in strip was animated to.
+`playFlyinScore()` starts it when the hero's `.fly` class lands and
+`stopFlyinScore()` fades it out (0.5 → 0 in 60ms steps) on START and when the
+music switch goes off; `duckMusic()` drops it to 0.16 while Crappy speaks. It
+does **not** obey `inGame()` — it is the one piece of music that plays before
+play, and that is deliberate: the title does what it always did. It is inlined
+like the other track, so both keys exist in `MUSIC_URIS`.
+
 The HUD has a **music-only switch** next to the speaker: `#btnMusic`, persisted as
-`ss_music` (default on), with a slash through the note when off. It stops the tunes
-and the fly-in score without touching the effects or the voice; the speaker button
-still mutes everything. Level is set by measurement, not taste: the track is
--18 dBFS RMS and Crappy's voice about -17.5, so 0.16 puts the tune roughly 16 dB
-under him. Do not raise it past ~0.25 without re-measuring.
+`ss_music` (default on), with a slash through the note when off. It stops the tune
+without touching the effects or the voice; the speaker button still mutes
+everything. Both switches are HUD-only and are hidden with `visibility` (so they
+leave the tab order too) while the title card is up — they exist in-game, nowhere
+else. Level is set by measurement, not taste: the track is -18 dBFS RMS and
+Crappy's voice about -17.5, so 0.16 puts the tune roughly 16 dB under him. Do not
+raise it past ~0.25 without re-measuring.
 
 `window.ssSfx` is the live buffer map — `ssSfx.tap.buffer` means it decoded.
 

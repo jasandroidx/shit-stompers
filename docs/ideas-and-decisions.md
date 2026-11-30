@@ -46,6 +46,9 @@ one-off assets, not the live in-game animation, which stays CSS/JS.
 - **Music.** Shipped: a 140 BPM G-major banjo train beat, 16 bars, rendered
   offline by `drafts/train-beat.py` and inlined as `audio/music/train-beat.mp3`.
   Jason picked it over a forward roll and a clawhammer chase (drafts only).
+  The loop is gameplay only: it stops on pause, rules and the summary, and the
+  sound switches only exist in-game. The title keeps its own 10s fly-in score
+  (`audio/music/flyin.mp3`), unchanged.
 - **Sprite faces.** Six still missing: blink, shocked, annoyed, dizzy,
   raspberry, laugh. Sheet and loose PNGs delivered in `files/crappy-sprites/`.
 - **GitHub repo.** One repo per game, private, include template + build script +
