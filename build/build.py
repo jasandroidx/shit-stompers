@@ -1,14 +1,21 @@
 import base64, io, json, os, re
-from PIL import Image, ImageDraw
+try:
+    from PIL import Image, ImageDraw
+    PIL_AVAILABLE = True
+except ImportError:
+    PIL_AVAILABLE = False
+    print("WARNING: PIL not available — art will be degraded")
 
-ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))   # project root
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SPRITES = os.path.join(ROOT, "assets", "sprites")
 SRC = os.path.join(ROOT, "src", "game.html")
 OUT = os.path.join(ROOT, "index.html")
 
 def cutout(path, size):
+    if not PIL_AVAILABLE:
+        print("WARNING: cutout skipped (no PIL): " + path)
+        return ""
     im = Image.open(path).convert("RGBA")
-    # knock out the flat white studio background, keeping white inside the art
     for xy in [(0, 0), (im.width - 1, 0), (0, im.height - 1), (im.width - 1, im.height - 1)]:
         ImageDraw.floodfill(im, xy, (0, 0, 0, 0), thresh=40)
     bbox = im.getbbox()
@@ -20,36 +27,39 @@ def cutout(path, size):
     return "data:image/png;base64," + base64.b64encode(buf.getvalue()).decode()
 
 def sprite(prefix, size):
+    if not PIL_AVAILABLE:
+        print("WARNING: sprite skipped (no PIL): " + prefix)
+        return ""
     hits = [f for f in os.listdir(SPRITES) if f.startswith(prefix)]
     return cutout(os.path.join(SPRITES, hits[0]), size)
 
 def png_uri(path):
-    """A ready-made PNG, inlined unchanged (the Crappy eye rig is pre-aligned)."""
     with open(path, "rb") as fh:
         return "data:image/png;base64," + base64.b64encode(fh.read()).decode()
 
 def jpeg_uri(path, width=1024, quality=78):
-    im = Image.open(path).convert("RGB")
-    if im.width > width:
-        im = im.resize((width, round(im.height * width / im.width)), Image.LANCZOS)
-    buf = io.BytesIO()
-    im.save(buf, "JPEG", quality=quality, optimize=True, progressive=True)
-    return "data:image/jpeg;base64," + base64.b64encode(buf.getvalue()).decode()
+    if PIL_AVAILABLE:
+        im = Image.open(path).convert("RGB")
+        if im.width > width:
+            im = im.resize((width, round(im.height * width / im.width)), Image.LANCZOS)
+        buf = io.BytesIO()
+        im.save(buf, "JPEG", quality=quality, optimize=True, progressive=True)
+        return "data:image/jpeg;base64," + base64.b64encode(buf.getvalue()).decode()
+    else:
+        with open(path, "rb") as fh:
+            return "data:image/jpeg;base64," + base64.b64encode(fh.read()).decode()
 
 def webp_uri(path):
     with open(path, "rb") as fh:
         return "data:image/webp;base64," + base64.b64encode(fh.read()).decode()
 
 def word_line(name, path):
-    """Rebuild one of the game's big const strings from a plain word list."""
     words = open(path, encoding="utf-8").read().split()
     return 'const %s = "' % name + " ".join(words) + '".split(" ");'
 
 dict_line = word_line("DICT", os.path.join(ROOT, "data", "dictionary.txt"))
 common_line = word_line("COMMON", os.path.join(ROOT, "data", "common.txt"))
 
-# Word order by real-world frequency, used only to rank which words go on the
-# board first and which six-letter word is the golden one.
 freq_path = os.path.join(ROOT, "data", "freq-50k.txt")
 if os.path.exists(freq_path):
     dict_words = set(re.search(r'"([^"]*)"', dict_line).group(1).split(" "))
@@ -67,8 +77,6 @@ else:
     freq_line = 'const FREQ_ORDER = "";'
     print("WARNING: freq-50k.txt missing, board order falls back to length")
 
-# Google's 20k common words, used to order the board the way a person would
-# think of the words. Only entries that are in the dictionary are kept.
 g_dict_words = set(re.search(r'"([^"]*)"', dict_line).group(1).split(" "))
 google_path = os.path.join(ROOT, "data", "google20k.txt")
 if os.path.exists(google_path):
@@ -83,8 +91,6 @@ if os.path.exists(google_path):
 else:
     google_line = 'const GOOGLE_ORDER = "";'
 
-# How obvious each word is, 0-15, one character per DICT entry (chr(33 + level)).
-# Produced by pack/score_words.py from wordfreq; omitted harmlessly if missing.
 levels_path = os.path.join(ROOT, "data", "word-levels.txt")
 levels = {}
 if os.path.exists(levels_path):
@@ -102,7 +108,6 @@ else:
     print("WARNING: word-levels.txt missing, board order falls back to word lists")
 
 def voice_uris():
-    """Jason's own voice clips, baked in so the game stays one file."""
     d = os.path.join(ROOT, "audio")
     out = {}
     if not os.path.isdir(d):
@@ -119,9 +124,6 @@ def voice_uris():
     return out
 
 def music_uris():
-    """Every mp3 in audio/music/: the title score cut out of
-    crappy-superhero-flyin.mp4, and train-beat.mp3, the gameplay loop rendered
-    offline by drafts/train-beat.py."""
     d = os.path.join(ROOT, "audio", "music")
     out = {}
     if not os.path.isdir(d):
@@ -134,8 +136,6 @@ def music_uris():
     return out
 
 def sfx_uris():
-    """Short recorded effects: tile click, right/wrong word, shake, six-letter
-    word, golden powerup, idle nudge. Mono 96k mp3 from audio/sfx/."""
     d = os.path.join(ROOT, "audio", "sfx")
     out = {}
     if not os.path.isdir(d):
@@ -148,11 +148,6 @@ def sfx_uris():
     return out
 
 def font_css():
-    """Title/menu type from fonts/, base64'd so the game stays one file.
-
-    Luckiest Guy is the wordmark, Fredoka is the menu UI. Both OFL, so embedding
-    is fine. Missing files just warn — the CSS falls back to Arial Black.
-    """
     faces = [
         ("Luckiest Guy", "luckiest-guy-latin.woff2", "400"),
         ("Fredoka", "fredoka-latin.woff2", "300 700"),
@@ -177,8 +172,6 @@ tpl = open(SRC, encoding="utf-8").read()
 
 RIG = os.path.join(SPRITES, "rig")
 art = {
-    # body + irises + eyelids, split by build/make_crappy_rig.py so Crappy can
-    # move his eyes and blink. __ART_EYES__ carries the eye boxes for the JS.
     "__ART_PLAIN__": png_uri(os.path.join(RIG, "plain_body.png")),
     "__ART_IRIS__": png_uri(os.path.join(RIG, "plain_iris.png")),
     "__ART_LID__": png_uri(os.path.join(RIG, "plain_lid.png")),
@@ -206,7 +199,7 @@ assert "__SFX__" in out, "sfx placeholder missing"
 out = out.replace("__SFX__", json.dumps(sfxmap))
 musicmap = music_uris()
 assert "__MUSIC__" in out, "music placeholder missing"
-assert "train-beat" in musicmap, "audio/music/train-beat.mp3 missing, the gameplay tune would be silent"
+assert "train-beat" in musicmap, "audio/music/train-beat.mp3 missing"
 out = out.replace("__MUSIC__", json.dumps(musicmap))
 assert "__FONT_CSS__" in out, "font placeholder missing"
 out = out.replace("/*__FONT_CSS__*/", font_css())
@@ -218,8 +211,6 @@ assert "const COMMON = " in out and "const DICT = " in out and ".split(\" \");" 
 open(OUT, "w").write(out)
 print("wrote", OUT, round(len(out) / 1024), "KB")
 
-# There is a second playable copy in the root named for the game. It once sat
-# nine days stale and kept dealing its old boards, so every build refreshes it.
 COPY = os.path.join(ROOT, "Shit-Stompers.html")
 open(COPY, "w").write(out)
 print("wrote", COPY, round(len(out) / 1024), "KB")
