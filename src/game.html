@@ -68,6 +68,21 @@
   }
   .statbtn:hover .value{color:#fff}
   .statbtn:focus-visible{outline:2px solid rgba(255,217,138,.8);outline-offset:2px}
+  /* feedback box: Mom's notes to Jason, same paper-and-wood as the panels */
+  #feedbackText{
+    width:100%;min-height:110px;resize:vertical;
+    font-family:inherit;font-size:15px;line-height:1.45;color:#40260f;
+    background:linear-gradient(180deg,#fdf3d8,#e8d3a4);
+    border:2px solid #8a5227;border-radius:9px;padding:10px 12px;margin:2px 0 12px;
+    box-shadow:inset 0 2px 4px rgba(122,74,33,.20);
+  }
+  #feedbackText::placeholder{color:#a98a63}
+  /* TV / D-pad: a thick gold ring so the remote's position is always visible.
+     Ported from the APK wrapper's patch so the site build and the APK match. */
+  .tile:focus-visible,.tile:focus,.btn:focus-visible,.btn:focus,.bdbtn:focus-visible,.bdbtn:focus,.statbtn:focus-visible,#tapStart:focus-visible,.lvrow button:focus-visible,#feedbackText:focus-visible,#feedbackText:focus{
+    outline:4px solid #ffd94d;outline-offset:3px;box-shadow:0 0 0 6px rgba(255,217,77,.35), 0 0 22px rgba(246,196,83,.7);
+  }
+  .tile:focus-visible .plaque,.tile:focus .plaque{transform:translateY(-3px)}
   .label{font-size:10px;letter-spacing:2px;color:#c9a97c;font-weight:700;text-transform:uppercase;white-space:nowrap}
   .value{font-size:26px;font-weight:800;line-height:1.05;font-variant-numeric:tabular-nums;color:#fff4dc;text-shadow:0 2px 0 rgba(0,0,0,.4)}
   #time{color:#ffd98a}
@@ -1167,6 +1182,7 @@
       <span><b>Relaxed mode</b><small>No clock &mdash; take all the time you want.</small></span></label>
     <label class="dontshow"><input type="checkbox" id="dontShow"> Don&rsquo;t show this again</label>
     <button class="btn stomp" id="btnPlay" type="button">Start stomping &rsaquo;</button>
+    <div class="row" style="margin-top:10px"><button class="btn" id="btnFeedbackTitle" type="button">&#128169; Bitch at Jason</button></div>
   </div>
 </div>
 
@@ -1188,6 +1204,19 @@
     <h1>Paused</h1>
     <p class="fine">The clock is stopped. Take your time.</p>
     <div class="row"><button class="btn stomp" id="btnResume" type="button">Keep stomping &rsaquo;</button></div>
+    <div class="row" style="margin-top:10px"><button class="btn" id="btnEndGame" type="button">End game</button></div>
+    <div class="row" style="margin-top:10px"><button class="btn" id="btnFeedbackPause" type="button">&#128169; Bitch at Jason</button></div>
+  </div>
+</div>
+
+<!-- feedback: Mom's notes straight to Jason -->
+<div class="overlay hidden" id="feedbackOverlay">
+  <div class="panel small">
+    <h1>Bitch at Jason</h1>
+    <p class="fine">Tell Jason what you think &mdash; what you liked, what broke, what you want changed. It goes straight to him.</p>
+    <textarea id="feedbackText" rows="5" placeholder="Type it here, Mom&hellip;"></textarea>
+    <div class="row"><button class="btn stomp" id="btnSendFeedback" type="button">Send to Jason &rsaquo;</button></div>
+    <div class="row" style="margin-top:10px"><button class="btn" id="btnFeedbackClose" type="button">Never mind</button></div>
   </div>
 </div>
 
@@ -2520,13 +2549,15 @@ function endRound(allFound, reason){
     els.board.classList.add("reveal");
     els.revealBar.querySelector(".txt").innerHTML = reason === "level"
       ? "Skill level changed &mdash; round over. <small>Grey words are the ones you walked past.</small>"
+      : reason === "quit"
+        ? "Round ended early. <small>Grey words are the ones you walked past.</small>"
       : beaten
         ? "Board beaten! <small>You stomped " + found.size + " of " + laidOut.length + ". Grey words are the icing.</small>"
         : "Time&rsquo;s up! <small>Grey words are the ones that got away.</small>";
     els.revealBar.classList.add("show");
     ["btnEnter","btnMix","btnClear"].forEach(id=>{ $(id).disabled = true; });
     if (beaten) sfx.win(); else sfx.end();
-    speak(reason === "level" || beaten ? "nicestomp" : "almosthadit", { force: true });
+    if (reason !== "quit") speak(reason === "level" || beaten ? "nicestomp" : "almosthadit", { force: true });
   }
 }
 
@@ -2534,14 +2565,17 @@ function showSummary(allFound){
   const roundTotal = wordScore + bonusScore + goldBonus + pileBonus + roundTimeBonus;
   const beaten = allFound || found.size >= boardTarget;
   const levelEnd = endReason === "level";
+  const quitEnd = endReason === "quit";
   gameTotal += roundTotal;
-  $("endEmoji").textContent = allFound ? "🏆💩" : levelEnd ? "🔄" : beaten ? "💩" : "🥴";
-  $("endTitle").textContent = allFound ? "All stomped!" : levelEnd ? "Skill level changed" : beaten ? "Board beaten!" : relaxed ? "Round over" : "Time's up";
+  $("endEmoji").textContent = allFound ? "🏆💩" : levelEnd ? "🔄" : quitEnd ? "👋" : beaten ? "💩" : "🥴";
+  $("endTitle").textContent = allFound ? "All stomped!" : levelEnd ? "Skill level changed" : quitEnd ? "Round ended early" : beaten ? "Board beaten!" : relaxed ? "Round over" : "Time's up";
   $("endLine").textContent = allFound
     ? "You found all " + laidOut.length + " words" + (relaxed ? "" : " with " + fmtTime(timeLeft) + " to spare") +
       (bonusFound.size ? ", plus " + bonusFound.size + " secret stinker" + (bonusFound.size === 1 ? "" : "s") : "") + "."
     : levelEnd
       ? "Round over when you switched to skill " + level + ". You found " + found.size + " of " + laidOut.length + " words."
+    : quitEnd
+      ? "You ended the round early. You found " + found.size + " of " + laidOut.length + " words."
     : beaten
       ? "You stomped " + found.size + " of " + laidOut.length + " words — that's the board. The other " +
         (laidOut.length - found.size) + " were icing." +
@@ -2596,6 +2630,40 @@ function showHowto(){
 $("btnHowto").addEventListener("click", showHowto);
 $("btnPause").addEventListener("click", ()=> setPaused(!paused));
 $("btnResume").addEventListener("click", ()=> setPaused(false));
+$("btnEndGame").addEventListener("click", ()=>{
+  paused = false;   // leave pause without resuming the clock or the music
+  $("pauseOverlay").classList.add("hidden");
+  $("btnPause").setAttribute("aria-pressed", "false");
+  endRound(false, "quit");
+});
+
+// Bitch at Jason: Mom's feedback box, from the pause menu or the title
+// screen. Mailto only — no backend, no new service. The game is already
+// paused when it opens from the pause menu; from the title there is no
+// round running, so nothing to pause.
+function showFeedback(){
+  if (started && !ended && !paused) setPaused(true);
+  $("feedbackOverlay").classList.remove("hidden");
+  $("feedbackText").focus();
+}
+function closeFeedback(){
+  $("feedbackOverlay").classList.add("hidden");
+  // put the remote's focus back where she was: pause menu, or title
+  if (!$("pauseOverlay").classList.contains("hidden")) $("btnResume").focus();
+  else if (!els.titleOverlay.classList.contains("hidden")) $("btnPlay").focus();
+}
+$("btnFeedbackPause").addEventListener("click", showFeedback);
+$("btnFeedbackTitle").addEventListener("click", showFeedback);
+$("btnFeedbackClose").addEventListener("click", closeFeedback);
+$("btnSendFeedback").addEventListener("click", ()=>{
+  const text = $("feedbackText").value.trim();
+  if (!text){ $("feedbackText").focus(); return; }
+  const subject = "Shit Stompers feedback from Mom";
+  const body = text + "\n\n— sent from Shit Stompers (skill " + level + ")";
+  window.location.href = "mailto:jasonmboyd87@gmail.com?subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(body);
+  $("feedbackText").value = "";
+  closeFeedback();
+});
 $("btnReplay").addEventListener("click", ()=>{
   els.endOverlay.classList.add("hidden");
   setupRound(true);
@@ -2861,6 +2929,18 @@ if (els.titleOverlay.classList.contains("hidden")){
 }
 shownScore = 0;
 setupRound();
+</script>
+<script>
+/* TV / D-pad: ported from the APK wrapper's patch so the site build and the
+   APK match. After Start/Continue/Resume/End game, put focus on the first
+   letter tile so the remote works immediately; if focus is ever lost to
+   <body> (tiles rebuild on Shake/new round), restore it to the first tile. */
+(function(){
+  function firstTile(){ return document.querySelector('#tiles .tile:not([disabled])'); }
+  function refocus(){ if(document.activeElement===document.body){ var t=firstTile(); if(t) t.focus(); } }
+  document.addEventListener('click', function(e){ if(e.target && (e.target.id==='btnPlay'||e.target.id==='btnContinue'||e.target.id==='btnResume'||e.target.id==='btnNew'||e.target.id==='btnEndGame')) setTimeout(refocus,150); });
+  setInterval(refocus, 1200);
+})();
 </script>
 </body>
 </html>
