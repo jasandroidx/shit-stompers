@@ -161,7 +161,6 @@ amazon
 amber
 amen
 amend
-ami
 amid
 amiga
 amino
@@ -1175,7 +1174,6 @@ condos
 cone
 congo
 conn
-connor
 cons
 contra
 convex
@@ -2293,7 +2291,6 @@ gin
 ginger
 girl
 girls
-gis
 give
 given
 gives
@@ -3170,8 +3167,6 @@ lipid
 lips
 liquid
 liquor
-lira
-lis
 lisp
 list
 listed
@@ -3496,7 +3491,6 @@ might
 mighty
 mike
 mikes
-mil
 mild
 mile
 miles
@@ -3522,7 +3516,6 @@ mint
 minus
 minute
 mips
-mir
 mirage
 mirror
 mis
@@ -3803,7 +3796,6 @@ occur
 occurs
 ocean
 oceans
-och
 octave
 octet
 odd
@@ -4398,7 +4390,6 @@ radius
 rag
 rage
 raging
-rai
 raid
 raider
 rail
@@ -4505,7 +4496,6 @@ reform
 refuge
 refund
 refuse
-reg
 regain
 regal
 regard
@@ -4517,7 +4507,6 @@ region
 regret
 regs
 rehab
-rei
 reign
 reiki
 reject
@@ -4579,7 +4568,6 @@ retire
 retro
 return
 reuse
-rev
 reveal
 review
 revise
@@ -5038,7 +5026,6 @@ sides
 siding
 siege
 sierra
-sig
 sigh
 sight
 sights
@@ -5725,7 +5712,6 @@ tigers
 tight
 tights
 tiki
-til
 tile
 tiles
 till

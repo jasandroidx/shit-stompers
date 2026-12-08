@@ -526,7 +526,6 @@ airted 0
 airth 3
 airths 0
 airts 0
-airvac 0
 airway 6
 airy 6
 ais 6
@@ -815,7 +814,6 @@ ament 4
 amenta 3
 aments 0
 amerce 0
-ami 7
 amia 4
 amias 2
 amice 3
@@ -919,7 +917,6 @@ ancon 3
 ancone 0
 and 15
 andro 4
-andros 5
 ands 5
 ane 5
 anear 0
@@ -1204,7 +1201,6 @@ ares 6
 arete 4
 aretes 0
 arf 5
-arfs 0
 argal 2
 argala 0
 argali 2
@@ -1934,10 +1930,8 @@ barber 8
 barbes 3
 barbet 3
 barbie 7
-barbot 3
 barbs 6
 barbut 0
-barca 7
 barcas 2
 bard 7
 barde 3
@@ -2125,9 +2119,6 @@ bazars 0
 bazoo 2
 bazoom 0
 bazoos 0
-bazz 3
-bazzed 0
-bazzes 0
 beach 10
 beachy 5
 beacon 7
@@ -2716,7 +2707,6 @@ blag 4
 blags 0
 blague 2
 blah 8
-blaher 0
 blahs 3
 blain 5
 blains 0
@@ -2787,7 +2777,6 @@ blin 4
 blind 9
 blinds 7
 bling 6
-blings 3
 blini 3
 blinis 3
 blink 7
@@ -3252,7 +3241,6 @@ boxier 2
 boxily 0
 boxing 8
 boxla 0
-boxlas 0
 boxy 5
 boy 10
 boyar 4
@@ -3452,7 +3440,6 @@ brocks 3
 broey 0
 brogan 5
 brogue 5
-broier 0
 broil 5
 broils 2
 broke 10
@@ -4058,7 +4045,6 @@ camis 3
 camisa 3
 camise 0
 camlet 0
-cammie 4
 camo 6
 camos 3
 camp 10
@@ -4518,7 +4504,6 @@ chaff 6
 chaffs 2
 chaffy 2
 chaga 3
-chagas 5
 chai 7
 chain 9
 chaine 3
@@ -4785,10 +4770,10 @@ chomp 5
 chomps 4
 chon 5
 chonky 2
-chons 0
 chook 4
 chooks 4
 choose 10
+chooses 8
 choosy 5
 chop 8
 chopin 6
@@ -4805,7 +4790,6 @@ choric 0
 chorus 8
 chose 9
 chosen 9
-choses 5
 chott 0
 chotts 0
 chough 3
@@ -5300,7 +5284,6 @@ col 8
 cola 7
 colas 5
 colby 6
-colbys 3
 cold 10
 colder 7
 coldly 5
@@ -5450,7 +5433,6 @@ conky 3
 conn 7
 conned 6
 conner 6
-connor 8
 conns 2
 conoid 3
 cons 8
@@ -5670,7 +5652,6 @@ cotton 9
 cotype 0
 couch 8
 coude 0
-coudes 0
 cougar 7
 cough 8
 coughs 6
@@ -5744,8 +5725,6 @@ coxed 3
 coxes 3
 coxing 2
 coy 6
-coyau 0
-coyaus 0
 coydog 0
 coyed 0
 coyer 2
@@ -8254,7 +8233,6 @@ elope 5
 eloped 5
 eloper 0
 elopes 3
-els 6
 else 11
 eluant 0
 eluate 0
@@ -8494,7 +8472,6 @@ eosins 0
 epact 3
 epacts 0
 eparch 0
-epater 0
 epee 4
 epees 0
 epha 0
@@ -8612,7 +8589,6 @@ esnes 0
 espial 0
 espied 3
 espies 0
-espoir 3
 esprit 6
 espy 5
 ess 6
@@ -9501,8 +9477,6 @@ fixer 6
 fixers 5
 fixes 7
 fixing 8
-fixit 4
-fixits 0
 fixity 3
 fixt 3
 fixure 0
@@ -10314,9 +10288,6 @@ gaboon 3
 gabs 4
 gaby 6
 gach 3
-gached 0
-gacher 0
-gaches 0
 gad 6
 gadded 0
 gadder 0
@@ -10407,7 +10378,6 @@ galyac 0
 galyak 0
 gam 6
 gama 5
-gamas 0
 gamay 4
 gamays 0
 gamb 2
@@ -10719,7 +10689,6 @@ geoid 4
 geoids 0
 geotag 3
 gepik 0
-gepiks 0
 gerah 0
 gerahs 0
 gerbil 5
@@ -10794,11 +10763,9 @@ gid 5
 giddap 0
 giddy 6
 gids 3
-gie 4
 gied 0
 gieing 0
 gien 3
-gies 4
 gif 8
 gifs 7
 gift 10
@@ -10885,7 +10852,6 @@ girted 0
 girth 6
 girths 3
 girts 2
-gis 6
 gismo 3
 gismos 0
 gist 6
@@ -10908,7 +10874,6 @@ giving 10
 gizmo 5
 gizmos 5
 glace 5
-glaced 0
 glaces 3
 glacis 4
 glad 10
@@ -10992,7 +10957,6 @@ glint 5
 glints 4
 glinty 0
 glioma 5
-glisse 0
 glitch 7
 glitz 5
 glitzy 5
@@ -11684,7 +11648,6 @@ gussy 3
 gust 6
 gusted 3
 gusto 6
-gustos 0
 gusts 6
 gusty 5
 gut 8
@@ -11961,7 +11924,6 @@ hants 5
 hao 6
 haole 4
 haoles 2
-haos 0
 hap 6
 hapax 3
 haply 4
@@ -12346,7 +12308,6 @@ hiatus 7
 hic 5
 hiccup 6
 hick 5
-hicker 0
 hickey 6
 hickie 3
 hicks 7
@@ -12602,7 +12563,6 @@ hominy 4
 hommos 0
 homo 7
 homos 5
-homs 6
 homy 3
 hon 8
 honan 4
@@ -13350,7 +13310,6 @@ insure 7
 intact 8
 intake 8
 intel 8
-intels 2
 intend 8
 intent 9
 inter 8
@@ -13549,9 +13508,7 @@ jailer 5
 jailor 4
 jails 6
 jake 8
-jaker 0
 jakes 5
-jakest 0
 jalap 0
 jalaps 0
 jalop 0
@@ -13748,7 +13705,6 @@ jilted 5
 jilter 0
 jilts 2
 jiminy 4
-jimmie 6
 jimmy 9
 jimp 0
 jimper 0
@@ -14577,7 +14533,6 @@ kohls 4
 koi 6
 koine 4
 koines 0
-kois 3
 koji 5
 kojis 0
 kokam 0
@@ -15572,13 +15527,11 @@ lippy 4
 lips 9
 liquid 9
 liquor 8
-lira 6
 liras 4
 lire 6
 liri 3
 lirot 0
 liroth 0
-lis 6
 lisle 5
 lisles 0
 lisp 6
@@ -16107,7 +16060,6 @@ luvvy 0
 lux 7
 luxate 0
 luxe 6
-luxer 0
 luxes 0
 luxest 0
 luxury 9
@@ -16125,7 +16077,6 @@ lych 2
 lychee 4
 lyches 0
 lycra 5
-lycras 0
 lye 5
 lyes 3
 lying 9
@@ -16572,7 +16523,6 @@ maun 4
 maund 3
 maunds 0
 maundy 4
-mausy 0
 maut 3
 mauts 0
 mauve 5
@@ -16788,7 +16738,6 @@ merch 6
 mercs 5
 mercy 8
 merde 4
-merdes 0
 mere 8
 merely 9
 merer 0
@@ -16961,7 +16910,6 @@ mikvas 0
 mikveh 3
 mikvos 0
 mikvot 0
-mil 7
 miladi 0
 milady 5
 milage 3
@@ -16981,7 +16929,6 @@ milf 7
 milfs 6
 milia 4
 milieu 6
-miling 2
 milium 0
 milk 9
 milked 6
@@ -17002,7 +16949,6 @@ milos 6
 milpa 3
 milpas 2
 mils 5
-milt 5
 milted 0
 milter 0
 milts 0
@@ -17074,7 +17020,6 @@ mioses 0
 miosis 3
 miotic 0
 mips 5
-mir 7
 mirage 7
 mire 5
 mired 6
@@ -17150,7 +17095,6 @@ mites 6
 mither 3
 mitier 0
 mitis 3
-mitral 5
 mitre 5
 mitred 3
 mitres 3
@@ -17290,7 +17234,6 @@ molter 2
 molto 5
 molts 3
 moly 6
-molys 0
 mom 10
 mome 4
 moment 10
@@ -17588,7 +17531,6 @@ mugger 5
 muggs 3
 muggur 0
 muggy 5
-mughal 6
 mugs 6
 muhly 3
 mujik 0
@@ -17826,11 +17768,9 @@ nacre 3
 nacred 0
 nacres 0
 nada 6
-nadas 2
 nadir 6
 nadirs 0
 nae 6
-naes 3
 naevi 0
 naevus 2
 naff 4
@@ -18104,7 +18044,6 @@ newt 6
 newton 8
 newts 4
 next 11
-nexts 2
 nexus 7
 ngwee 0
 ngwees 0
@@ -18609,7 +18548,6 @@ ocean 9
 oceans 8
 ocelli 4
 ocelot 5
-och 6
 oche 3
 ocher 4
 ochers 0
@@ -19217,7 +19155,6 @@ owns 8
 owse 0
 owsen 0
 owt 4
-owts 0
 oxalic 4
 oxalis 3
 oxbow 4
@@ -19370,7 +19307,6 @@ palets 0
 pali 5
 palier 0
 paling 4
-palis 3
 palish 0
 pall 6
 palled 3
@@ -21660,7 +21596,6 @@ rags 7
 ragtag 5
 ragtop 3
 rah 6
-rai 6
 raia 3
 raias 0
 raid 8
@@ -21720,7 +21655,6 @@ ramen 7
 ramens 2
 ramet 2
 ramets 0
-rami 6
 ramie 3
 ramies 0
 ramify 2
@@ -22120,7 +22054,6 @@ redux 5
 redye 0
 redyed 0
 redyes 0
-ree 6
 reearn 0
 reebok 6
 reecho 0
@@ -22191,7 +22124,6 @@ refuge 8
 refund 8
 refuse 9
 refute 6
-reg 7
 regain 7
 regal 7
 regale 5
@@ -22234,7 +22166,6 @@ rehem 0
 rehems 0
 rehire 4
 rehung 2
-rei 6
 reif 4
 reifs 0
 reify 3
@@ -22538,7 +22469,6 @@ retype 4
 reuse 7
 reused 6
 reuses 4
-rev 8
 revamp 6
 reveal 9
 revel 6
@@ -22627,7 +22557,6 @@ rhymes 7
 rhyta 0
 rhythm 8
 rhyton 2
-ria 6
 rial 5
 rials 4
 rialto 5
@@ -22916,7 +22845,6 @@ roman 9
 romano 6
 romans 8
 romeo 7
-romeos 4
 romp 6
 romped 4
 romper 5
@@ -23439,7 +23367,6 @@ salty 7
 saluki 3
 salume 0
 salumi 3
-salut 5
 salute 7
 salve 6
 salved 3
@@ -24456,7 +24383,6 @@ shmoes 0
 shmuck 3
 shnaps 0
 shnook 0
-sho 6
 shoal 6
 shoals 6
 shoaly 0
@@ -24647,7 +24573,6 @@ sift 6
 sifted 5
 sifter 4
 sifts 4
-sig 7
 sigh 8
 sighed 6
 sigher 0
@@ -24843,7 +24768,6 @@ skalds 2
 skank 5
 skanks 4
 skanky 4
-skas 0
 skat 4
 skate 7
 skated 6
@@ -25221,8 +25145,6 @@ smolts 3
 smooch 5
 smoosh 4
 smooth 9
-smorg 0
-smorgs 0
 smote 5
 smriti 4
 smudge 6
@@ -25389,7 +25311,6 @@ soca 5
 socage 3
 socas 0
 soccer 9
-soces 0
 social 11
 sock 7
 socked 5
@@ -25410,7 +25331,6 @@ soddy 4
 sodic 3
 sodium 8
 sodom 6
-sodoms 0
 sodomy 6
 sods 5
 soever 3
@@ -25645,7 +25565,6 @@ soy 7
 soya 5
 soyas 0
 soys 2
-soyuz 6
 sozin 3
 sozine 0
 sozins 0
@@ -26461,8 +26380,6 @@ suer 3
 suers 0
 sues 6
 suet 5
-suete 0
-suetes 0
 suets 0
 suety 0
 suffer 9
@@ -26515,7 +26432,6 @@ sumac 5
 sumach 2
 sumacs 0
 sumi 5
-sumis 0
 summa 6
 summae 0
 summas 0
@@ -26923,7 +26839,6 @@ talent 9
 taler 3
 talers 2
 tales 8
-tali 5
 talion 3
 talk 11
 talked 9
@@ -27088,7 +27003,6 @@ tasses 0
 tasset 0
 tassie 4
 tasso 4
-tassos 3
 taste 9
 tasted 7
 taster 5
@@ -27494,7 +27408,6 @@ thesps 0
 theta 6
 thetas 3
 thetic 2
-thetri 0
 thew 4
 thews 0
 thewy 0
@@ -27686,7 +27599,6 @@ tiki 6
 tikis 3
 tikka 5
 tikkas 0
-til 8
 tilak 5
 tilaks 0
 tilde 4
@@ -27821,7 +27733,6 @@ tiyins 0
 tiyn 0
 tiyns 0
 tiz 4
-tizes 0
 tizz 3
 tizzes 0
 tizzy 5
@@ -28110,7 +28021,6 @@ tough 10
 toughs 4
 toughy 3
 toupee 4
-toupie 0
 tour 10
 toured 7
 tourer 4
@@ -28813,7 +28723,6 @@ umming 3
 ump 6
 umped 0
 umph 4
-umphs 0
 umping 0
 umpire 7
 umps 4
@@ -29461,7 +29370,6 @@ vealer 0
 veals 0
 vealy 0
 vector 8
-vee 6
 veejay 2
 veena 4
 veenas 0
@@ -29665,7 +29573,6 @@ viewy 0
 viff 3
 viffed 0
 viffs 0
-vig 5
 viga 3
 vigas 0
 vigia 2
@@ -30499,7 +30406,6 @@ whydah 3
 whydas 0
 whys 5
 wicca 5
-wiccan 5
 wiccas 0
 wich 6
 wiches 0
@@ -30789,7 +30695,6 @@ wools 4
 wooly 5
 woopie 0
 woops 5
-woopy 0
 woos 4
 woosh 4
 woozy 5
@@ -30897,7 +30802,6 @@ wryest 0
 wrying 0
 wryly 5
 wud 4
-wuddy 0
 wurst 4
 wursts 0
 wurzel 3

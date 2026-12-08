@@ -526,7 +526,6 @@ airted
 airth
 airths
 airts
-airvac
 airway
 airy
 ais
@@ -815,7 +814,6 @@ ament
 amenta
 aments
 amerce
-ami
 amia
 amias
 amice
@@ -919,7 +917,6 @@ ancon
 ancone
 and
 andro
-andros
 ands
 ane
 anear
@@ -1204,7 +1201,6 @@ ares
 arete
 aretes
 arf
-arfs
 argal
 argala
 argali
@@ -1934,10 +1930,8 @@ barber
 barbes
 barbet
 barbie
-barbot
 barbs
 barbut
-barca
 barcas
 bard
 barde
@@ -2125,9 +2119,6 @@ bazars
 bazoo
 bazoom
 bazoos
-bazz
-bazzed
-bazzes
 beach
 beachy
 beacon
@@ -2716,7 +2707,6 @@ blag
 blags
 blague
 blah
-blaher
 blahs
 blain
 blains
@@ -2787,7 +2777,6 @@ blin
 blind
 blinds
 bling
-blings
 blini
 blinis
 blink
@@ -3252,7 +3241,6 @@ boxier
 boxily
 boxing
 boxla
-boxlas
 boxy
 boy
 boyar
@@ -3452,7 +3440,6 @@ brocks
 broey
 brogan
 brogue
-broier
 broil
 broils
 broke
@@ -4058,7 +4045,6 @@ camis
 camisa
 camise
 camlet
-cammie
 camo
 camos
 camp
@@ -4518,7 +4504,6 @@ chaff
 chaffs
 chaffy
 chaga
-chagas
 chai
 chain
 chaine
@@ -4785,10 +4770,10 @@ chomp
 chomps
 chon
 chonky
-chons
 chook
 chooks
 choose
+chooses
 choosy
 chop
 chopin
@@ -4805,7 +4790,6 @@ choric
 chorus
 chose
 chosen
-choses
 chott
 chotts
 chough
@@ -5300,7 +5284,6 @@ col
 cola
 colas
 colby
-colbys
 cold
 colder
 coldly
@@ -5450,7 +5433,6 @@ conky
 conn
 conned
 conner
-connor
 conns
 conoid
 cons
@@ -5670,7 +5652,6 @@ cotton
 cotype
 couch
 coude
-coudes
 cougar
 cough
 coughs
@@ -5744,8 +5725,6 @@ coxed
 coxes
 coxing
 coy
-coyau
-coyaus
 coydog
 coyed
 coyer
@@ -8254,7 +8233,6 @@ elope
 eloped
 eloper
 elopes
-els
 else
 eluant
 eluate
@@ -8494,7 +8472,6 @@ eosins
 epact
 epacts
 eparch
-epater
 epee
 epees
 epha
@@ -8612,7 +8589,6 @@ esnes
 espial
 espied
 espies
-espoir
 esprit
 espy
 ess
@@ -9501,8 +9477,6 @@ fixer
 fixers
 fixes
 fixing
-fixit
-fixits
 fixity
 fixt
 fixure
@@ -10314,9 +10288,6 @@ gaboon
 gabs
 gaby
 gach
-gached
-gacher
-gaches
 gad
 gadded
 gadder
@@ -10407,7 +10378,6 @@ galyac
 galyak
 gam
 gama
-gamas
 gamay
 gamays
 gamb
@@ -10719,7 +10689,6 @@ geoid
 geoids
 geotag
 gepik
-gepiks
 gerah
 gerahs
 gerbil
@@ -10794,11 +10763,9 @@ gid
 giddap
 giddy
 gids
-gie
 gied
 gieing
 gien
-gies
 gif
 gifs
 gift
@@ -10885,7 +10852,6 @@ girted
 girth
 girths
 girts
-gis
 gismo
 gismos
 gist
@@ -10908,7 +10874,6 @@ giving
 gizmo
 gizmos
 glace
-glaced
 glaces
 glacis
 glad
@@ -10992,7 +10957,6 @@ glint
 glints
 glinty
 glioma
-glisse
 glitch
 glitz
 glitzy
@@ -11684,7 +11648,6 @@ gussy
 gust
 gusted
 gusto
-gustos
 gusts
 gusty
 gut
@@ -11961,7 +11924,6 @@ hants
 hao
 haole
 haoles
-haos
 hap
 hapax
 haply
@@ -12346,7 +12308,6 @@ hiatus
 hic
 hiccup
 hick
-hicker
 hickey
 hickie
 hicks
@@ -12602,7 +12563,6 @@ hominy
 hommos
 homo
 homos
-homs
 homy
 hon
 honan
@@ -13350,7 +13310,6 @@ insure
 intact
 intake
 intel
-intels
 intend
 intent
 inter
@@ -13549,9 +13508,7 @@ jailer
 jailor
 jails
 jake
-jaker
 jakes
-jakest
 jalap
 jalaps
 jalop
@@ -13748,7 +13705,6 @@ jilted
 jilter
 jilts
 jiminy
-jimmie
 jimmy
 jimp
 jimper
@@ -14577,7 +14533,6 @@ kohls
 koi
 koine
 koines
-kois
 koji
 kojis
 kokam
@@ -15572,13 +15527,11 @@ lippy
 lips
 liquid
 liquor
-lira
 liras
 lire
 liri
 lirot
 liroth
-lis
 lisle
 lisles
 lisp
@@ -16107,7 +16060,6 @@ luvvy
 lux
 luxate
 luxe
-luxer
 luxes
 luxest
 luxury
@@ -16125,7 +16077,6 @@ lych
 lychee
 lyches
 lycra
-lycras
 lye
 lyes
 lying
@@ -16572,7 +16523,6 @@ maun
 maund
 maunds
 maundy
-mausy
 maut
 mauts
 mauve
@@ -16788,7 +16738,6 @@ merch
 mercs
 mercy
 merde
-merdes
 mere
 merely
 merer
@@ -16961,7 +16910,6 @@ mikvas
 mikveh
 mikvos
 mikvot
-mil
 miladi
 milady
 milage
@@ -16981,7 +16929,6 @@ milf
 milfs
 milia
 milieu
-miling
 milium
 milk
 milked
@@ -17002,7 +16949,6 @@ milos
 milpa
 milpas
 mils
-milt
 milted
 milter
 milts
@@ -17074,7 +17020,6 @@ mioses
 miosis
 miotic
 mips
-mir
 mirage
 mire
 mired
@@ -17150,7 +17095,6 @@ mites
 mither
 mitier
 mitis
-mitral
 mitre
 mitred
 mitres
@@ -17290,7 +17234,6 @@ molter
 molto
 molts
 moly
-molys
 mom
 mome
 moment
@@ -17588,7 +17531,6 @@ mugger
 muggs
 muggur
 muggy
-mughal
 mugs
 muhly
 mujik
@@ -17826,11 +17768,9 @@ nacre
 nacred
 nacres
 nada
-nadas
 nadir
 nadirs
 nae
-naes
 naevi
 naevus
 naff
@@ -18104,7 +18044,6 @@ newt
 newton
 newts
 next
-nexts
 nexus
 ngwee
 ngwees
@@ -18609,7 +18548,6 @@ ocean
 oceans
 ocelli
 ocelot
-och
 oche
 ocher
 ochers
@@ -19217,7 +19155,6 @@ owns
 owse
 owsen
 owt
-owts
 oxalic
 oxalis
 oxbow
@@ -19370,7 +19307,6 @@ palets
 pali
 palier
 paling
-palis
 palish
 pall
 palled
@@ -21660,7 +21596,6 @@ rags
 ragtag
 ragtop
 rah
-rai
 raia
 raias
 raid
@@ -21720,7 +21655,6 @@ ramen
 ramens
 ramet
 ramets
-rami
 ramie
 ramies
 ramify
@@ -22120,7 +22054,6 @@ redux
 redye
 redyed
 redyes
-ree
 reearn
 reebok
 reecho
@@ -22191,7 +22124,6 @@ refuge
 refund
 refuse
 refute
-reg
 regain
 regal
 regale
@@ -22234,7 +22166,6 @@ rehem
 rehems
 rehire
 rehung
-rei
 reif
 reifs
 reify
@@ -22538,7 +22469,6 @@ retype
 reuse
 reused
 reuses
-rev
 revamp
 reveal
 revel
@@ -22627,7 +22557,6 @@ rhymes
 rhyta
 rhythm
 rhyton
-ria
 rial
 rials
 rialto
@@ -22916,7 +22845,6 @@ roman
 romano
 romans
 romeo
-romeos
 romp
 romped
 romper
@@ -23439,7 +23367,6 @@ salty
 saluki
 salume
 salumi
-salut
 salute
 salve
 salved
@@ -24456,7 +24383,6 @@ shmoes
 shmuck
 shnaps
 shnook
-sho
 shoal
 shoals
 shoaly
@@ -24647,7 +24573,6 @@ sift
 sifted
 sifter
 sifts
-sig
 sigh
 sighed
 sigher
@@ -24843,7 +24768,6 @@ skalds
 skank
 skanks
 skanky
-skas
 skat
 skate
 skated
@@ -25221,8 +25145,6 @@ smolts
 smooch
 smoosh
 smooth
-smorg
-smorgs
 smote
 smriti
 smudge
@@ -25389,7 +25311,6 @@ soca
 socage
 socas
 soccer
-soces
 social
 sock
 socked
@@ -25410,7 +25331,6 @@ soddy
 sodic
 sodium
 sodom
-sodoms
 sodomy
 sods
 soever
@@ -25645,7 +25565,6 @@ soy
 soya
 soyas
 soys
-soyuz
 sozin
 sozine
 sozins
@@ -26461,8 +26380,6 @@ suer
 suers
 sues
 suet
-suete
-suetes
 suets
 suety
 suffer
@@ -26515,7 +26432,6 @@ sumac
 sumach
 sumacs
 sumi
-sumis
 summa
 summae
 summas
@@ -26923,7 +26839,6 @@ talent
 taler
 talers
 tales
-tali
 talion
 talk
 talked
@@ -27088,7 +27003,6 @@ tasses
 tasset
 tassie
 tasso
-tassos
 taste
 tasted
 taster
@@ -27494,7 +27408,6 @@ thesps
 theta
 thetas
 thetic
-thetri
 thew
 thews
 thewy
@@ -27686,7 +27599,6 @@ tiki
 tikis
 tikka
 tikkas
-til
 tilak
 tilaks
 tilde
@@ -27821,7 +27733,6 @@ tiyins
 tiyn
 tiyns
 tiz
-tizes
 tizz
 tizzes
 tizzy
@@ -28110,7 +28021,6 @@ tough
 toughs
 toughy
 toupee
-toupie
 tour
 toured
 tourer
@@ -28813,7 +28723,6 @@ umming
 ump
 umped
 umph
-umphs
 umping
 umpire
 umps
@@ -29461,7 +29370,6 @@ vealer
 veals
 vealy
 vector
-vee
 veejay
 veena
 veenas
@@ -29665,7 +29573,6 @@ viewy
 viff
 viffed
 viffs
-vig
 viga
 vigas
 vigia
@@ -30499,7 +30406,6 @@ whydah
 whydas
 whys
 wicca
-wiccan
 wiccas
 wich
 wiches
@@ -30789,7 +30695,6 @@ wools
 wooly
 woopie
 woops
-woopy
 woos
 woosh
 woozy
@@ -30897,7 +30802,6 @@ wryest
 wrying
 wryly
 wud
-wuddy
 wurst
 wursts
 wurzel

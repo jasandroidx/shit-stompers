@@ -2090,7 +2090,7 @@ const levelOf = w => LEVEL_OF.has(w) ? LEVEL_OF.get(w) : 0;
 // Words the corpus loves and nobody types. They stay valid and scoreable, they
 // just never get asked for. Manual override, as every word game ends up doing;
 // alphabetical, so a new one is easy to place.
-const BOARD_SKIP = new Set("als ane ars ats bae bel cis del dis eds ens ern ers ess ins lea moc nae ness nos oes ons ops ose pos psi ras sae sei seis sen sines sone sones sos".split(" "));
+const BOARD_SKIP = new Set("als ane ars ats bae bawks bel cis colby del dis eds emmys ens ern ers ess ins jedi jedis lea lees moc nae ness nos oes ons ops ose pos psi ras sae sei seis sen sines sone sones sos zens".split(" "));
 function rankCmp(a,b){
   // Knowability, minus a length penalty: a short word a player knows beats a
   // longer one. Raw corpus frequency used to fill boards with POSED and OPS
