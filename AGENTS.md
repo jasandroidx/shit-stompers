@@ -25,7 +25,7 @@ python3 build/build.py            # src + data + assets + audio -> index.html
 Always check the JS parses after a build:
 
 ```bash
-node -e 'const fs=require("fs");const h=fs.readFileSync("index.html","utf8");new Function(h.match(/<script>([\s\S]*)<\/script>/)[1].replace(/<\/script>/g,""));console.log("js parses")'
+node -e 'const fs=require("fs");const h=fs.readFileSync("index.html","utf8");const b=[...h.matchAll(/<script>([\s\S]*?)<\/script>/g)].map(m=>m[1]);b.forEach((x,i)=>{new Function(x);console.log("block",i,"parses")})'
 ```
 
 ## Non-negotiables

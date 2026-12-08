@@ -22,7 +22,6 @@ ace
 aces
 acid
 acids
-ack
 acme
 acne
 acorn
@@ -63,8 +62,6 @@ advice
 advise
 adware
 aerial
-aero
-aff
 affair
 affect
 affirm
@@ -105,7 +102,6 @@ aisle
 akin
 ala
 alamo
-alan
 alarm
 alarms
 alas
@@ -148,13 +144,11 @@ alpine
 alps
 als
 also
-alt
 altar
 alter
 alto
 alumni
 always
-ama
 amazed
 amazon
 amber
@@ -185,7 +179,6 @@ angry
 animal
 anime
 ankle
-anna
 annals
 annex
 annual
@@ -203,7 +196,6 @@ apache
 apart
 ape
 apex
-apo
 apollo
 app
 appeal
@@ -217,7 +209,6 @@ apps
 apron
 apt
 aqua
-arabic
 arbor
 arc
 arcade
@@ -235,7 +226,6 @@ argues
 argus
 aria
 arid
-ariel
 arise
 arises
 ark
@@ -293,7 +283,6 @@ atom
 atomic
 atoms
 ats
-att
 attach
 attack
 attain
@@ -527,7 +516,6 @@ biking
 bikini
 bill
 billed
-billie
 bills
 billy
 bin
@@ -658,7 +646,6 @@ borrow
 bos
 boss
 bosses
-boston
 bot
 botany
 both
@@ -699,7 +686,6 @@ brand
 brands
 brandy
 bras
-brasil
 brass
 brave
 braves
@@ -837,11 +823,9 @@ cafe
 cafes
 cage
 cages
-cain
 cairns
 cake
 cakes
-cal
 calf
 call
 called
@@ -903,7 +887,6 @@ carmen
 carol
 carp
 carpet
-carr
 carrot
 carry
 cars
@@ -1134,7 +1117,6 @@ coil
 coin
 coins
 coke
-col
 cola
 cold
 cole
@@ -1159,18 +1141,15 @@ comet
 comic
 comics
 coming
-comm
 comma
 commit
 common
-comp
 comply
 con
 condo
 condom
 condos
 cone
-congo
 conn
 cons
 contra
@@ -1195,7 +1174,6 @@ coping
 copper
 cops
 copy
-cor
 coral
 cord
 cords
@@ -1332,13 +1310,11 @@ cute
 cutie
 cuts
 cutter
-cuz
 cyan
 cyber
 cycle
 cycles
 cyclic
-cyprus
 dab
 dad
 daddy
@@ -1424,7 +1400,6 @@ deep
 deeper
 deeply
 deer
-def
 defeat
 defect
 defend
@@ -1471,8 +1446,6 @@ detail
 detect
 deter
 detox
-dev
-devel
 device
 devil
 devils
@@ -1494,7 +1467,6 @@ dies
 diesel
 diet
 diets
-diff
 differ
 diffs
 dig
@@ -1554,7 +1526,6 @@ doll
 dollar
 dolls
 dolly
-dom
 domain
 dome
 domino
@@ -1657,7 +1628,6 @@ dumped
 dun
 dune
 dunes
-dunno
 duo
 duplex
 during
@@ -1697,7 +1667,6 @@ eaten
 eater
 eating
 eats
-eau
 ebony
 ebook
 ebooks
@@ -1713,7 +1682,6 @@ edited
 editor
 edits
 eds
-eff
 effect
 effort
 egg
@@ -1755,7 +1723,6 @@ ends
 endure
 enemy
 energy
-eng
 engage
 engine
 enjoy
@@ -1793,7 +1760,6 @@ escrow
 ess
 essay
 essays
-est
 estate
 esteem
 ether
@@ -1878,7 +1844,6 @@ fall
 fallen
 falls
 false
-fam
 fame
 family
 famous
@@ -1906,7 +1871,6 @@ faults
 faulty
 fauna
 faux
-fav
 fave
 favor
 favors
@@ -1919,7 +1883,6 @@ fears
 feast
 feat
 fed
-fedex
 fedora
 fee
 feed
@@ -2091,7 +2054,6 @@ follow
 fond
 font
 fonts
-foo
 food
 foods
 fool
@@ -2137,7 +2099,6 @@ frame
 framed
 frames
 franc
-franco
 francs
 frank
 fraud
@@ -2208,7 +2169,6 @@ gallon
 galore
 gals
 gam
-gambia
 gamble
 game
 gamer
@@ -2216,7 +2176,6 @@ gamers
 games
 gaming
 gamma
-gan
 gang
 gangs
 gap
@@ -2250,7 +2209,6 @@ geisha
 gel
 gem
 gems
-gen
 gender
 gene
 genes
@@ -2272,7 +2230,6 @@ ghost
 ghosts
 giant
 giants
-gibson
 gif
 gifs
 gift
@@ -2339,7 +2296,6 @@ gossip
 got
 goth
 gothic
-gotta
 gotten
 govern
 gown
@@ -2378,7 +2334,6 @@ great
 greed
 greedy
 greek
-greeks
 green
 greens
 greet
@@ -2543,7 +2498,6 @@ hemp
 hen
 hence
 henry
-hep
 her
 herald
 herb
@@ -2594,7 +2548,6 @@ hit
 hitch
 hits
 hmm
-hmmm
 hobby
 hockey
 hog
@@ -2613,7 +2566,6 @@ holy
 home
 homer
 homes
-homo
 hon
 honda
 honest
@@ -2663,7 +2615,6 @@ house
 housed
 houses
 how
-howe
 hub
 hubs
 hug
@@ -2680,7 +2631,6 @@ humble
 hummer
 humor
 humour
-hun
 hung
 hunger
 hungry
@@ -2837,12 +2787,10 @@ jess
 jesse
 jet
 jets
-jeux
 jewel
 jewels
 jigsaw
 jihad
-jill
 jimmy
 jin
 jingle
@@ -2871,7 +2819,6 @@ joy
 judge
 judged
 judges
-judy
 juice
 juices
 juicy
@@ -2880,19 +2827,15 @@ jump
 jumped
 jumper
 jumps
-jun
 jungle
 junior
 junk
 jury
 just
-kaiser
-kane
 kappa
 karate
 karma
 kart
-kat
 kay
 kayak
 keen
@@ -2907,7 +2850,6 @@ kent
 kept
 kern
 kernel
-kerry
 kettle
 key
 keypad
@@ -2926,7 +2868,6 @@ kills
 kin
 kinase
 kind
-kinda
 kindly
 kinds
 king
@@ -2958,7 +2899,6 @@ knots
 know
 known
 knows
-kos
 kosher
 kraft
 kris
@@ -2998,14 +2938,12 @@ landed
 lands
 lane
 lanes
-lang
 lap
 laps
 laptop
 large
 larger
 largo
-lars
 larvae
 las
 laser
@@ -3253,7 +3191,6 @@ lovers
 loves
 loving
 low
-lowe
 lower
 lowest
 lows
@@ -3273,7 +3210,6 @@ lungs
 lure
 lush
 lust
-luv
 lux
 luxury
 lying
@@ -3294,7 +3230,6 @@ madam
 madame
 madden
 made
-mae
 mafia
 mag
 mage
@@ -3370,7 +3305,6 @@ marsh
 mart
 martin
 marvel
-mas
 mask
 masks
 mason
@@ -3423,13 +3357,11 @@ meds
 meet
 meets
 meetup
-meg
 mega
 mel
 melody
 melt
 melted
-mem
 member
 memo
 memoir
@@ -3509,10 +3441,8 @@ minors
 mint
 minus
 minute
-mips
 mirage
 mirror
-mis
 misery
 miss
 missed
@@ -3571,7 +3501,6 @@ mono
 monte
 month
 months
-monty
 moo
 mood
 moody
@@ -3587,7 +3516,6 @@ morrow
 morse
 mortal
 mortar
-mos
 mosaic
 mosque
 moss
@@ -3666,12 +3594,9 @@ nation
 native
 nature
 nausea
-nav
 naval
 navy
 nay
-nazi
-nazis
 near
 nearby
 nearly
@@ -3721,7 +3646,6 @@ ninja
 ninth
 nip
 nipple
-nite
 nitro
 noble
 nobody
@@ -3733,7 +3657,6 @@ noel
 noir
 noise
 noisy
-nom
 none
 noon
 nope
@@ -3845,7 +3768,6 @@ optic
 optics
 option
 opus
-ora
 oracle
 oral
 orange
@@ -3855,7 +3777,6 @@ orchid
 order
 orders
 ore
-org
 organ
 organs
 orgasm
@@ -3932,7 +3853,6 @@ paints
 pair
 paired
 pairs
-pak
 pal
 palace
 pale
@@ -3959,7 +3879,6 @@ papa
 paper
 papers
 par
-para
 parade
 parcel
 pardon
@@ -4265,7 +4184,6 @@ prison
 prize
 prizes
 pro
-prob
 probe
 probes
 prod
@@ -4294,7 +4212,6 @@ psalm
 psalms
 pseudo
 psi
-pst
 psycho
 pub
 public
@@ -4354,7 +4271,6 @@ quick
 quiet
 quilt
 quilts
-quinta
 quit
 quite
 quiz
@@ -4473,7 +4389,6 @@ red
 redeem
 reds
 reduce
-reebok
 reed
 reef
 reel
@@ -4512,7 +4427,6 @@ relief
 relies
 reload
 rely
-rem
 remain
 remake
 remark
@@ -4592,7 +4506,6 @@ rig
 right
 rights
 rigid
-riley
 rim
 rims
 ring
@@ -4649,11 +4562,9 @@ roll
 rolled
 roller
 rolls
-rom
 roman
 romans
 romeo
-roms
 roof
 rookie
 room
@@ -4762,7 +4673,6 @@ salute
 samba
 same
 sample
-san
 sand
 sandal
 sander
@@ -4772,8 +4682,6 @@ sane
 sang
 sanity
 sans
-santo
-santos
 sap
 sassy
 sat
@@ -4781,7 +4689,6 @@ satin
 satire
 sauce
 sauces
-saul
 sauna
 savage
 save
@@ -4858,7 +4765,6 @@ seated
 seats
 second
 secret
-secs
 sect
 sector
 secure
@@ -4898,7 +4804,6 @@ sent
 sept
 septic
 sequel
-ser
 serial
 series
 serif
@@ -4923,7 +4828,6 @@ sex
 sexes
 sexual
 sexy
-sha
 shack
 shade
 shaded
@@ -4950,7 +4854,6 @@ sharp
 shave
 shaved
 shaw
-shawn
 she
 shea
 shear
@@ -4987,7 +4890,6 @@ shook
 shoot
 shoots
 shop
-shoppe
 shoppy
 shops
 shore
@@ -5179,7 +5081,6 @@ solids
 solo
 solve
 solved
-som
 soma
 some
 son
@@ -5286,7 +5187,6 @@ square
 squash
 squid
 squirt
-sri
 stab
 stable
 stack
@@ -5457,7 +5357,6 @@ super
 superb
 supper
 supply
-supra
 sure
 surely
 surf
@@ -5488,7 +5387,6 @@ sword
 swords
 sworn
 symbol
-syn
 sync
 syntax
 synth
@@ -5546,7 +5444,6 @@ tar
 target
 tariff
 tarot
-tas
 task
 tasks
 taste
@@ -5554,7 +5451,6 @@ tastes
 tasty
 tate
 tattoo
-tau
 taught
 tavern
 tax
@@ -5582,7 +5478,6 @@ teen
 teens
 tees
 teeth
-tel
 tele
 tell
 teller
@@ -5676,7 +5571,6 @@ throne
 throw
 thrown
 throws
-thru
 thrust
 thug
 thumb
@@ -5899,7 +5793,6 @@ tunnel
 turbo
 turf
 turkey
-turks
 turn
 turned
 turner
@@ -6014,7 +5907,6 @@ van
 vanity
 vans
 vapor
-var
 varied
 varies
 vary
@@ -6025,9 +5917,7 @@ vat
 vault
 vaults
 vector
-vega
 vegan
-vegas
 veil
 vein
 veins
@@ -6074,7 +5964,6 @@ views
 viking
 villa
 villas
-vin
 vine
 vines
 vinyl
@@ -6086,7 +5975,6 @@ viral
 virgin
 virtue
 virus
-vis
 visa
 visas
 vision
@@ -6375,7 +6263,6 @@ yell
 yellow
 yen
 yep
-yer
 yes
 yet
 yield
