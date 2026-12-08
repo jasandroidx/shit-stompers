@@ -191,7 +191,6 @@ acro 4
 acros 3
 across 10
 act 11
-acta 6
 acted 9
 actin 6
 acting 10
@@ -1561,14 +1560,12 @@ autos 6
 autumn 9
 auxin 4
 auxins 3
-ava 7
 avail 7
 avails 4
 avant 7
 avast 5
 avatar 7
 avaunt 2
-ave 8
 avenge 6
 avens 3
 avenue 9
@@ -4297,7 +4294,6 @@ cat 10
 catalo 0
 catch 10
 catchy 7
-cate 6
 catena 4
 cater 7
 caters 6
@@ -4339,7 +4335,6 @@ caused 10
 causer 3
 causes 9
 causey 4
-cava 5
 cavas 2
 cave 8
 caveat 6
@@ -8610,7 +8605,6 @@ estrin 4
 estrum 0
 estrus 4
 ests 4
-eta 7
 etalon 3
 etamin 0
 etape 3
@@ -26774,7 +26768,6 @@ tactic 7
 tacts 2
 tad 7
 tads 3
-tae 7
 tael 4
 taels 4
 taenia 3
@@ -27111,7 +27104,6 @@ teated 0
 teats 5
 teazel 0
 teazle 3
-tec 6
 tech 9
 teched 3
 techie 5
@@ -29214,7 +29206,6 @@ uvula 4
 uvulae 0
 uvular 3
 uvulas 0
-vac 6
 vacant 8
 vacate 6
 vacay 4

@@ -191,7 +191,6 @@ acro
 acros
 across
 act
-acta
 acted
 actin
 acting
@@ -1561,14 +1560,12 @@ autos
 autumn
 auxin
 auxins
-ava
 avail
 avails
 avant
 avast
 avatar
 avaunt
-ave
 avenge
 avens
 avenue
@@ -4297,7 +4294,6 @@ cat
 catalo
 catch
 catchy
-cate
 catena
 cater
 caters
@@ -4339,7 +4335,6 @@ caused
 causer
 causes
 causey
-cava
 cavas
 cave
 caveat
@@ -8610,7 +8605,6 @@ estrin
 estrum
 estrus
 ests
-eta
 etalon
 etamin
 etape
@@ -26774,7 +26768,6 @@ tactic
 tacts
 tad
 tads
-tae
 tael
 taels
 taenia
@@ -27111,7 +27104,6 @@ teated
 teats
 teazel
 teazle
-tec
 tech
 teched
 techie
@@ -29214,7 +29206,6 @@ uvula
 uvulae
 uvular
 uvulas
-vac
 vacant
 vacate
 vacay

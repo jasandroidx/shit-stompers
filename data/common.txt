@@ -30,7 +30,6 @@ acre
 acres
 across
 act
-acta
 acted
 acting
 action
@@ -316,7 +315,6 @@ autumn
 avail
 avant
 avatar
-ave
 avenue
 avian
 avid
@@ -1800,7 +1798,6 @@ essays
 est
 estate
 esteem
-eta
 ether
 ethics
 ethnic
@@ -5582,7 +5579,6 @@ tear
 tears
 teas
 tease
-tec
 tech
 techno
 techs
@@ -6007,7 +6003,6 @@ usual
 utmost
 utopia
 utter
-vac
 vacant
 vacuum
 vagina
