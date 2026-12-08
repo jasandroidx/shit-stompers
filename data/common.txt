@@ -1372,7 +1372,6 @@ darker
 darn
 dart
 darts
-das
 dash
 dashed
 data
@@ -1454,7 +1453,6 @@ dense
 dent
 dental
 deny
-dep
 depart
 depend
 deploy
@@ -2592,7 +2590,6 @@ hired
 hires
 hiring
 his
-hist
 hit
 hitch
 hits
@@ -3983,7 +3980,6 @@ part
 partly
 parts
 party
-pas
 pascal
 pass
 passed
@@ -4860,7 +4856,6 @@ season
 seat
 seated
 seats
-sec
 second
 secret
 secs
@@ -5060,7 +5055,6 @@ sister
 sit
 site
 sites
-sith
 sits
 six
 sixth
@@ -5237,7 +5231,6 @@ speak
 speaks
 spear
 spears
-spec
 specs
 speech
 speed
@@ -5727,7 +5720,6 @@ tips
 tire
 tired
 tires
-tis
 tissue
 tit
 titan

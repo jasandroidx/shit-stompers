@@ -3914,7 +3914,6 @@ caddis
 caddy
 cade
 cadent
-cades
 cadet
 cadets
 cadge
@@ -6432,7 +6431,6 @@ darted
 darter
 dartle
 darts
-das
 dash
 dashed
 dasher
@@ -6791,7 +6789,6 @@ denude
 deny
 deodar
 deoxy
-dep
 depart
 depend
 deperm
@@ -10850,12 +10847,10 @@ gismo
 gismos
 gist
 gists
-git
 gitano
 gitch
 gite
 gites
-gits
 gitted
 gittin
 give
@@ -12358,7 +12353,6 @@ him
 himbo
 himbos
 hims
-hin
 hind
 hinder
 hinds
@@ -12369,7 +12363,6 @@ hinges
 hinky
 hinnie
 hinny
-hins
 hint
 hinted
 hinter
@@ -12402,7 +12395,6 @@ hissed
 hisser
 hisses
 hissy
-hist
 histed
 hists
 hit
@@ -18091,10 +18083,8 @@ niffy
 nifty
 niggle
 niggly
-nigh
 nighed
 nigher
-nighs
 night
 nights
 nighty
@@ -19488,7 +19478,6 @@ parve
 parvis
 parvo
 parvos
-pas
 pascal
 pase
 paseo
@@ -19677,11 +19666,9 @@ pecked
 pecker
 pecks
 pecky
-pecs
 pecten
 pectic
 pectin
-ped
 pedal
 pedalo
 pedals
@@ -19695,7 +19682,6 @@ pedlar
 pedler
 pedro
 pedros
-peds
 pedway
 pee
 peed
@@ -23240,7 +23226,6 @@ sadden
 sadder
 saddhu
 saddle
-sade
 sades
 sadhe
 sadhes
@@ -23838,7 +23823,6 @@ seawan
 seaway
 sebum
 sebums
-sec
 secant
 secco
 seccos
@@ -24721,7 +24705,6 @@ sitcom
 site
 sited
 sites
-sith
 siting
 sitrep
 sits
@@ -25634,7 +25617,6 @@ spean
 speans
 spear
 spears
-spec
 specie
 speck
 specks
@@ -27636,13 +27618,11 @@ tined
 tineid
 tines
 tinful
-ting
 tinge
 tinged
 tinges
 tingle
 tingly
-tings
 tinier
 tinily
 tining
@@ -27686,7 +27666,6 @@ tirled
 tirls
 tiro
 tiros
-tis
 tisane
 tissue
 tit

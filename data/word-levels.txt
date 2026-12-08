@@ -3914,7 +3914,6 @@ caddis 4
 caddy 6
 cade 6
 cadent 0
-cades 4
 cadet 7
 cadets 7
 cadge 3
@@ -6432,7 +6431,6 @@ darted 5
 darter 4
 dartle 0
 darts 7
-das 7
 dash 8
 dashed 7
 dasher 5
@@ -6791,7 +6789,6 @@ denude 3
 deny 9
 deodar 3
 deoxy 4
-dep 6
 depart 7
 depend 8
 deperm 0
@@ -10850,12 +10847,10 @@ gismo 3
 gismos 0
 gist 6
 gists 4
-git 7
 gitano 4
 gitch 0
 gite 3
 gites 2
-gits 4
 gitted 0
 gittin 3
 give 11
@@ -12358,7 +12353,6 @@ him 12
 himbo 2
 himbos 0
 hims 4
-hin 6
 hind 7
 hinder 7
 hinds 6
@@ -12369,7 +12363,6 @@ hinges 7
 hinky 4
 hinnie 0
 hinny 3
-hins 2
 hint 8
 hinted 7
 hinter 3
@@ -12402,7 +12395,6 @@ hissed 5
 hisser 0
 hisses 5
 hissy 5
-hist 6
 histed 0
 hists 0
 hit 11
@@ -18091,10 +18083,8 @@ niffy 0
 nifty 6
 niggle 4
 niggly 3
-nigh 6
 nighed 0
 nigher 0
-nighs 0
 night 11
 nights 9
 nighty 5
@@ -19488,7 +19478,6 @@ parve 2
 parvis 3
 parvo 4
 parvos 0
-pas 7
 pascal 7
 pase 4
 paseo 5
@@ -19677,11 +19666,9 @@ pecked 5
 pecker 5
 pecks 5
 pecky 2
-pecs 5
 pecten 3
 pectic 3
 pectin 5
-ped 6
 pedal 7
 pedalo 3
 pedals 6
@@ -19695,7 +19682,6 @@ pedlar 4
 pedler 3
 pedro 8
 pedros 3
-peds 5
 pedway 0
 pee 8
 peed 6
@@ -23240,7 +23226,6 @@ sadden 4
 sadder 6
 saddhu 0
 saddle 7
-sade 6
 sades 0
 sadhe 0
 sadhes 0
@@ -23838,7 +23823,6 @@ seawan 0
 seaway 5
 sebum 4
 sebums 0
-sec 9
 secant 4
 secco 3
 seccos 0
@@ -24721,7 +24705,6 @@ sitcom 7
 site 10
 sited 6
 sites 9
-sith 6
 siting 5
 sitrep 4
 sits 8
@@ -25634,7 +25617,6 @@ spean 3
 speans 0
 spear 7
 spears 7
-spec 7
 specie 5
 speck 6
 specks 5
@@ -27636,13 +27618,11 @@ tined 2
 tineid 0
 tines 5
 tinful 0
-ting 7
 tinge 6
 tinged 6
 tinges 3
 tingle 6
 tingly 5
-tings 5
 tinier 4
 tinily 0
 tining 0
@@ -27686,7 +27666,6 @@ tirled 0
 tirls 0
 tiro 4
 tiros 3
-tis 7
 tisane 3
 tissue 9
 tit 7
