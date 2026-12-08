@@ -1295,7 +1295,7 @@ const lidTop = state => {
 // mom spell out the swear words and laugh about it.
 // The tame ones are words, not swears: they are still accepted and scored like
 // everything else, they just don't earn the flash.
-const TAME_WORDS = new Set("assed balling bimbo bimbos bint bints bollix bummer cack crud cruds dork dorks dorky git gits idiot idiots lesbo moron morons muff muffs pansy prat prats retard retards screw screws suck sucked sucker twit twits".split(" "));
+const TAME_WORDS = new Set("assed balling bimbo bimbos bint bints bollix bummer cack crud cruds dork dorks dorky idiot idiots lesbo moron morons muff muffs pansy prat prats retard retards screw screws suck sucked sucker twit twits".split(" "));
 const SWEAR_SET = new Set(CRUDE_WORDS.filter(w => w.length <= 6 && !TAME_WORDS.has(w)));
 
 const LEVEL_FLAGS = { 1: { four: 20, twelve: 50 }, 2: { four: 30, twelve: 75 }, 3: { four: 40, twelve: 100 } };
