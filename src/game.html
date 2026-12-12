@@ -1862,7 +1862,7 @@ function setupRound(reuse){
   // on the board even if it isn't a common word.
   // The golden word is the six-letter word people are most likely to know
   // (NOISES over the Scrabble-only ENOSIS).
-  goldCandidate = answerKey.filter(w => w.length === 6).sort(rankCmp)[0]
+  goldCandidate = answerKey.filter(w => w.length === 6 && !BOARD_SKIP.has(w)).sort(rankCmp)[0]
     || answerKey.reduce((b,w)=> w.length > b.length ? w : b, answerKey[0]);
   cutBoard(level);
   flags = LEVEL_FLAGS[level];
@@ -2094,7 +2094,7 @@ const levelOf = w => LEVEL_OF.has(w) ? LEVEL_OF.get(w) : 0;
 // Words the corpus loves and nobody types. They stay valid and scoreable, they
 // just never get asked for. Manual override, as every word game ends up doing;
 // alphabetical, so a new one is easy to place.
-const BOARD_SKIP = new Set("als ane ars ats bae bawks bel cis colby del dis eds emmys ens ern ers ess ins jedi jedis lea lees moc nae ness nos oes ons ops ose pos psi ras sae sei seis sen sines sone sones sos zens".split(" "));
+const BOARD_SKIP = new Set("acned acnode acred adeem adeems agene agist aglu airns algin als amnia ane ansae apery ariled ars asyla ats bae baned bawks bel besot bibe birl blate blite canoer caph ceruse cesti cis citer codein coky colby cooer deafer deair deash debag del diram dirams dis domal dopy doter doters drail dwale eagre eds eely emdash emmys emoter enate englut ens ern ers escar ess etna eyra eyras fidge fleys fumer fumers gasmen genip gibed gied girn gled glede gride haed haet halid hoer hoers hognut horal inarm inby inned ins irade isled jedi jedis knar knars laired laked lased laved lawed lea leady lees lepta ligan liras looed lwei lweis macle mensh meshy metred mils milts mirs misset moc nae naevi naiver naric neif nerol ness nide nos nurl oater obeli ocrea odea odic oes ons ops orad orbing osar ose osmic osmol owsen padles palsa patly pheo pheos pleach plyer pos potman proser psi ragee rais ranid ras rased readd readds reboil redia reefy rees refed refly regma regs reis reloan remet rente reoil resat resaw resay resew resod resow retem retia revs rias roosed rosed sabed sadhe sae salol samiel sei seis seism sen setal sewan sheal sheals shent shmo shoer shote sidh sigs sines siped skean slipt slyer snib sone sones sos sotol sotols spaed spale sparid stied stirp suety swile sybo syce syli taroc tawer tawie teind tepal tigon tils tirl tiyn tmesis toea toled tondi toped torsi toyer tsores tubae turr tuyer tuyers twier typal ulnae ungot unlet unpile urase ureal vainer vees vigs volery waled weest whid whids wiled wisped yald yatter zeda zens".split(" "));
 function rankCmp(a,b){
   // Knowability, minus a length penalty: a short word a player knows beats a
   // longer one. Raw corpus frequency used to fill boards with POSED and OPS
