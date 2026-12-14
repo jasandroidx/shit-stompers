@@ -4,7 +4,6 @@ aahs
 aal
 aals
 aas
-aba
 abaca
 abaci
 aback
@@ -1658,7 +1657,6 @@ berth
 bertha
 berths
 beryl
-bes
 beset
 besets
 beside
@@ -19882,7 +19880,6 @@ terras
 terror
 terry
 terse
-tes
 tesla
 teslas
 test

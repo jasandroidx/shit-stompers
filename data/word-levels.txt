@@ -4,7 +4,6 @@ aahs 3
 aal 5
 aals 3
 aas 6
-aba 7
 abaca 4
 abaci 2
 aback 6
@@ -1658,7 +1657,6 @@ berth 7
 bertha 6
 berths 6
 beryl 6
-bes 6
 beset 6
 besets 3
 beside 8
@@ -19882,7 +19880,6 @@ terras 4
 terror 9
 terry 8
 terse 5
-tes 6
 tesla 8
 teslas 4
 test 10
