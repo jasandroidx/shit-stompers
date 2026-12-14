@@ -190,7 +190,6 @@ alcove
 alder
 aldrin
 ale
-alec
 alert
 alerts
 alfa
@@ -234,7 +233,6 @@ alpha
 alphas
 alpine
 alps
-als
 also
 altar
 altars
@@ -287,7 +285,6 @@ anal
 analog
 anchor
 and
-ands
 anemia
 anemic
 anew
@@ -313,7 +310,6 @@ ankle
 ankles
 anklet
 annals
-annas
 annex
 annoy
 annoys
@@ -347,7 +343,6 @@ aphids
 apiece
 apnea
 apollo
-apos
 app
 appeal
 appear
@@ -418,7 +413,6 @@ arrive
 arrow
 arrows
 arroyo
-ars
 arses
 arson
 art
@@ -476,7 +470,6 @@ atoms
 atone
 atop
 atrium
-ats
 attach
 attack
 attain
@@ -554,7 +547,6 @@ babel
 babes
 babies
 baboon
-babu
 baby
 bach
 back
@@ -569,7 +561,6 @@ badge
 badger
 badges
 badly
-bae
 bag
 bagel
 bagels
@@ -665,7 +656,6 @@ barley
 barlow
 barman
 barn
-barney
 barns
 baron
 barons
@@ -676,10 +666,8 @@ barren
 barret
 barrio
 barrow
-barry
 bars
 barter
-bas
 basal
 basalt
 base
@@ -725,7 +713,6 @@ bawks
 bawl
 bay
 bayard
-bayer
 baying
 bayou
 bays
@@ -846,7 +833,6 @@ bends
 bendy
 bene
 benign
-bennet
 benny
 bent
 bento
@@ -861,7 +847,6 @@ berlin
 berm
 berry
 berth
-bertha
 beryl
 beset
 beside
@@ -915,7 +900,6 @@ bikers
 bikes
 biking
 bikini
-bilbo
 bile
 bilge
 bill
@@ -946,7 +930,6 @@ birk
 biro
 birth
 births
-bis
 bish
 bishop
 bison
@@ -1119,7 +1102,6 @@ boning
 bonito
 bonk
 bonnet
-bonnie
 bonny
 bonsai
 bonus
@@ -1168,7 +1150,6 @@ bork
 born
 borne
 borrow
-bos
 bosh
 bosom
 bosoms
@@ -1282,7 +1263,6 @@ breeds
 breeze
 breezy
 bren
-brent
 brew
 brewed
 brewer
@@ -1318,7 +1298,6 @@ bro
 broach
 broad
 broads
-brock
 brogan
 broke
 broken
@@ -1449,7 +1428,6 @@ burrow
 bursar
 burst
 bursts
-burton
 bury
 bus
 busboy
@@ -1518,12 +1496,10 @@ cactus
 cad
 caddie
 caddy
-cade
 cadet
 cadets
 cadre
 caesar
-caf
 cafe
 cafes
 cage
@@ -1633,7 +1609,6 @@ cargo
 carina
 caring
 carl
-carmen
 carnal
 carney
 carny
@@ -1649,7 +1624,6 @@ cart
 carte
 carted
 cartel
-carter
 carton
 carts
 carve
@@ -1711,7 +1685,6 @@ ceases
 cedar
 cedars
 cede
-cee
 celeb
 celebs
 celery
@@ -1732,7 +1705,6 @@ ceres
 cert
 cervix
 cesium
-chad
 chaff
 chai
 chain
@@ -1855,7 +1827,6 @@ choose
 chooses
 choosy
 chop
-chopin
 choppy
 chops
 choral
@@ -1872,7 +1843,6 @@ chub
 chubby
 chuck
 chucks
-chucky
 chug
 chum
 chummy
@@ -1889,7 +1859,6 @@ chute
 chutes
 ciao
 cicada
-cicely
 cicero
 cider
 cig
@@ -2090,7 +2059,6 @@ colds
 cole
 coles
 colic
-colin
 collar
 collie
 colon
@@ -2170,7 +2138,6 @@ coon
 coons
 coop
 cooped
-cooper
 coos
 coot
 cooter
@@ -2211,7 +2178,6 @@ corral
 corrie
 corset
 cortex
-cory
 cos
 cosmic
 cosmo
@@ -2504,7 +2470,6 @@ dal
 dale
 dales
 dally
-dalton
 dam
 damage
 dame
@@ -2555,8 +2520,6 @@ dated
 dates
 dating
 datum
-davies
-davy
 dawdle
 dawn
 dawned
@@ -2724,7 +2687,6 @@ devote
 devour
 devout
 dew
-dewar
 dewy
 dex
 dexter
@@ -2744,9 +2706,7 @@ diced
 dicey
 dick
 dickey
-dickie
 dicks
-dicky
 did
 diddle
 diddly
@@ -2850,7 +2810,6 @@ djinn
 doable
 dobbin
 dobby
-dobson
 doc
 docile
 dock
@@ -2880,7 +2839,6 @@ doily
 doing
 doings
 dojo
-dol
 dolce
 dole
 doll
@@ -2928,7 +2886,6 @@ dorm
 dorms
 dorsal
 dory
-dos
 dosa
 dosage
 dose
@@ -3086,7 +3043,6 @@ dulled
 duly
 dum
 duma
-dumas
 dumb
 dumber
 dumbo
@@ -3194,7 +3150,6 @@ edit
 edited
 editor
 edits
-eds
 eek
 eel
 eels
@@ -3268,7 +3223,6 @@ emojis
 empire
 employ
 empty
-ems
 emu
 enable
 enact
@@ -3333,7 +3287,6 @@ erases
 ere
 erect
 ergo
-erica
 ermine
 ern
 erode
@@ -3443,7 +3396,6 @@ eyeful
 eyeing
 eyelid
 eyes
-eyre
 fab
 fable
 fabled
@@ -3525,7 +3477,6 @@ farrow
 fart
 farted
 farts
-fas
 fast
 fasten
 faster
@@ -3644,7 +3595,6 @@ fickle
 ficus
 fiddle
 fidget
-fido
 fief
 field
 fields
@@ -4072,7 +4022,6 @@ gab
 gabby
 gable
 gables
-gaby
 gad
 gadget
 gaff
@@ -4176,7 +4125,6 @@ gear
 geared
 gears
 gecko
-ged
 gee
 geek
 geeks
@@ -4477,7 +4425,6 @@ grille
 grills
 grim
 grime
-grimes
 grimy
 grin
 grinch
@@ -4576,12 +4523,10 @@ gunned
 gunner
 gunny
 guns
-gunter
 guppy
 gurney
 guru
 gush
-gussie
 gust
 gusto
 gusts
@@ -4663,7 +4608,6 @@ hangar
 hanged
 hanger
 hangs
-hank
 hankie
 hanks
 hanky
@@ -4718,7 +4662,6 @@ hauled
 hauls
 haunt
 haunts
-haute
 have
 haven
 havens
@@ -4835,7 +4778,6 @@ heron
 herpes
 hers
 hertz
-hes
 het
 hetero
 hetman
@@ -4847,7 +4789,6 @@ hic
 hiccup
 hick
 hickey
-hicks
 hid
 hidden
 hide
@@ -4938,7 +4879,6 @@ holler
 hollow
 holly
 holm
-holmes
 holt
 holy
 homage
@@ -5174,7 +5114,6 @@ idling
 idly
 idol
 idols
-ids
 iffy
 ifs
 igloo
@@ -5249,7 +5188,6 @@ inning
 inns
 input
 inputs
-ins
 insane
 insect
 insert
@@ -5311,7 +5249,6 @@ jackal
 jacked
 jacket
 jacks
-jacky
 jade
 jaded
 jaeger
@@ -5331,7 +5268,6 @@ jammed
 jammer
 jammy
 jams
-jane
 jangle
 japan
 jar
@@ -5366,7 +5302,6 @@ jerks
 jerky
 jerry
 jersey
-jess
 jesse
 jest
 jester
@@ -5389,7 +5324,6 @@ jigsaw
 jihad
 jihadi
 jilted
-jimmy
 jin
 jingle
 jinks
@@ -5412,8 +5346,6 @@ jogged
 jogger
 jogs
 john
-johnny
-johns
 join
 joined
 joiner
@@ -5428,10 +5360,8 @@ jokes
 joking
 jolly
 jolt
-jones
 jordan
 joseph
-josh
 joss
 jostle
 jot
@@ -5516,7 +5446,6 @@ keeper
 keeps
 keg
 kegs
-kelly
 kelp
 kelvin
 kemp
@@ -5659,7 +5588,6 @@ lac
 lace
 laced
 laces
-lacey
 lack
 lacked
 lackey
@@ -5730,7 +5658,6 @@ larks
 larva
 larvae
 larynx
-las
 laser
 lasers
 lash
@@ -5764,7 +5691,6 @@ lauder
 laugh
 laughs
 launch
-laura
 laurel
 lava
 lavage
@@ -5886,7 +5812,6 @@ levin
 levity
 levy
 lewd
-lewis
 lex
 ley
 liable
@@ -5977,7 +5902,6 @@ lippy
 lips
 liquid
 liquor
-liras
 lire
 lisp
 list
@@ -6026,7 +5950,6 @@ lobe
 lobes
 lobo
 lobos
-loc
 loca
 local
 locale
@@ -6120,7 +6043,6 @@ lotus
 loud
 louder
 loudly
-louis
 lounge
 loup
 louse
@@ -6328,7 +6250,6 @@ mare
 mares
 marg
 margin
-maria
 marina
 marine
 mark
@@ -6383,12 +6304,10 @@ matte
 matter
 mature
 matzo
-maud
 maul
 mauled
 mauve
 maven
-mavis
 maw
 max
 maxed
@@ -6491,7 +6410,6 @@ merlin
 merlot
 merman
 merry
-mes
 mesa
 mesh
 mess
@@ -6516,7 +6434,6 @@ metro
 mettle
 mew
 mews
-mib
 mic
 mica
 mice
@@ -6538,7 +6455,6 @@ mig
 might
 mighty
 mignon
-migs
 mikado
 mike
 mikes
@@ -6555,9 +6471,7 @@ milk
 milked
 milky
 mill
-miller
 millet
-mills
 milo
 milord
 milos
@@ -6612,7 +6526,6 @@ miss
 missed
 misses
 missus
-missy
 mist
 mister
 mists
@@ -6737,7 +6650,6 @@ morose
 morph
 morris
 morrow
-morse
 morsel
 mort
 mortal
@@ -6830,8 +6742,6 @@ murals
 murder
 murky
 murmur
-murphy
-mus
 muscle
 muse
 muses
@@ -7064,7 +6974,6 @@ norm
 normal
 norms
 north
-nos
 nose
 noses
 nosey
@@ -7165,7 +7074,6 @@ odious
 odor
 odors
 odour
-ods
 off
 offal
 offed
@@ -7196,7 +7104,6 @@ older
 oldest
 oldie
 oldies
-olds
 ole
 olive
 olives
@@ -7214,7 +7121,6 @@ onion
 onions
 online
 only
-ono
 ons
 onset
 onto
@@ -7278,9 +7184,7 @@ origin
 ornate
 ornery
 orphan
-ors
 ortho
-oscar
 oscars
 osprey
 ostia
@@ -7379,7 +7283,6 @@ pagers
 pages
 paging
 pagoda
-pah
 paid
 pail
 pain
@@ -7402,7 +7305,6 @@ pall
 pallet
 pally
 palm
-palmer
 palms
 pals
 palsy
@@ -7454,8 +7356,6 @@ parity
 park
 parka
 parked
-parker
-parks
 parlay
 parley
 parlor
@@ -7502,11 +7402,9 @@ patio
 patrol
 patron
 pats
-patsy
 patted
 patter
 pattie
-patty
 paunch
 pauper
 pause
@@ -7670,7 +7568,6 @@ photo
 photon
 photos
 phrase
-pia
 piano
 pianos
 piazza
@@ -7692,7 +7589,6 @@ pieces
 pied
 pier
 pierce
-piers
 pies
 piety
 pig
@@ -8212,7 +8108,6 @@ quasi
 quay
 queasy
 queen
-queens
 queer
 queers
 quell
@@ -8432,7 +8327,6 @@ rebel
 rebels
 reboot
 reborn
-rebs
 rebuke
 rebus
 rec
@@ -8474,7 +8368,6 @@ reeked
 reeks
 reel
 reels
-rees
 reeve
 reeves
 ref
@@ -8499,7 +8392,6 @@ regime
 regina
 region
 regret
-regs
 rehab
 rehash
 reheat
@@ -8568,7 +8460,6 @@ repute
 reread
 rerun
 reruns
-res
 resale
 rescue
 resell
@@ -8586,7 +8477,6 @@ rested
 rests
 result
 resume
-ret
 retail
 retain
 retake
@@ -8607,7 +8497,6 @@ revise
 revive
 revoke
 revolt
-revs
 revue
 revved
 reward
@@ -8743,16 +8632,13 @@ rode
 rodent
 rodeo
 rodman
-rodney
 rods
 roe
 roger
-rogers
 rogue
 rogues
 role
 roles
-rolf
 roll
 rolled
 roller
@@ -8761,7 +8647,6 @@ rolls
 roman
 romano
 romans
-romeo
 romp
 rondo
 ronin
@@ -8774,7 +8659,6 @@ room
 roomie
 rooms
 roomy
-roos
 roost
 root
 rooted
@@ -8876,7 +8760,6 @@ rune
 runes
 rung
 rungs
-runkle
 runner
 runny
 runoff
@@ -9029,7 +8912,6 @@ sawyer
 sax
 say
 sayer
-sayers
 saying
 says
 scab
@@ -9323,7 +9205,6 @@ sheila
 shelf
 shell
 shells
-shelly
 shen
 sherpa
 sherry
@@ -9467,7 +9348,6 @@ simian
 simmer
 simple
 simply
-sims
 sin
 since
 sine
@@ -9907,11 +9787,9 @@ speed
 speedo
 speeds
 speedy
-speer
 spell
 spells
 spelt
-spence
 spend
 spends
 spent
@@ -10447,7 +10325,6 @@ takers
 takes
 takin
 taking
-talbot
 talcum
 tale
 talent
@@ -10531,7 +10408,6 @@ tat
 tate
 tater
 taters
-tates
 tats
 tattle
 tattoo
@@ -10842,7 +10718,6 @@ tomboy
 tombs
 tomcat
 tome
-tommy
 toms
 ton
 tone
@@ -10858,7 +10733,6 @@ tonics
 tonne
 tonnes
 tons
-tony
 too
 took
 tool
@@ -10982,7 +10856,6 @@ trench
 trend
 trends
 trendy
-tres
 trey
 triad
 triads
@@ -11089,7 +10962,6 @@ tuned
 tuner
 tuners
 tunes
-tung
 tunic
 tuning
 tunnel
@@ -11120,7 +10992,6 @@ tutti
 tutu
 tux
 tuxedo
-twa
 twain
 twang
 twats
@@ -11233,7 +11104,6 @@ unread
 unreal
 unrest
 unruly
-uns
 unsafe
 unsaid
 unseen
@@ -11336,7 +11206,6 @@ valves
 vamp
 vamps
 van
-vanda
 vandal
 vane
 vanish
@@ -11504,7 +11373,6 @@ vowed
 vowel
 vowels
 vows
-vox
 voyage
 voyeur
 vroom
@@ -11596,7 +11464,6 @@ warms
 warmth
 warn
 warned
-warner
 warns
 warp
 warped
@@ -12098,6 +11965,5 @@ zoned
 zones
 zoning
 zoo
-zooey
 zoom
 zoos
