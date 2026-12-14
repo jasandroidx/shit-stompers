@@ -1629,6 +1629,20 @@ function playFlyinScore(){
   const p = flyinAudio.play();
   if (p && p.catch) p.catch(()=>{});
 }
+// Prime the fly-in clip inside the tap gesture itself. The score does not
+// start until the announcer has said both words (~4s after the tap), and
+// some browsers treat that delayed play() as a fresh autoplay attempt and
+// refuse it silently. Playing it muted for a split second during the tap
+// registers the element as user-approved, so the real play at fly-in lands.
+function primeFlyinScore(){
+  if (muted || !musicOn || !MUSIC_URIS.flyin || flyinAudio) return;
+  flyinAudio = new Audio(MUSIC_URIS.flyin);
+  flyinAudio.volume = 0;
+  const p = flyinAudio.play();
+  const settle = ()=>{ try { flyinAudio.pause(); flyinAudio.currentTime = 0; } catch(e) {} flyinAudio.volume = 0.5; };
+  if (p && p.then) p.then(settle, ()=>{});
+  else settle();
+}
 function stopFlyinScore(){
   const a = flyinAudio;
   if (!a || a.paused) return;
@@ -2963,6 +2977,7 @@ if (els.titleOverlay.classList.contains("hidden")){
   const go = ()=>{
     const c = audio();
     if (c && c.state === "suspended") c.resume();
+    primeFlyinScore();
     startShow();
   };
   tapGate.addEventListener("pointerdown", go);
