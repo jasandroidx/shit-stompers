@@ -1181,7 +1181,7 @@
         <p>20 points a letter at skill 1, 30 at 2, 40 at 3. The golden word pays 100 extra and gives back 15 seconds. The 4th word and the last word each pay a pile bonus. Rude words drop 25&cent; in the swear jar &mdash; it costs you nothing.</p>
       </div>
     </div>
-    <p class="fine">The board is every word the rack makes &mdash; nothing is held back. Skill level sets the pay and how fast the clock runs: about 9 seconds a word at skill 1, 7.5 at 2 and 6.9 at 3, so a bigger board gets more time. Relaxed mode turns the clock off entirely. Your own dictionary &mdash; no weird Scrabble words on the list, and no word filter either.</p>
+    <p class="fine">The board is every everyday word the rack makes. Crude words are hidden bonus words for the swear jar &mdash; type one if you spot it, but it will never be on the list. Skill level sets the pay and how fast the clock runs: about 9 seconds a word at skill 1, 7.5 at 2 and 6.9 at 3, so a bigger board gets more time. Relaxed mode turns the clock off entirely. Your own dictionary &mdash; no weird Scrabble words on the list.</p>
     <label class="relaxline"><input type="checkbox" id="relaxedBox">
       <span><b>Relaxed mode</b><small>No clock &mdash; take all the time you want.</small></span></label>
     <label class="dontshow"><input type="checkbox" id="dontShow"> Don&rsquo;t show this again</label>
@@ -1251,14 +1251,16 @@
 /*__DICT_DATA__*/
 
 /* ---------------- profanity, unfiltered ---------------- */
-// Jason's rule, and it holds here: not one word in this game is blocked. Every
-// swear word a player can spell is scored exactly like any other word. This
-// list is merged into the dictionary *before* any lookup table is built, so
-// these words are playable on any rack that can spell them, and on a rack that
-// spells one of them as its six-letter word it can be the golden word too.
+// Jason's rule, repeated and settled: crude words are bonus words for the
+// swear jar, never board words. They stay in the dictionary so a player can
+// type one, score it as a secret stinker, and drop a coin in the jar — but
+// they never take a board slot, never seed a rack, and never become the
+// golden word. This list is merged into the dictionary *before* any lookup
+// table is built so they are playable on any rack that can spell them.
 const CRUDE_WORDS = ("ass asses assed asshat arse arses balls ballsy balling bollix bimbo bimbos bint bints bitch bitchy bitchin bugger buggers bummer cack cock cocks cocked cocker cocky crap craps crappy crapper crud cruds cum cums cunt cunts damn damns damned damner dammit dick dicks dicky dildo dildos dork dorks dorky fag fags fanny fart farts farted feck fecks fuck fucks fucked fucker hell hells idiot idiots jism jizz jizzes knob knobs lesbo minge minges moron morons muff muffs nob nobs pansy penis piss pisses pissed pisser pissy poof poofs poop poops poopy pooper prat prats prick pricks pube pubes pussy queef queefs quim quims retard retards rimjob screw screws shag shags shit shits shite shites shitty skank skanks slut sluts slutty snatch sod sods sodomy spunk spunks suck sucks sucked sucker tart tarts tit tits titty tittie turd turds twat twats twit twits vag vagina wank wanks wanked wanker whore whores").split(" ");
 // 3-6 letters only: a longer word can never be spelled from a six-letter rack.
 for (const w of CRUDE_WORDS) if (w.length <= 6 && !DICT.includes(w)) DICT.push(w);
+const CRUDE_SET = new Set(CRUDE_WORDS.filter(w => w.length <= 6));
 
 const DICT_SET = new Set(DICT);
 const BY_KEY = new Map();
@@ -1289,10 +1291,10 @@ const lidTop = state => {
 };
 
 // ---------- SWEAR-WORD BONUS HOOK ----------
-// Every rude word in CRUDE_WORDS above. If a submitted word is in this set the
-// game calls onSwearWord(word) after scoring it — whether the word was laid out
-// on the board or found as a bonus word. No filtering anywhere: Jason and his
-// mom spell out the swear words and laugh about it.
+// Every rude word in CRUDE_WORDS above. Crude words are only ever found as
+// bonus words; if a submitted bonus word is in this set the game calls
+// onSwearWord(word) after scoring it. Jason and his mom spell out the swear
+// words and laugh about it — the jar is the point, not the board.
 // The tame ones are words, not swears: they are still accepted and scored like
 // everything else, they just don't earn the flash.
 const TAME_WORDS = new Set("assed balling bimbo bimbos bint bints bollix bummer cack crud cruds dork dorks dorky idiot idiots lesbo moron morons muff muffs pansy prat prats retard retards screw screws suck sucked sucker twit twits".split(" "));
@@ -1318,7 +1320,7 @@ const pointsFor = (len, lvl) => len * (POINTS_PER_LETTER[lvl] || 20);
 const FREQ_RANK = new Map(FREQ_ORDER.split(" ").filter(Boolean).map((w, i) => [w, i]));
 // Racks are only built from six-letter words a person plausibly knows, so the
 // golden word is never a Scrabble-only anagram.
-const SIX_LETTER_FAMILIAR = SIX_LETTER.filter(w => freqRank(w) < 1e9);
+const SIX_LETTER_FAMILIAR = SIX_LETTER.filter(w => !CRUDE_SET.has(w) && freqRank(w) < 1e9);
 // localStorage can throw (private mode, a locked-down file origin), and one
 // unguarded read here used to kill the script before the first round was dealt.
 const store = {
@@ -1770,7 +1772,7 @@ function splitKey(key){
   const laid = [], bonus = [];
   // Board-eligible = in the curated common list, or a word common enough to
   // show up in real English usage (SINE, EON, NOES used to fall through here).
-  for (const w of key) (COMMON_SET.has(w) || freqRank(w) < 1e9 ? laid : bonus).push(w);
+  for (const w of key) (!CRUDE_SET.has(w) && (COMMON_SET.has(w) || freqRank(w) < 1e9) ? laid : bonus).push(w);
   return { laid, bonus };
 }
 
@@ -1876,8 +1878,8 @@ function setupRound(reuse){
   // on the board even if it isn't a common word.
   // The golden word is the six-letter word people are most likely to know
   // (NOISES over the Scrabble-only ENOSIS).
-  goldCandidate = answerKey.filter(w => w.length === 6 && !BOARD_SKIP.has(w)).sort(rankCmp)[0]
-    || answerKey.reduce((b,w)=> w.length > b.length ? w : b, answerKey[0]);
+  goldCandidate = answerKey.filter(w => w.length === 6 && !CRUDE_SET.has(w) && !BOARD_SKIP.has(w)).sort(rankCmp)[0]
+    || answerKey.filter(w => !CRUDE_SET.has(w)).reduce((b,w)=> w.length > b.length ? w : b, laidPool[0]);
   cutBoard(level);
   flags = LEVEL_FLAGS[level];
   keySet = new Set(answerKey);
@@ -2130,10 +2132,10 @@ function boardWordsForLevel(pool, lvl, must){
   // losing normal words: this rack makes sixty of them and the board showed
   // sixteen. BOARD_SKIP still keeps corpus artefacts (NESS, SEN, ONS) off the
   // board — they stay valid and scoreable, they just never take a slot.
-  const usable = cand.filter(w => !BOARD_SKIP.has(w));
-  const list = usable.length >= 3 ? usable : cand;
+  const usable = cand.filter(w => !CRUDE_SET.has(w) && !BOARD_SKIP.has(w));
+  const list = usable;  // crude/board-skip never fall back onto the board
   const out = new Set(list);
-  if (must) out.add(must);       // the golden word always gets its strip
+  if (must && !CRUDE_SET.has(must)) out.add(must);  // golden word gets its strip; crude never does
   return [...out].sort((a,b)=> a.length - b.length || (a < b ? -1 : 1));
 }
 

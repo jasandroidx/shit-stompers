@@ -413,7 +413,6 @@ arrive
 arrow
 arrows
 arroyo
-arses
 arson
 art
 artery
@@ -441,12 +440,10 @@ asp
 aspect
 aspen
 aspire
-ass
 assay
 assays
 assent
 assert
-asses
 assess
 asset
 assets
@@ -597,7 +594,6 @@ balled
 baller
 ballet
 ballot
-balls
 bally
 balm
 balmy
@@ -907,8 +903,6 @@ billed
 billet
 bills
 billy
-bimbo
-bimbos
 bin
 binary
 bind
@@ -936,8 +930,6 @@ bison
 bisque
 bistro
 bit
-bitch
-bitchy
 bite
 biter
 bites
@@ -1354,7 +1346,6 @@ buffs
 buffy
 bug
 bugged
-bugger
 buggy
 bugle
 bugler
@@ -1375,7 +1366,6 @@ bully
 bum
 bumble
 bummed
-bummer
 bump
 bumped
 bumper
@@ -2016,11 +2006,6 @@ cobweb
 coca
 coccyx
 cochin
-cock
-cocked
-cocker
-cocks
-cocky
 coco
 cocoa
 cocoon
@@ -2243,8 +2228,6 @@ crank
 cranks
 cranky
 cranny
-crap
-craps
 crash
 crass
 crate
@@ -2334,7 +2317,6 @@ crown
 crowns
 crows
 cru
-crud
 crude
 cruel
 cruise
@@ -2378,9 +2360,7 @@ culpa
 cult
 cults
 culver
-cum
 cumin
-cunt
 cup
 cupid
 cuppa
@@ -2475,9 +2455,6 @@ damage
 dame
 dames
 dammed
-dammit
-damn
-damned
 damp
 dampen
 damper
@@ -2704,9 +2681,7 @@ dibs
 dice
 diced
 dicey
-dick
 dickey
-dicks
 did
 diddle
 diddly
@@ -2728,8 +2703,6 @@ digits
 digs
 dike
 dilate
-dildo
-dildos
 dill
 dilly
 dilute
@@ -2880,8 +2853,6 @@ dopes
 dopey
 doping
 dorado
-dorks
-dorky
 dorm
 dorms
 dorsal
@@ -3419,10 +3390,8 @@ fades
 fading
 fado
 faeces
-fag
 faggot
 fagot
-fags
 fail
 failed
 fails
@@ -3460,7 +3429,6 @@ fane
 fang
 fangs
 fanned
-fanny
 fans
 far
 farce
@@ -3474,9 +3442,6 @@ farmer
 farms
 faro
 farrow
-fart
-farted
-farts
 fast
 fasten
 faster
@@ -3521,7 +3486,6 @@ feat
 feats
 fecal
 feces
-feck
 fed
 fedora
 feds
@@ -3972,8 +3936,6 @@ fruity
 fry
 fryer
 frying
-fucked
-fucks
 fudge
 fuel
 fueled
@@ -4735,10 +4697,8 @@ held
 helios
 helium
 helix
-hell
 heller
 hello
-hells
 helm
 helmet
 help
@@ -5107,8 +5067,6 @@ ident
 ides
 idiocy
 idiom
-idiot
-idiots
 idle
 idling
 idly
@@ -5331,7 +5289,6 @@ jinn
 jinx
 jinxed
 jive
-jizz
 job
 jobs
 jock
@@ -5544,8 +5501,6 @@ knifed
 knight
 knit
 knives
-knob
-knobs
 knock
 knocks
 knoll
@@ -6644,8 +6599,6 @@ mores
 morgan
 morgue
 morn
-moron
-morons
 morose
 morph
 morris
@@ -6714,7 +6667,6 @@ mucus
 mud
 muddle
 muddy
-muff
 muffin
 mug
 mugged
@@ -6934,7 +6886,6 @@ nitro
 nits
 nitwit
 nix
-nob
 nobby
 noble
 nobler
@@ -7328,7 +7279,6 @@ panics
 panini
 panned
 pans
-pansy
 pant
 pantie
 pantry
@@ -7487,7 +7437,6 @@ pen
 penal
 pence
 pencil
-penis
 penned
 penner
 penny
@@ -7655,9 +7604,6 @@ piqued
 piracy
 pirate
 pish
-pissed
-pisser
-pisses
 pistol
 piston
 pit
@@ -7802,16 +7748,12 @@ pony
 poo
 pooch
 poodle
-poof
 pooh
 pool
 pooled
 pools
 poon
-poop
 pooped
-poops
-poopy
 poor
 poorer
 poorly
@@ -7886,7 +7828,6 @@ pram
 prance
 prank
 pranks
-prat
 prawn
 prawns
 pray
@@ -7913,8 +7854,6 @@ price
 priced
 prices
 pricey
-prick
-pricks
 pride
 prides
 pried
@@ -7985,7 +7924,6 @@ psych
 psyche
 psycho
 pub
-pubes
 pubic
 public
 pubs
@@ -8068,7 +8006,6 @@ pusher
 pushes
 pushy
 puss
-pussy
 put
 putrid
 puts
@@ -8480,7 +8417,6 @@ resume
 retail
 retain
 retake
-retard
 retina
 retire
 retort
@@ -8982,8 +8918,6 @@ scrape
 scraps
 scream
 screen
-screw
-screws
 screwy
 scribe
 scrip
@@ -9141,7 +9075,6 @@ shadow
 shady
 shaft
 shafts
-shag
 shaggy
 shah
 shake
@@ -9231,8 +9164,6 @@ shire
 shirk
 shirt
 shirts
-shit
-shits
 shiv
 shiva
 shivas
@@ -9397,8 +9328,6 @@ sizes
 sizing
 sizzle
 ska
-skank
-skanks
 skanky
 skate
 skated
@@ -9533,8 +9462,6 @@ slurps
 slurry
 slurs
 slush
-sluts
-slutty
 sly
 smack
 smacks
@@ -9591,7 +9518,6 @@ snares
 snarky
 snarl
 snarls
-snatch
 sneak
 sneaks
 sneaky
@@ -9653,12 +9579,9 @@ sock
 socked
 socket
 socks
-sod
 soda
 sodas
 sodium
-sodomy
-sods
 sofa
 sofas
 soft
@@ -9880,7 +9803,6 @@ spry
 spud
 spuds
 spun
-spunk
 spunky
 spur
 spurn
@@ -10130,11 +10052,7 @@ subtly
 suburb
 subway
 such
-suck
-sucked
-sucker
 suckle
-sucks
 sucky
 sucre
 sudden
@@ -10388,10 +10306,8 @@ tarp
 tarred
 tarry
 tarsus
-tart
 tartan
 tartar
-tarts
 tarzan
 tase
 taser
@@ -10679,8 +10595,6 @@ titi
 title
 titled
 titles
-tits
-titty
 tizzy
 toad
 toads
@@ -10968,7 +10882,6 @@ tunnel
 turban
 turbo
 turbot
-turds
 turf
 turk
 turkey
@@ -10994,7 +10907,6 @@ tux
 tuxedo
 twain
 twang
-twats
 tweak
 tweaks
 tweed
@@ -11019,7 +10931,6 @@ twirl
 twist
 twists
 twisty
-twit
 twitch
 two
 twos
@@ -11185,8 +11096,6 @@ utter
 vacant
 vacate
 vacuum
-vag
-vagina
 vague
 vail
 vain
@@ -11439,7 +11348,6 @@ wander
 wands
 wane
 waning
-wank
 wanna
 want
 wanted
@@ -11627,7 +11535,6 @@ whom
 whoop
 whoops
 whoosh
-whores
 whose
 whup
 why
